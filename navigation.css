@@ -42,3 +42,12 @@
 #find-your-way .ha-entry-bottom{margin-top:clamp(34px,5vw,54px);padding-top:22px;border-top-color:rgba(6,52,66,.16)}
 @media(max-width:540px){#find-your-way.ha-entry{padding-block:60px}#find-your-way .ha-entry-card{min-height:230px}}
 @media(prefers-reduced-motion:reduce){#find-your-way .ha-entry-card,#find-your-way .ha-entry-card::before{transition:none}}
+
+/* The homepage pathways should read as a composed set of destinations, not a dense menu. */
+#find-your-way .ha-entry-card{cursor:pointer}
+#find-your-way .ha-entry-card::after{content:"";position:absolute;z-index:0;inset:0;border:1px solid transparent;pointer-events:none;transition:border-color .28s ease}
+#find-your-way .ha-entry-card:hover::after,#find-your-way .ha-entry-card:focus-visible::after{border-color:rgba(177,148,105,.55)}
+#find-your-way .ha-entry-card span{display:inline-flex;align-items:center;font-weight:700;text-decoration:none;transition:transform .22s ease}
+#find-your-way .ha-entry-card:hover span,#find-your-way .ha-entry-card:focus-visible span{transform:translateX(4px)}
+#find-your-way .ha-entry-card:focus-visible{outline:3px solid #0b5361;outline-offset:5px}
+@media(prefers-reduced-motion:reduce){#find-your-way .ha-entry-card::after,#find-your-way .ha-entry-card span{transition:none}}

@@ -830,6 +830,34 @@ p {
   font-size: clamp(.91rem, 1vw, 1.02rem);
 }
 
+.hero__entry-note {
+  max-width: 49ch;
+  margin: 0 auto 30px;
+  padding-top: 15px;
+
+  border-top: 1px solid rgba(255,255,255,.28);
+
+  color: rgba(255,255,255,.86);
+
+  font-size: clamp(.76rem, .86vw, .9rem);
+  line-height: 1.55;
+}
+
+#top .ha-entry-cta {
+  min-height: 54px;
+  padding: 15px 25px;
+
+  border: 1px solid rgba(245,240,231,.35);
+  box-shadow: 0 10px 22px rgba(0,0,0,.12);
+
+  transition: transform .2s ease, background .2s ease, color .2s ease;
+}
+
+#top .ha-entry-cta:hover {
+  transform: translateY(-2px);
+  background: var(--white);
+}
+
 .scroll-cue {
   position: absolute;
   z-index: 3;
@@ -3419,6 +3447,18 @@ p:not(.eyebrow) {
     max-width: 420px;
 
     font-size: .89rem;
+  }
+
+  .hero__entry-note {
+    max-width: 38ch;
+    margin-bottom: 24px;
+    padding-top: 13px;
+    font-size: .76rem;
+  }
+
+  #top .ha-entry-cta {
+    width: min(100%, 310px);
+    margin-right: 0;
   }
 
   .scroll-cue {
