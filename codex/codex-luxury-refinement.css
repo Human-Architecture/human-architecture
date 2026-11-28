@@ -172,8 +172,29 @@ body.ha-growth[data-page="codex"] .codex-finder__choice--orientation {
 body.ha-growth[data-page="codex"] .codex-finder__choice:hover,
 body.ha-growth[data-page="codex"] .codex-finder__choice:focus-visible,
 body.ha-growth[data-page="codex"] .codex-finder__choice[aria-pressed="true"] {
+  border-color: #063442;
+  border-top-color: #d9c19b;
+  background: #063442;
+  color: #f9f5ed;
   box-shadow: 0 20px 42px rgba(6, 52, 66, .14);
   transform: translateY(-3px);
+}
+
+body.ha-growth[data-page="codex"] .codex-finder__choice:hover span,
+body.ha-growth[data-page="codex"] .codex-finder__choice:focus-visible span,
+body.ha-growth[data-page="codex"] .codex-finder__choice[aria-pressed="true"] span {
+  color: #dfc7a4;
+}
+
+body.ha-growth[data-page="codex"] .codex-finder__choice:hover strong,
+body.ha-growth[data-page="codex"] .codex-finder__choice:focus-visible strong,
+body.ha-growth[data-page="codex"] .codex-finder__choice[aria-pressed="true"] strong {
+  color: #f9f5ed;
+}
+
+body.ha-growth[data-page="codex"] .codex-finder__choice:focus-visible {
+  outline: 3px solid rgba(182, 155, 119, .65);
+  outline-offset: 3px;
 }
 
 body.ha-growth[data-page="codex"] .codex-finder__scope {
