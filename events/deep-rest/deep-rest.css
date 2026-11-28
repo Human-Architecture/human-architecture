@@ -1,9 +1,11 @@
 .tickets{align-content:start}
 .hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 72% 46% at 87% 91%,rgba(169,112,53,.18),transparent 72%),#063442}
-.handpan-visual{width:min(1120px,calc(100% - 64px));margin:clamp(42px,6vw,76px) auto 0;position:relative;box-shadow:0 28px 72px rgba(0,0,0,.28)}
-.handpan-visual:before{inset:-10px 12px 12px -10px;border-color:rgba(217,191,148,.45)}
-.handpan-visual:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,52,66,.32),transparent 58%),linear-gradient(0deg,rgba(3,52,66,.48),transparent 40%);pointer-events:none}
-.handpan-visual img{width:100%;aspect-ratio:16/8.25;object-fit:cover;object-position:62% center;filter:saturate(.82) contrast(.97) brightness(.92)}
+.hero .deep-rest-hero-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.62fr);align-items:center;gap:clamp(46px,8vw,112px)}
+.hero .deep-rest-hero-copy{min-width:0}
+.hero .deep-rest-hero-layout .handpan-visual{width:min(100%,390px);margin:0;justify-self:end;position:relative;padding:clamp(8px,1.2vw,13px);background:rgba(245,240,231,.06);box-shadow:0 28px 72px rgba(0,0,0,.28)}
+.hero .deep-rest-hero-layout .handpan-visual:before{inset:-10px 12px 12px -10px;border-color:rgba(217,191,148,.45)}
+.hero .deep-rest-hero-layout .handpan-visual:after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(3,52,66,.1),transparent 46%),linear-gradient(0deg,rgba(3,52,66,.22),transparent 34%);pointer-events:none}
+.hero .deep-rest-hero-layout .handpan-visual img{width:100%;height:auto;aspect-ratio:1131/1600;object-fit:contain;object-position:center;filter:saturate(.9) contrast(.98) brightness(.96)}
 .handpan-visual figcaption{z-index:1;max-width:30ch;padding:16px 19px;bottom:0;left:0;background:rgba(3,52,66,.88);backdrop-filter:blur(6px);color:#f5f0e7;font:600 10px/1.65 Manrope,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .tickets-intro{padding:4px 0 12px}
 .tickets-intro h2{max-width:11ch;font:400 clamp(30px,3.2vw,42px)/1.06 Georgia,serif;letter-spacing:-.025em;margin:9px 0 12px}
@@ -14,5 +16,5 @@
 .ticket .button{width:100%;justify-content:center;box-sizing:border-box;margin-top:7px}
 .participation-policy{margin-top:0}
 .voucher-button{margin-top:14px}
-@media(max-width:760px){.handpan-visual{width:calc(100% - 40px);margin-top:34px}.handpan-visual:before{inset:-7px 7px 7px -7px}.handpan-visual img{aspect-ratio:4/5;object-position:70% center}.handpan-visual figcaption{max-width:none;padding:13px 15px;font-size:9px;letter-spacing:.07em}}
+@media(max-width:760px){.hero .deep-rest-hero-layout{grid-template-columns:1fr;gap:34px}.hero .deep-rest-hero-layout .handpan-visual{width:min(100%,370px);justify-self:center;padding:8px}.hero .deep-rest-hero-layout .handpan-visual:before{inset:-7px 7px 7px -7px}.handpan-visual figcaption{max-width:none;padding:13px 15px;font-size:9px;letter-spacing:.07em}}
 @media (prefers-reduced-motion:reduce){.ticket{transition:none}.ticket:hover{transform:none}}
