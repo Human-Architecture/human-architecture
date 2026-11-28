@@ -1,0 +1,7 @@
+/* Date-free course enquiry refinement */
+.form-kicker{margin:0 0 24px;color:var(--gold);font-size:10px;font-weight:600;letter-spacing:.14em}
+.form-grid select,.form-grid textarea{min-width:0;width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);font:inherit;outline:none}
+.form-grid textarea{resize:vertical;line-height:1.5}
+.form-grid select:focus,.form-grid textarea:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(182,155,119,.15)}
+.cohort .booking-form{align-self:start}
+@media(max-width:760px){.cohort .booking-form{margin-top:8px}}

@@ -10,115 +10,66 @@
     document.querySelectorAll('[data-de-placeholder][data-en-placeholder]').forEach((element) => { element.placeholder = element.dataset[`${language}Placeholder`]; });
     languageButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
     document.title = language === 'en'
-      ? 'Learn Western Astrology | Live Online Course | Human Architecture®'
-      : 'Westliche Astrologie lernen | Online-Kurs | Human Architecture®';
+      ? 'Understand Western Astrology | Foundational Course | Human Architecture®'
+      : 'Westliche Astrologie verstehen | Grundlagenkurs | Human Architecture®';
     const description = document.querySelector('meta[name="description"]');
     if (description) description.content = language === 'en'
-      ? 'Understand Western Astrology in four live online sessions covering planets, signs, houses, aspects and chart reading—including a workbook.'
-      : 'Westliche Astrologie verstehen: vier Live-Online-Sessions zu Planeten, Zeichen, Häusern, Aspekten und Chart Reading – inklusive Workbook.';
+      ? 'A structured foundational course covering planets, signs, houses, aspects and reading Western natal charts.'
+      : 'Ein strukturierter Grundlagenkurs zu Planeten, Zeichen, Häusern, Aspekten und dem Lesen westlicher Geburtshoroskope.';
     if (updateUrl) {
       const url = new URL(location.href);
       if (language === 'en') url.searchParams.set('lang', 'en'); else url.searchParams.delete('lang');
       history.replaceState(null, '', url);
     }
   };
-  const heroActions = document.querySelector('.hero-actions');
-  if (heroActions && !heroActions.querySelector('[data-course-voucher]')) {
-    const voucher = document.createElement('a');
-    voucher.className = 'button button-outline';
-    voucher.href = '/gutscheine/?voucher=astrology#anfrage';
-    voucher.dataset.courseVoucher = '';
-    voucher.dataset.de = 'Als Gutschein schenken';
-    voucher.dataset.en = 'Give as a voucher';
-    voucher.textContent = voucher.dataset[language];
-    heroActions.append(voucher);
-  }
+
   languageButtons.forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.language)));
   setLanguage(language, false);
 
-  const form = document.querySelector('#astrology-booking-form');
+  const form = document.querySelector('#astrology-interest-form');
   if (!form) return;
-  const legalLinks = document.createElement('p');
-  legalLinks.className = 'form-note legal-links';
-  legalLinks.innerHTML = language === 'en'
-    ? 'Before continuing to payment: <a href="/impressum/" target="_blank" rel="noopener">provider details</a> · <a href="/datenschutz/" target="_blank" rel="noopener">privacy information</a> · <a href="/widerruf/" target="_blank" rel="noopener">withdrawal information</a>'
-    : 'Vor dem Weitergehen zur Zahlung: <a href="/impressum/" target="_blank" rel="noopener">Anbieterangaben</a> · <a href="/datenschutz/" target="_blank" rel="noopener">Datenschutzhinweise</a> · <a href="/widerruf/" target="_blank" rel="noopener">Informationen zum Widerruf</a>';
-  form.querySelector('.submit-button').before(legalLinks);
-  const pairFields = form.querySelector('#participant-two');
-  const pairInputs = [...pairFields.querySelectorAll('input')];
-  const bookingLabel = form.querySelector('#booking-label');
-  const bookingTotal = form.querySelector('#booking-total');
-
-  const syncTime = (timeName, unknownName, active = true) => {
-    const time = form.elements[timeName];
-    const unknown = form.elements[unknownName];
-    time.disabled = active && unknown.checked;
-    time.required = active && !unknown.checked;
-    if (time.disabled) time.value = '';
-  };
-
-  const syncBooking = () => {
-    const pair = form.elements.bookingOption.value === 'pair';
-    pairFields.classList.toggle('is-visible', pair);
-    pairFields.setAttribute('aria-hidden', String(!pair));
-    pairInputs.forEach((input) => {
-      if (input.type === 'checkbox') input.required = pair && input.name === 'friendConsent';
-      else input.required = pair;
-      input.disabled = !pair;
-    });
-    syncTime('birthTime', 'birthTimeUnknown');
-    if (pair) syncTime('friendBirthTime', 'friendBirthTimeUnknown');
-    bookingLabel.textContent = pair
-      ? (language === 'en' ? 'Two people · complete course' : 'Zwei Personen · kompletter Kurs')
-      : (language === 'en' ? 'One person · complete course' : 'Eine Person · kompletter Kurs');
-    bookingTotal.textContent = pair ? '360,00 €' : '220,00 €';
-  };
-
-  form.addEventListener('change', (event) => {
-    if (['bookingOption', 'birthTimeUnknown', 'friendBirthTimeUnknown'].includes(event.target.name)) syncBooking();
-  });
-  languageButtons.forEach((button) => button.addEventListener('click', syncBooking));
-  form.addEventListener('reset', () => setTimeout(syncBooking, 0));
-  syncBooking();
-
-  const serialize = () => {
-    const data = Object.fromEntries(new FormData(form).entries());
-    form.querySelectorAll('input[type="checkbox"]').forEach((input) => { data[input.name] = input.checked; });
-    data.language = language;
-    return data;
-  };
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    syncBooking();
-    if (!form.reportValidity()) return;
+    if (!form.reportValidity() || form.elements.website.value) return;
     const status = form.querySelector('.form-status');
     const button = form.querySelector('.submit-button');
+    const data = new FormData(form);
+    const interest = data.get('interest').trim();
+    const note = data.get('message').trim();
+    const message = [
+      language === 'en' ? `Interest: ${interest}` : `Interesse: ${interest}`,
+      note || (language === 'en' ? 'No additional note provided.' : 'Keine zusätzliche Notiz angegeben.')
+    ].join('\n\n');
+
     status.className = 'form-status';
     status.textContent = language === 'en' ? 'Sending…' : 'Wird gesendet…';
     button.disabled = true;
     try {
-      const response = await fetch('/api/astrology-course', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify(serialize())
+        body: JSON.stringify({
+          name: data.get('name').trim(),
+          email: data.get('email').trim(),
+          organisation: '',
+          context: language === 'en' ? 'Western Astrology course interest' : 'Interesse: Westliche Astrologie Grundlagenkurs',
+          message,
+          sensitiveDataChoice: 'no-special-category'
+        })
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.ok) throw new Error(result.error || 'Submission failed');
+      if (!response.ok || !result.success) throw new Error(result.message || 'Submission failed');
       status.className = 'form-status success';
       status.textContent = language === 'en'
-        ? 'Registration received. Check your email for the next step. Your place is secured after payment is confirmed.'
-        : 'Anmeldung erhalten. Prüfe deine E-Mail für den nächsten Schritt. Dein Platz ist nach bestätigter Zahlung gesichert.';
+        ? 'Thank you. Your interest has been received. We will share a clear next step when a suitable course format is available.'
+        : 'Danke. Dein Interesse ist eingegangen. Sobald ein passender Kursrahmen verfügbar ist, teilen wir dir den klaren nächsten Schritt mit.';
       form.reset();
-      if (result.paymentUrl) {
-        status.textContent = language === 'en' ? 'Registration received. Opening secure payment…' : 'Anmeldung erhalten. Sichere Zahlung wird geöffnet…';
-        setTimeout(() => window.location.assign(result.paymentUrl), 900);
-      }
     } catch (error) {
       status.className = 'form-status error';
       status.textContent = language === 'en'
-        ? 'The registration could not be sent. Please email hello@human-architecture.info.'
-        : 'Die Anmeldung konnte nicht gesendet werden. Bitte schreibe an hello@human-architecture.info.';
+        ? 'Your enquiry could not be sent. Please email hello@human-architecture.info.'
+        : 'Deine Anfrage konnte nicht gesendet werden. Bitte schreibe an hello@human-architecture.info.';
     } finally {
       button.disabled = false;
     }
