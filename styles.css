@@ -275,6 +275,7 @@ p {
 .homepage-event__date { display: flex; flex-direction: column; gap: 3px; margin: 0; color: var(--aged-brass); }
 .homepage-event__date span { font-family: var(--display); font-size: 2.75rem; line-height: .82; }
 .homepage-event__date small { font-size: .65rem; font-weight: 700; letter-spacing: .16em; }
+.homepage-event--format .homepage-event__date span { font-family: Manrope, Arial, sans-serif; font-size: 1.2rem; font-weight: 700; line-height: 1; letter-spacing: .08em; }
 .homepage-event__details > p { margin: 0 0 7px; color: #87714f; font-size: .66rem; font-weight: 700; letter-spacing: .14em; }
 .homepage-event__details h3 { margin: 0; font-family: var(--display); font-size: clamp(1.45rem, 2.1vw, 2.15rem); font-weight: 400; line-height: 1.05; letter-spacing: -.02em; }
 .homepage-event__details span { display: block; margin-top: 10px; color: rgba(6, 52, 66, .7); font-size: .85rem; }
