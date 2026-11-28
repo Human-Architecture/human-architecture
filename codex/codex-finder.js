@@ -48,6 +48,16 @@ document.addEventListener('DOMContentLoaded', () => {
       scopeChoices.forEach((item) => item.setAttribute('aria-pressed', 'false'));
       clearResults();
       if (reset) reset.hidden = true;
+
+      if (selectedChoice === 'orientation') {
+        selectedScope = 'clarify';
+        if (scope) scope.hidden = true;
+        if (prompt) prompt.hidden = true;
+        showResult();
+        finder.querySelector('[data-codex-result]:not([hidden])')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+
       if (scope) scope.hidden = false;
       if (prompt) prompt.hidden = false;
       updateSteps(2);
