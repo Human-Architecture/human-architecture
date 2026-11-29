@@ -428,6 +428,34 @@ document.addEventListener('DOMContentLoaded', () => {
     target.hash = 'contact';
     return target.href;
   }
+  // Detail pages should always offer a calm way back to orientation.  The
+  // flagship pages already contain their own decision guides, so adding a
+  // second questionnaire there would create competing next steps.
+  const orientationRailExclusions = new Set([
+    '/', '/angebote', '/orientierung', '/sessions', '/codex',
+    '/mihira-ceremonia', '/gutscheine', '/events/deep-rest',
+    '/impressum', '/datenschutz', '/widerruf', '/rechtliches',
+    '/vertraege', '/custom-gpt-terms'
+  ]);
+  const normalizedPath = location.pathname.replace(/index\.html$/, '').replace(/\/$/, '') || '/';
+  const hero = document.querySelector('.ha-hero');
+  const isDocumentPage = document.body.classList.contains('legal-page') || document.body.classList.contains('withdrawal-page');
+  if (isNewPage && hero && !isDocumentPage && !orientationRailExclusions.has(normalizedPath) && !document.querySelector('[data-clarity-rail]')) {
+    const rail = document.createElement('aside');
+    rail.className = 'ha-clarity-rail';
+    rail.dataset.clarityRail = '';
+    rail.setAttribute('aria-label', language === 'en' ? 'Orientation' : 'Orientierung');
+    rail.innerHTML = `
+      <div class="ha-clarity-rail__copy">
+        <p class="ha-clarity-rail__eyebrow" data-de="ORIENTIERUNG" data-en="ORIENTATION">ORIENTIERUNG</p>
+        <h2 data-de="Du musst den passenden Weg nicht allein auswählen." data-en="You do not need to choose the right path alone.">Du musst den passenden Weg nicht allein auswählen.</h2>
+        <p data-de="Wenn du noch zwischen Angeboten abwägst, führt dich der Wegweiser in wenigen Schritten zu einem sinnvollen Ausgangspunkt – ohne Buchung und ohne persönliche Angaben." data-en="If you are still weighing options, the guide helps you find a useful starting point in a few considered steps — without booking or sharing personal details.">Wenn du noch zwischen Angeboten abwägst, führt dich der Wegweiser in wenigen Schritten zu einem sinnvollen Ausgangspunkt – ohne Buchung und ohne persönliche Angaben.</p>
+      </div>
+      <a class="ha-clarity-rail__action" href="/orientierung/?${new URLSearchParams({ lang: language === 'en' ? 'en' : 'de', source })}" data-de="Passenden Einstieg finden →" data-en="Find your next step →">${language === 'en' ? 'Find your next step →' : 'Passenden Einstieg finden →'}</a>
+    `;
+    hero.after(rail);
+  }
+
   function updateVoucher(){
     if(!voucher || !voucherLink) return;
     const paymentUrl = voucherPayments[voucher.value];
@@ -440,6 +468,7 @@ document.addEventListener('DOMContentLoaded', () => {
     language = lang;
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-de][data-en]').forEach(el => {el.textContent=el.dataset[lang];});
+    document.querySelectorAll('[data-clarity-rail]').forEach(el => el.setAttribute('aria-label', lang === 'en' ? 'Orientation' : 'Orientierung'));
     document.querySelectorAll('[data-language]').forEach(el => el.setAttribute('aria-pressed',String(el.dataset.language === lang)));
     document.querySelectorAll('a[data-href-de][data-href-en]').forEach(el => { el.setAttribute('href', el.dataset['href'+(lang === 'en' ? 'En' : 'De')]); });
     document.querySelectorAll('a[href]').forEach(el=>{
