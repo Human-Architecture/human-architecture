@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
   const q = new URLSearchParams(location.search);
   const isNewPage = document.body.classList.contains('ha-growth');
+  // Language controls are navigation controls, never form submissions.
+  document.querySelectorAll('button[data-language]:not([type])').forEach(button => { button.type = 'button'; });
   const allowedSources = new Set(['angebote','familien','babymesse','gutscheine','codex','sessions','gruender','mihira-ceremonia','kooperationen','organizations','mensch-und-tier','reitsport','schools','women-in-tech','events','body-language']);
   const source = allowedSources.has(q.get('source')) ? q.get('source') : (document.body.dataset.page || 'website');
   let language = q.get('lang') === 'en' ? 'en' : (document.documentElement.lang || 'de');
