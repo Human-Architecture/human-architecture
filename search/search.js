@@ -1,8 +1,9 @@
 (()=>{
   const corePages=[
     {title:'Makahiya × Human Architecture',url:'/kooperationen/performance/makahiya/',category:'HYROX, fitness & wellbeing partnership',description:'A tailored Human Architecture partnership proposal for Makahiya Fitness: three weekly integration sessions that complement HYROX, strength training and coaching.',terms:'makahiya sri lanka hyrox fitness wellness wellbeing hotel performance partnership recovery mobility breath'},
-    {title:'Upcoming events',url:'/events/',category:'Events',description:'See confirmed upcoming Human Architecture workshops and how to reserve a place.',terms:'events upcoming next workshop termine veranstaltungen body language clever fit 28 november'},
+    {title:'Public events',url:'/events/',category:'Events',description:'See the currently confirmed public Human Architecture experience and its practical details.',terms:'events public dates workshop termine veranstaltungen deep rest sound journey handpan'},
     {title:'BODY LANGUAGE workshop',url:'/body-language/en/',category:'Workshop',description:'A 90–120 minute group workshop for body awareness, meaningful reflection and a clearer personal focus.',terms:'body language workshop körper sprache group training awareness fitness'},
+    {title:'Western Astrology foundations',url:'/kurse/westliche-astrologie/',category:'Mihira Ceremonia',description:'A foundational learning format for understanding the language and structure of a Western astrology chart.',terms:'astrology astrologie western astrology westliche astrologie chart kurs grundlagen mihira ceremonia'},
     {title:'The Codex',url:'/codex/',category:'Human Architecture',description:'Explore Human Architecture readings, orientation and the current sky.',terms:'codex reading astrology current sky personal pattern'},
     {title:'Contact Human Architecture',url:'/#contact',category:'Contact',description:'Start a conversation about a programme, a partnership or a personal enquiry.',terms:'contact email enquiry collaboration conversation'}
   ];
