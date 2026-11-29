@@ -2113,14 +2113,20 @@ p {
 ========================================================= */
 
 .offerings .section-marker {
-  grid-column: 4 / span 6;
+  grid-column: 3 / span 7;
   margin-bottom: 26px;
 }
 
 .offerings__intro {
-  grid-column: 4 / span 6;
+  grid-column: 3 / span 7;
 
-  margin-bottom: 72px;
+  position: relative;
+
+  max-width: 760px;
+  margin-bottom: 52px;
+  padding: 30px 0 4px 32px;
+
+  border-left: 1px solid rgba(190, 155, 101, .56);
 }
 
 .offerings__intro h2 {
@@ -2132,6 +2138,8 @@ p {
   font-size: clamp(3rem, 4.35vw, 4.75rem);
   font-weight: 400;
   line-height: .99;
+
+  max-width: 11.5ch;
 }
 
 .offerings__intro h2 span {
@@ -2139,7 +2147,8 @@ p {
 }
 
 .offerings__intro p {
-  margin: 20px 0 0;
+  max-width: 39rem;
+  margin: 24px 0 0;
 
   color: var(--mineral-grey);
 }
@@ -2156,6 +2165,16 @@ p {
   border-bottom:
     1px solid
     var(--line-dark);
+
+  transition:
+    background-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.accordion-item:hover,
+.accordion-item:focus-within {
+  background: rgba(255,255,255,.42);
+  box-shadow: inset 3px 0 0 rgba(190, 155, 101, .74);
 }
 
 .accordion-item h3 {
@@ -2174,7 +2193,8 @@ p {
   gap: 17px;
   align-items: center;
 
-  padding: 24px 0;
+  min-height: 98px;
+  padding: 24px 20px 24px 0;
 
   border: 0;
 
@@ -2195,7 +2215,7 @@ p {
 .accordion-item h3 > button:focus-visible {
   color: var(--living-ocean);
 
-  padding-left: 7px;
+  padding-left: 14px;
 }
 
 .accordion-item
@@ -2449,14 +2469,23 @@ aria-expanded="true"
 
   position: relative;
 
-  min-height: 690px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.7vw, 26px);
+  align-items: stretch;
 
-  margin-top: 22px;
+  min-height: 0;
+
+  margin-top: 30px;
+  padding: clamp(36px, 4.4vw, 68px) 0;
 }
 
 .ecosystem__rings {
   position: absolute;
-  inset: 0;
+  inset: 3% 14%;
+
+  opacity: .72;
+  pointer-events: none;
 }
 
 .ecosystem__rings i {
@@ -2496,8 +2525,8 @@ aria-expanded="true"
   left: 50%;
   top: 50%;
 
-  width: 200px;
-  height: 145px;
+  width: 230px;
+  height: 166px;
 
   transform:
     translate(-50%,-50%);
@@ -2506,7 +2535,9 @@ aria-expanded="true"
   align-items: center;
   justify-content: center;
 
-  padding: 30px;
+  z-index: 0;
+
+  padding: 32px;
 
   border:
     1px solid
@@ -2520,6 +2551,9 @@ aria-expanded="true"
       rgba(169,200,201,.08),
       transparent 70%
     );
+
+  opacity: .42;
+  pointer-events: none;
 }
 
 .ecosystem__centre img {
@@ -2530,17 +2564,18 @@ aria-expanded="true"
 }
 
 .ecosystem-group {
-  position: absolute;
+  position: relative;
+  z-index: 1;
 
   box-sizing: border-box;
-  width: 272px;
-  min-height: 142px;
-  padding: 18px 20px 20px;
+  width: auto;
+  min-height: 214px;
+  padding: 25px 25px 27px;
 
   border: 1px solid rgba(169, 200, 201, .16);
   border-left-color: rgba(222, 195, 144, .56);
 
-  background: linear-gradient(105deg, rgba(12, 66, 80, .34), rgba(12, 66, 80, .05));
+  background: linear-gradient(128deg, rgba(6, 48, 61, .78), rgba(12, 66, 80, .30));
 
   transition:
     transform 420ms var(--ease),
@@ -2551,7 +2586,7 @@ aria-expanded="true"
 .ecosystem-group:hover {
   transform: translateY(-5px);
   border-color: rgba(222, 195, 144, .72);
-  background: linear-gradient(105deg, rgba(12, 66, 80, .62), rgba(12, 66, 80, .16));
+  background: linear-gradient(128deg, rgba(6, 48, 61, .92), rgba(12, 66, 80, .52));
 }
 
 .ecosystem-group:focus-visible {
@@ -2587,33 +2622,72 @@ aria-expanded="true"
 }
 
 .ecosystem-group--education {
-  left: 7%;
-  top: 7%;
+  left: auto;
+  top: auto;
 }
 
 .ecosystem-group--women {
-  right: 7%;
-  top: 7%;
+  right: auto;
+  top: auto;
 }
 
 .ecosystem-group--movement {
-  right: 0;
-  top: 42%;
+  right: auto;
+  top: auto;
 }
 
 .ecosystem-group--health {
-  right: 14%;
-  bottom: 4%;
+  right: auto;
+  bottom: auto;
 }
 
 .ecosystem-group--work {
-  left: 14%;
-  bottom: 4%;
+  left: auto;
+  bottom: auto;
 }
 
 .ecosystem-group--institutions {
-  left: 0;
-  top: 42%;
+  left: auto;
+  top: auto;
+}
+
+@media (max-width: 980px) {
+  .ecosystem {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .offerings .section-marker,
+  .offerings__intro {
+    grid-column: 1 / -1;
+  }
+
+  .offerings__intro {
+    margin-bottom: 34px;
+    padding: 22px 0 2px 20px;
+  }
+
+  .accordion-item h3 > button {
+    min-height: 82px;
+    padding-right: 8px;
+  }
+
+  .ecosystem {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 26px 0;
+  }
+
+  .ecosystem__rings,
+  .ecosystem__centre {
+    display: none;
+  }
+
+  .ecosystem-group {
+    min-height: 0;
+    padding: 22px 20px 24px;
+  }
 }
 
 .partnerships__link {
