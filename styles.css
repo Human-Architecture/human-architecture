@@ -2117,6 +2117,40 @@ p {
   margin-bottom: 26px;
 }
 
+.offerings {
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 82% 11%, rgba(200, 175, 139, .13), transparent 26rem),
+    linear-gradient(180deg, rgba(255,255,255,.32), rgba(244,247,243,.32));
+}
+
+.offerings::before {
+  content: "";
+
+  position: absolute;
+  right: clamp(-17rem, -10vw, -8rem);
+  top: clamp(4rem, 10vw, 10rem);
+
+  width: clamp(25rem, 43vw, 46rem);
+  aspect-ratio: 1;
+
+  border: 1px solid rgba(169, 135, 82, .13);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 clamp(2.8rem, 5vw, 5rem) rgba(169, 135, 82, .045),
+    0 0 0 clamp(5.6rem, 10vw, 10rem) rgba(169, 135, 82, .025);
+
+  pointer-events: none;
+}
+
+.offerings > .page-grid,
+.offerings > .accordion {
+  position: relative;
+  z-index: 1;
+}
+
 .offerings__intro {
   grid-column: 3 / span 7;
 
@@ -2159,6 +2193,8 @@ p {
   border-top:
     1px solid
     var(--line-dark);
+
+  background: rgba(255,255,255,.16);
 }
 
 .accordion-item {
@@ -2216,6 +2252,11 @@ p {
   color: var(--living-ocean);
 
   padding-left: 14px;
+}
+
+.accordion-item h3 > button:focus-visible {
+  outline: 2px solid var(--aged-brass);
+  outline-offset: -4px;
 }
 
 .accordion-item
