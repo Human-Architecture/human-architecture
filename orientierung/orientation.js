@@ -1,4 +1,11 @@
 (function () {
+  const guide = document.querySelector('.orientation-panel');
+  if (guide) {
+    guide.id = 'guide';
+    if (window.location.hash === '#guide') {
+      requestAnimationFrame(() => guide.scrollIntoView({ block: 'start' }));
+    }
+  }
   const form = document.querySelector('[data-orientation-form]');
   const result = document.querySelector('[data-orientation-result]');
   const title = document.querySelector('[data-result-title]');
