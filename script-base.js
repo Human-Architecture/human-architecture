@@ -1216,6 +1216,8 @@ const content =
       return;
     }
 
+    entryResult.hidden = false;
+
 
     const classification =
       entryResult.querySelector(
@@ -1298,6 +1300,15 @@ const content =
 
       );
 
+    }
+
+    if (!reducedMotion) {
+      window.setTimeout(() => {
+        entryResult.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest"
+        });
+      }, 80);
     }
 
   }
