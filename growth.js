@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const q = new URLSearchParams(location.search);
   const isNewPage = document.body.classList.contains('ha-growth');
-  const allowedSources = new Set(['familien','babymesse','gutscheine','codex','sessions','gruender','mihira-ceremonia','kooperationen']);
+  const allowedSources = new Set(['angebote','familien','babymesse','gutscheine','codex','sessions','gruender','mihira-ceremonia','kooperationen','organizations','mensch-und-tier','reitsport','schools','women-in-tech','events','body-language']);
   const source = allowedSources.has(q.get('source')) ? q.get('source') : (document.body.dataset.page || 'website');
   let language = q.get('lang') === 'en' ? 'en' : (document.documentElement.lang || 'de');
   document.querySelectorAll('.ha-menu nav').forEach(nav => {
@@ -438,7 +438,9 @@ document.addEventListener('DOMContentLoaded', () => {
     '/vertraege', '/custom-gpt-terms'
   ]);
   const normalizedPath = location.pathname.replace(/index\.html$/, '').replace(/\/$/, '') || '/';
-  const hero = document.querySelector('.ha-hero');
+  // A few public domain pages use their own editorial hero names, but should
+  // offer the same clear route back to orientation.
+  const hero = document.querySelector('.ha-hero, .org-hero, .school-hero');
   const isDocumentPage = document.body.classList.contains('legal-page') || document.body.classList.contains('withdrawal-page');
   if (isNewPage && hero && !isDocumentPage && !orientationRailExclusions.has(normalizedPath) && !document.querySelector('[data-clarity-rail]')) {
     const rail = document.createElement('aside');
