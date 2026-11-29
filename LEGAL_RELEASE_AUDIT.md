@@ -1,6 +1,6 @@
 # German-market release audit
 
-Status: source-level review, 23 November 2026. This is a release-control document, not legal advice or a legal opinion.
+Status: source-level review, updated 29 November 2026. This is a release-control document, not legal advice or a legal opinion.
 
 ## Verified in the source
 
@@ -10,7 +10,7 @@ Status: source-level review, 23 November 2026. This is a release-control documen
 | Privacy information | `/datenschutz/` identifies Vercel, Resend, PayPal, OpenAI (conditional), and the stated processing contexts. The business call number is listed separately from WhatsApp. |
 | Withdrawal route | `/widerruf/` provides a two-step submission flow, email alternative, and a business contact number. The endpoint limits method, origin, payload size, and confirms receipt by email when the provider is available. |
 | BODY LANGUAGE | The booking flow has explicit privacy and participation-terms acknowledgement, capacity enforcement, payment-link validation, and confirmation after payment matching. The booking close is enforced server-side at 28 November 2026, 15:00 Berlin time. |
-| Current events | Only BODY LANGUAGE, Advent of Astrology, and DEEP REST are in the active event journey. The source tests verify their poster, information, payment, and voucher routes. |
+| Current events | The public events overview now lists only the confirmed DEEP REST date. BODY LANGUAGE and Western Astrology are presented as year-round enquiry formats, not dated event tickets. |
 | Baseline headers | Vercel configuration sets MIME-sniffing, referrer, framing, and selected permissions protections. |
 
 ## Release blockers requiring verified business facts and legal review
@@ -22,6 +22,7 @@ Status: source-level review, 23 November 2026. This is a release-control documen
 5. **Sensitive data minimisation** — validate necessity and retention for health-related information and birth data. Do not collect special-category data unless the exact legal basis, explicit consent, access controls, and deletion process are operational.
 6. **International selling** — define the countries actively targeted and obtain country-specific review before marketing consumer services outside Germany.
 7. **Operational proof** — test live PayPal capture, Resend delivery, withdrawal acknowledgement, database retention/deletion, and incident handling after deployment. Source tests cannot prove production credentials or live service behaviour.
+8. **Hosted-payment links** — before promoting any direct PayPal link for DEEP REST, vouchers, a course, or any future event, verify that the exact offer, total price, date/place or delivery timing, cancellation/transfer terms, statutory withdrawal assessment, and confirmation email are available before or with the contract. A hosted checkout alone cannot supply the missing contractual information.
 
 ## Deeper form and API findings
 
@@ -30,6 +31,12 @@ Status: source-level review, 23 November 2026. This is a release-control documen
 - The Bella Blu request form is explicitly a local, non-transmitting preview. It does not require a live privacy notice until a receiving endpoint is enabled; do not activate it without one.
 - Several inactive RETURN endpoints remain in the repository. They are not part of the current events flow, but should be disabled or removed before a public launch if the service is no longer offered.
 - The publicly exposed API surface has uneven safeguards. The withdrawal endpoint has method, origin, content-type and payload-size controls; comparable rate limiting, request-size limits, and abuse controls require production-platform configuration or endpoint-by-endpoint implementation.
+
+## Corrections made during this audit
+
+- Removed the expired BODY LANGUAGE ticket entry from the public event overview and redirected the former booking URLs to the current enquiry route. The historic materials remain in the repository but are no longer a public purchase path.
+- Removed a header-script override that replaced the protected Codex booking flow with a separate hosted-payment URL. Codex 2027 now retains the secure booking and private-intake route defined on its own page.
+- Reduced the public event metadata to the single currently listed event, so structured data no longer advertises BODY LANGUAGE or the astrology course as dated public events.
 
 ## Legal baseline checked
 

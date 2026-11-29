@@ -15,6 +15,16 @@
       "source": "/codex/orientierung/",
       "destination": "/orientierung/",
       "permanent": true
+    },
+    {
+      "source": "/body-language/book/",
+      "destination": "/body-language/#anfrage",
+      "permanent": true
+    },
+    {
+      "source": "/body-language/en/book/",
+      "destination": "/body-language/en/#enquire",
+      "permanent": true
     }
   ],
   "crons": [

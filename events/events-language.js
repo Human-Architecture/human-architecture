@@ -24,26 +24,25 @@ document.addEventListener('DOMContentLoaded', () => {
   if (search) search.placeholder = 'Website durchsuchen';
   set('.site-search button', 'Suchen');
   set('.events-eyebrow', 'HUMAN ARCHITECTURE / KOMMENDE EVENTS');
-  set('.events-wrap h1', 'Was als Nächstes stattfindet.');
+  set('.events-wrap h1', 'Eine klare Einladung.');
+  set('.events-lead', 'Hier erscheinen nur bestätigte, datierte öffentliche Formate. Weitere Human-Architecture-Angebote bleiben über ihre eigenen, klaren Anfragewege ganzjährig erreichbar.');
+  document.querySelectorAll('.events-orientation div').forEach((item, index) => {
+    const copy = [
+      ['01 / ENTDECKEN', 'Öffne das Event für Atmosphäre, praktische Details und Hinweise zur Teilnahme.'],
+      ['02 / ENTSCHEIDEN', 'Wähle ein Ticket erst, wenn Datum, Ort, Preis und Rahmen für dich klar sind.'],
+      ['03 / WEITERGEHEN', 'Für fortlaufende Formate nutze die Angebotsübersicht oder die geführte Orientierung.']
+    ][index];
+    if (!copy) return;
+    item.querySelector('strong').textContent = copy[0];
+    item.querySelector('span').textContent = copy[1];
+  });
 
   const journeys = {
-    'event-card--body-language': {
-      detail: 'BODY LANGUAGE | KÖRPERSPRACHE',
-      title: 'Verstehe, was dein Training wirklich braucht.',
-      description: 'Ein geführter Gruppenworkshop für Bewegung, Training und Körperbewusstsein. Du gehst mit drei persönlichen Fokusbereichen für deine nächsten Trainingsschritte.',
-      actions: ['BODY LANGUAGE entdecken', 'Platz wählen & direkt zahlen', 'Als Gutschein schenken']
-    },
-    'event-card--astrology': {
-      detail: 'ADVENT OF ASTROLOGY',
-      title: 'Vier Sonntage, um westliche Astrologie zu verstehen.',
-      description: 'Ein Live-Onlinekurs mit vier 90-minütigen Sessions, digitalem Workbook und einer klaren, geerdeten Einführung in die westliche Astrologie.',
-      actions: ['Kurs entdecken', 'Platz wählen & direkt zahlen', 'Als Gutschein schenken']
-    },
     'event-card--deep-rest': {
       detail: 'DEEP REST · BREATHWORK · YOGA NIDRA · HANDPAN',
       title: 'Drei Elemente. Ein unbeschwerter Abend.',
       description: 'Geführtes Breathwork, Yoga Nidra und Live-Handpan-Sound in einer kleinen, gehaltenen Gruppe.',
-      actions: ['DEEP REST entdecken', 'Ticket wählen & direkt zahlen', 'Als Gutschein schenken']
+      actions: ['DEEP REST entdecken', 'Als Gutschein schenken']
     }
   };
 
@@ -60,4 +59,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (copy.actions[index]) action.textContent = copy.actions[index];
     });
   });
+
+  const note = document.querySelector('.events-note');
+  if (note) note.innerHTML = '<strong>Suchst du ein ganzjähriges Format?</strong> BODY LANGUAGE und Westliche Astrologie werden auf Anfrage statt als feste Event-Tickets angeboten. <a href="/body-language/#anfrage">BODY LANGUAGE anfragen</a> · <a href="/kurse/westliche-astrologie/#interesse">Interesse für Westliche Astrologie vormerken</a>.';
+  const labels = ['Alle Angebote ansehen', 'Passenden Einstieg finden', 'Format hosten'];
+  document.querySelectorAll('.events-nav a').forEach((link, index) => { if (labels[index]) link.textContent = labels[index]; });
 });

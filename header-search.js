@@ -25,12 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
     portrait.height = 1402;
   });
 
-  const octoberEntry = document.querySelector('a[href^="/codex/book/?offer=codex_2027_entry"]');
-  if (octoberEntry) {
-    octoberEntry.href = 'https://www.paypal.com/ncp/payment/JPQF7Y4QTZX3G';
-    octoberEntry.setAttribute('aria-label', 'Secure the Codex 2027 October entry for €111');
-  }
-
   const header = document.querySelector('header');
   if (!header) return;
 
