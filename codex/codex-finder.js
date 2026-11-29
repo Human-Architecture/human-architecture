@@ -13,6 +13,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const orientation = finder.querySelector('[data-codex-result="orientation"]');
   const prompt = finder.querySelector('[data-codex-finder-prompt]');
+  const selection = finder.querySelector('[data-codex-selection]');
+
+  const setSelection = (choice) => {
+    if (!selection) return;
+    const label = choice?.querySelector('strong')?.textContent?.trim();
+    if (!label) {
+      selection.hidden = true;
+      selection.textContent = '';
+      return;
+    }
+    const isGerman = document.documentElement.lang === 'de';
+    selection.textContent = isGerman ? `Ausgewählt: ${label}` : `Selected: ${label}`;
+    selection.hidden = false;
+  };
+
+  const refreshSelection = () => {
+    const choice = choices.find((item) => item.dataset.codexChoice === selectedChoice);
+    setSelection(choice || null);
+  };
+
+  document.querySelectorAll('[data-language]').forEach((button) => {
+    button.addEventListener('click', () => window.setTimeout(refreshSelection, 0));
+  });
 
   const updateSteps = (activeStep) => {
     steps.forEach((step, index) => {
@@ -45,6 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
       selectedChoice = choice.dataset.codexChoice;
       selectedScope = null;
       choices.forEach((item) => item.setAttribute('aria-pressed', String(item === choice)));
+      setSelection(choice);
       scopeChoices.forEach((item) => item.setAttribute('aria-pressed', 'false'));
       clearResults();
       if (reset) reset.hidden = true;
@@ -79,6 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
     selectedChoice = null;
     selectedScope = null;
     choices.forEach((item) => item.setAttribute('aria-pressed', 'false'));
+    setSelection(null);
     scopeChoices.forEach((item) => item.setAttribute('aria-pressed', 'false'));
     clearResults();
     if (scope) scope.hidden = true;

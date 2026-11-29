@@ -142,6 +142,14 @@ body.ha-growth[data-page="codex"] .codex-finder__question {
   text-transform: uppercase;
 }
 
+body.ha-growth[data-page="codex"] .codex-finder__instruction {
+  max-width: 62ch;
+  margin: 9px 0 0;
+  color: #365961;
+  font-size: .92rem;
+  line-height: 1.62;
+}
+
 body.ha-growth[data-page="codex"] .codex-finder__choices {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
@@ -160,6 +168,21 @@ body.ha-growth[data-page="codex"] .codex-finder__choice {
 body.ha-growth[data-page="codex"] .codex-finder__choice strong {
   font-size: .93rem;
   line-height: 1.55;
+}
+
+body.ha-growth[data-page="codex"] .codex-finder__choice::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  bottom: 17px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(6, 52, 66, .32);
+  border-radius: 50%;
+}
+
+body.ha-growth[data-page="codex"] .codex-finder__choice {
+  position: relative;
 }
 
 body.ha-growth[data-page="codex"] .codex-finder__choice--orientation {
@@ -190,6 +213,24 @@ body.ha-growth[data-page="codex"] .codex-finder__choice:hover strong,
 body.ha-growth[data-page="codex"] .codex-finder__choice:focus-visible strong,
 body.ha-growth[data-page="codex"] .codex-finder__choice[aria-pressed="true"] strong {
   color: #f9f5ed;
+}
+
+body.ha-growth[data-page="codex"] .codex-finder__choice[aria-pressed="true"]::after {
+  border-color: #dfc7a4;
+  background: #dfc7a4;
+  box-shadow: 0 0 0 4px rgba(223, 199, 164, .15);
+}
+
+body.ha-growth[data-page="codex"] .codex-finder__selection {
+  max-width: 760px;
+  margin: 18px 0 0;
+  padding: 13px 16px;
+  border-left: 2px solid #b69b77;
+  background: rgba(255, 253, 248, .68);
+  color: #174b58;
+  font: 700 .72rem/1.5 Manrope, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
 
 body.ha-growth[data-page="codex"] .codex-finder__choice:focus-visible {
@@ -347,7 +388,7 @@ body.ha-growth[data-page="codex"] #next-step {
   body.ha-growth[data-page="codex"] .codex-finder__steps li + li { padding-left: 9px; }
   body.ha-growth[data-page="codex"] .codex-finder__question { margin-top: 30px; }
   body.ha-growth[data-page="codex"] .codex-finder__choices { grid-template-columns: 1fr; margin-top: 30px; }
-  body.ha-growth[data-page="codex"] .codex-finder__choice { min-height: 0; }
+  body.ha-growth[data-page="codex"] .codex-finder__choice { min-height: 0; padding-right: 44px; }
   body.ha-growth[data-page="codex"] .codex-finder__principles { grid-template-columns: 1fr; margin-top: 30px; }
   body.ha-growth[data-page="codex"] .codex-finder__principles div { padding: 17px 0; }
   body.ha-growth[data-page="codex"] .codex-finder__principles div + div { padding-left: 0; border-left: 0; border-top: 1px solid rgba(6, 52, 66, .12); }
