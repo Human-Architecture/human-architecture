@@ -17,15 +17,8 @@
     if (!events || events.dataset.completeProgramme === 'true') return;
     events.dataset.completeProgramme = 'true';
 
-    const astrologyCard = card({
-        label: 'LIVE ONLINE COURSE', day: '29', month: 'Nov', weekday: 'Four Sundays',
-        title: { kicker: 'ADVENT OF ASTROLOGY', heading: 'Understand Western astrology.' },
-        description: 'Four live online sessions with a digital workbook: a clear introduction to reading the foundations of a natal chart.',
-        details: ['29 Nov · 6 Dec · 13 Dec · 20 Dec', '4 × 90 minutes · live online', '€220 individual', '€360 for two people'],
-        primary: { href: '/kurse/westliche-astrologie/', label: 'Choose a place & pay' }
-      });
     const bodyLanguageCard = Array.from(events.children).find((item) => item.textContent.includes('BODY LANGUAGE'));
     const deepRestCard = Array.from(events.children).find((item) => item.textContent.includes('DEEP REST'));
-    events.insertBefore(astrologyCard, deepRestCard || null);
+    if (bodyLanguageCard) bodyLanguageCard.remove();
   });
 })();
