@@ -460,6 +460,30 @@ document.addEventListener('DOMContentLoaded', () => {
     hero.after(rail);
   }
 
+  // Mihira Ceremonia is a distinct mentoring path. Name the situations it can
+  // hold before asking a visitor to choose a paid scope, while keeping clinical
+  // and addiction-related care clearly outside the offer.
+  if (isNewPage && (normalizedPath === '/mihira-ceremonia/mentoring' || location.pathname.includes('/mihira-ceremonia/mentoring/')) && !document.querySelector('#mentoring-focus')) {
+    const offers = document.getElementById('angebote');
+    if (offers) {
+      const focus = document.createElement('section');
+      focus.className = 'ha-section ha-focus-areas';
+      focus.id = 'mentoring-focus';
+      focus.innerHTML = `
+        <p class="ha-eyebrow" data-de="MÖGLICHE FOKUSFELDER" data-en="POSSIBLE FOCUS AREAS">MÖGLICHE FOKUSFELDER</p>
+        <h2 data-de="Wenn ein Übergang konkrete Aufmerksamkeit braucht." data-en="When a transition needs deliberate attention.">Wenn ein Übergang konkrete Aufmerksamkeit braucht.</h2>
+        <p class="ha-entry-intro" data-de="Mentoring ist sinnvoll, wenn du nicht nach einer fertigen Lösung suchst, sondern einen klaren Rahmen für einen realen nächsten Schritt. Wir klären zuerst, ob das Anliegen und der Rahmen zusammenpassen." data-en="Mentoring is useful when you are not looking for a ready-made solution, but for a clear frame around a real next step. First, we clarify whether the concern and the scope fit together.">Mentoring ist sinnvoll, wenn du nicht nach einer fertigen Lösung suchst, sondern einen klaren Rahmen für einen realen nächsten Schritt. Wir klären zuerst, ob das Anliegen und der Rahmen zusammenpassen.</p>
+        <div class="ha-focus-grid ha-focus-grid--three">
+          <article class="ha-focus-card"><span>01</span><h3 data-de="Beziehung, Grenzen &amp; Gespräch" data-en="Relationships, boundaries &amp; conversation">Beziehung, Grenzen &amp; Gespräch</h3><p data-de="Für eine Beziehung oder Verbindung, in der ein Gespräch, eine Grenze oder ein nächster Schritt bewusster werden soll." data-en="For a relationship or connection where a conversation, boundary or next step needs more deliberate attention.">Für eine Beziehung oder Verbindung, in der ein Gespräch, eine Grenze oder ein nächster Schritt bewusster werden soll.</p></article>
+          <article class="ha-focus-card"><span>02</span><h3 data-de="Übergang, Rolle &amp; Neuausrichtung" data-en="Transition, role &amp; reorientation">Übergang, Rolle &amp; Neuausrichtung</h3><p data-de="Für eine Veränderung in Arbeit, Familie oder persönlicher Rolle, die einen tragfähigen, alltagsnahen Rahmen braucht." data-en="For a change in work, family or personal role that needs a workable, everyday frame.">Für eine Veränderung in Arbeit, Familie oder persönlicher Rolle, die einen tragfähigen, alltagsnahen Rahmen braucht.</p></article>
+          <article class="ha-focus-card"><span>03</span><h3 data-de="Gewohnheiten &amp; persönliche Zusagen" data-en="Habits &amp; personal commitments">Gewohnheiten &amp; persönliche Zusagen</h3><p data-de="Für eine Veränderung, die du ernsthaft verfolgen möchtest – etwa im Umgang mit Zeit, Routinen oder einem persönlichen Vorhaben." data-en="For a change you want to pursue seriously—such as how you use time, routines or a personal commitment.">Für eine Veränderung, die du ernsthaft verfolgen möchtest – etwa im Umgang mit Zeit, Routinen oder einem persönlichen Vorhaben.</p></article>
+        </div>
+        <p class="ha-focus-note" data-de="Mentoring ist keine medizinische, psychotherapeutische oder suchtbezogene Behandlung. Bei Gewichts-, Ess- oder Rauchthemen kann es eine ergänzende Reflexion über Alltag und Entscheidungen sein; für Diagnostik, Behandlung oder Rauchstopp-Unterstützung braucht es qualifizierte Fachhilfe." data-en="Mentoring is not medical, psychotherapeutic or addiction treatment. For weight, eating or smoking concerns, it can be a complementary reflection on everyday life and decisions; diagnosis, treatment and smoking-cessation support require qualified professional care.">Mentoring ist keine medizinische, psychotherapeutische oder suchtbezogene Behandlung. Bei Gewichts-, Ess- oder Rauchthemen kann es eine ergänzende Reflexion über Alltag und Entscheidungen sein; für Diagnostik, Behandlung oder Rauchstopp-Unterstützung braucht es qualifizierte Fachhilfe.</p>
+      `;
+      offers.before(focus);
+    }
+  }
+
   function updateVoucher(){
     if(!voucher || !voucherLink) return;
     const paymentUrl = voucherPayments[voucher.value];
