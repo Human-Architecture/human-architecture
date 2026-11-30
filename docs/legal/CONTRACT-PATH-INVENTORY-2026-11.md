@@ -26,6 +26,10 @@ Ein Angebot wird erst zahlbar oder verbindlich, wenn die passende Angebotsinform
 4. Keine Online-Zahlung aktiv bewerben, wenn die konkreten Pflichtinformationen und die Vertragsbestätigung nicht nachweisbar bereitstehen.
 5. Keine personenbezogenen Vertragsdetails in offene E-Mail-/WhatsApp-Verläufe verlagern, wenn ein sicherer vereinbarter Weg erforderlich ist.
 
+## Aktuell besonders zu prüfende Zahlungswege
+
+Der Quellbestand enthält Zahlungs- oder Buchungseinstiege für BODY LANGUAGE, einzelne Codex-Angebote, DEEP REST, Gutscheine und ein Kooperationsangebot. Vor öffentlicher Bewerbung jedes einzelnen Einstiegs werden Angebot, Preis, Steuerhinweis, Leistungszeitpunkt, Vertragsannahme, Bestätigung und gesetzliche Verbraucherinformationen als zusammenhängender Ablauf getestet. Historische BODY-LANGUAGE-Ticketbedingungen sind ausdrücklich nicht mehr als aktuelle Bedingungen verwendbar.
+
 ## Nachweise pro verbindlichem Vertrag
 
 - Angebots-/AGB-Version und Zeitpunkt
