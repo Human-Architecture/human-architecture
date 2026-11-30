@@ -91,6 +91,45 @@ document.addEventListener('DOMContentLoaded',()=>{
  };
  addSharedRefinement();
  addExperienceSystem();
+ const addAppShell=()=>{
+  const currentPath=location.pathname.replace(/\/$/,'');
+  const documentOnlyPaths=new Set(['/datenschutz','/impressum','/widerruf','/rechtliches','/vertraege','/custom-gpt-terms']);
+  if(documentOnlyPaths.has(currentPath)||document.body.classList.contains('codex-reading'))return;
+  if(!document.querySelector('[data-app-shell-styles]')){
+   const stylesheet=document.createElement('link');
+   stylesheet.rel='stylesheet';
+   stylesheet.href='/app-shell.css';
+   stylesheet.dataset.appShellStyles='';
+   document.head.append(stylesheet);
+  }
+  const progress=document.createElement('div');
+  progress.className='ha-reading-progress';
+  progress.setAttribute('aria-hidden','true');
+  progress.innerHTML='<i></i>';
+  const top=document.createElement('button');
+  top.type='button';
+  top.className='ha-return-top';
+  top.hidden=true;
+  top.dataset.backToTop='';
+  top.setAttribute('aria-label',document.documentElement.lang.toLowerCase().startsWith('en')?'Back to top':'Nach oben');
+  top.textContent='↑';
+  top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.body.append(progress,top);
+  let queued=false;
+  const update=()=>{
+   queued=false;
+   const range=Math.max(document.documentElement.scrollHeight-window.innerHeight,1);
+   const value=Math.min(100,Math.max(0,(window.scrollY/range)*100));
+   progress.style.setProperty('--ha-reading-progress',`${value}%`);
+   const visible=window.scrollY>window.innerHeight*.7;
+   top.hidden=!visible;
+   top.classList.toggle('is-visible',visible);
+  };
+  const requestUpdate=()=>{if(!queued){queued=true;requestAnimationFrame(update);}};
+  window.addEventListener('scroll',requestUpdate,{passive:true});
+  window.addEventListener('resize',requestUpdate,{passive:true});
+  update();
+ };
  const addOrientationLauncher=()=>{
   const currentPath=location.pathname.replace(/\/$/,'');
   const documentOnlyPaths=new Set(['/datenschutz','/impressum','/widerruf','/rechtliches','/vertraege','/custom-gpt-terms']);
@@ -115,6 +154,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   return launcher;
  };
  const orientationLauncher=addOrientationLauncher();
+ addAppShell();
  const orientationSource=()=>{
   const page=document.body?.dataset?.page;
   if(page&&/^[a-z0-9-]{1,48}$/i.test(page))return page;
@@ -149,6 +189,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    document.querySelectorAll('[data-site-events-link]').forEach(link=>{link.textContent=lang==='en'?'Upcoming events':'Nächste Termine';link.setAttribute('aria-label',lang==='en'?'View upcoming events':'Nächste Veranstaltungen ansehen');});
    document.querySelectorAll('[data-site-search-link]').forEach(link=>{const label=lang==='en'?'Search':'Suche';const labelNode=link.querySelector('.site-search-control__label');if(labelNode)labelNode.textContent=label;link.setAttribute('aria-label',lang==='en'?'Search the Human Architecture site':'Human-Architecture-Website durchsuchen');});
    document.querySelectorAll('[data-orientation-launcher]').forEach(link=>{const label=lang==='en'?'Find your next step':'Passenden Einstieg finden';const labelNode=link.querySelector('.orientation-launcher__label');if(labelNode)labelNode.textContent=label;link.setAttribute('aria-label',label);link.href=`/orientierung/?${new URLSearchParams({lang,source:orientationSource()})}`;});
+   document.querySelectorAll('[data-back-to-top]').forEach(button=>button.setAttribute('aria-label',lang==='en'?'Back to top':'Nach oben'));
   document.querySelectorAll('a[data-en="Explore workshop (German)"]').forEach(link=>{link.dataset.en='Explore workshop';link.textContent=link.dataset[lang];link.setAttribute('href',lang==='en'?'/body-language/en/':'/body-language/');});
   document.querySelectorAll('[data-de*="90-minütige Workshop"]').forEach(el=>{el.dataset.de=el.dataset.de.replace('90-minütige','90–120-minütige');el.dataset.en=el.dataset.en.replace('90-minute','90–120 minute').replace(' The workshop page is in German.','');el.textContent=el.dataset[lang];});
   document.querySelectorAll('a[href]').forEach(a=>{
