@@ -66,3 +66,22 @@ body.ha-growth details>summary:hover{color:#0b6272}
 @media(max-width:760px){.ecosystem{min-height:0;grid-template-columns:1fr;gap:0}.ecosystem-group{width:auto;min-height:0;padding:26px 0;background:transparent}.ecosystem-group h3{font-size:clamp(1.7rem,8vw,2.15rem)}}
 @media(min-width:761px) and (max-width:980px){.ecosystem{grid-template-columns:repeat(2,minmax(0,1fr))}.ecosystem-group{min-height:230px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+/* A shared decision surface: choices, disclosures and forms should feel like
+   parts of one calm product, wherever a visitor encounters them. */
+body.ha-growth .ha-grid{align-items:stretch}
+body.ha-growth .ha-card{position:relative;isolation:isolate;transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease}
+body.ha-growth .ha-card:hover{transform:translateY(-2px)}
+body.ha-growth .ha-card:focus-within{border-color:rgba(183,143,92,.78);box-shadow:0 20px 42px rgba(5,42,51,.10)}
+body.ha-growth :is(input,textarea,select){min-height:48px;border-radius:0;box-shadow:none;transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+body.ha-growth textarea{min-height:132px;padding-top:.85rem}
+body.ha-growth :is(input,textarea,select):focus{border-color:#9b7747;box-shadow:0 0 0 3px rgba(200,175,139,.24);outline:0}
+body.ha-growth details:not(.ha-menu){border-top:1px solid var(--ha-fine-line)}
+body.ha-growth details:not(.ha-menu):last-child{border-bottom:1px solid var(--ha-fine-line)}
+body.ha-growth details:not(.ha-menu)>summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:58px;padding:.9rem 0;font-weight:600;list-style:none}
+body.ha-growth details:not(.ha-menu)>summary::-webkit-details-marker{display:none}
+body.ha-growth details:not(.ha-menu)>summary::after{content:'+';flex:0 0 auto;color:#9b7747;font:400 1.65rem/1 'Cormorant Garamond',Georgia,serif;transition:transform .2s ease}
+body.ha-growth details:not(.ha-menu)[open]>summary::after{transform:rotate(45deg)}
+body.ha-growth details:not(.ha-menu)> :not(summary){max-width:68ch;padding-bottom:1.3rem}
+body.ha-growth .ha-text-link{font-weight:700;text-decoration-thickness:1px;text-underline-offset:6px}
+body.ha-growth .ha-text-link:hover{color:#0b6272}
+@media(max-width:760px){body.ha-growth .ha-card:hover{transform:none}body.ha-growth details:not(.ha-menu)>summary{min-height:54px}}
