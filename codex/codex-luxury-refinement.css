@@ -221,16 +221,43 @@ body.ha-growth[data-page="codex"] .codex-finder__choice[aria-pressed="true"]::af
   box-shadow: 0 0 0 4px rgba(223, 199, 164, .15);
 }
 
-body.ha-growth[data-page="codex"] .codex-finder__selection {
-  max-width: 760px;
+body.ha-growth[data-page="codex"] .codex-finder__selection-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  max-width: 800px;
   margin: 18px 0 0;
   padding: 13px 16px;
   border-left: 2px solid #b69b77;
   background: rgba(255, 253, 248, .68);
+}
+
+body.ha-growth[data-page="codex"] .codex-finder__selection {
+  margin: 0;
   color: #174b58;
   font: 700 .72rem/1.5 Manrope, sans-serif;
   letter-spacing: .08em;
   text-transform: uppercase;
+}
+
+body.ha-growth[data-page="codex"] .codex-finder__change {
+  flex: 0 0 auto;
+  padding: 5px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(6, 52, 66, .55);
+  background: transparent;
+  color: #174b58;
+  font: 700 .64rem/1.35 Manrope, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+body.ha-growth[data-page="codex"] .codex-finder__change:hover,
+body.ha-growth[data-page="codex"] .codex-finder__change:focus-visible {
+  color: #806947;
+  outline: none;
 }
 
 body.ha-growth[data-page="codex"] .codex-finder__choice:focus-visible {
@@ -394,6 +421,7 @@ body.ha-growth[data-page="codex"] #next-step {
   body.ha-growth[data-page="codex"] .codex-finder__principles div + div { padding-left: 0; border-left: 0; border-top: 1px solid rgba(6, 52, 66, .12); }
   body.ha-growth[data-page="codex"] .codex-finder__choice--orientation { grid-column: auto; }
   body.ha-growth[data-page="codex"] .codex-finder__scope { margin-top: 32px; }
+  body.ha-growth[data-page="codex"] .codex-finder__selection-row { align-items: flex-start; flex-direction: column; gap: 9px; }
   body.ha-growth[data-page="codex"] .codex-finder__result { box-shadow: 10px 10px 0 rgba(6, 52, 66, .07); }
   body.ha-interior.ha-growth[data-page="codex"] .codex-visual-pause { grid-template-columns: 1fr; margin-top: 32px; }
   body.ha-interior.ha-growth[data-page="codex"] .codex-visual-pause img { min-height: 0; aspect-ratio: 4 / 5; }

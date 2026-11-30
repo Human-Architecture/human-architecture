@@ -14,18 +14,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const orientation = finder.querySelector('[data-codex-result="orientation"]');
   const prompt = finder.querySelector('[data-codex-finder-prompt]');
   const selection = finder.querySelector('[data-codex-selection]');
+  const selectionRow = finder.querySelector('[data-codex-selection-row]');
+  const changeChoice = finder.querySelector('[data-codex-change-choice]');
 
   const setSelection = (choice) => {
     if (!selection) return;
     const label = choice?.querySelector('strong')?.textContent?.trim();
     if (!label) {
-      selection.hidden = true;
       selection.textContent = '';
+      if (selectionRow) selectionRow.hidden = true;
       return;
     }
     const isGerman = document.documentElement.lang === 'de';
     selection.textContent = isGerman ? `Ausgewählt: ${label}` : `Selected: ${label}`;
-    selection.hidden = false;
+    if (selectionRow) selectionRow.hidden = false;
   };
 
   const refreshSelection = () => {
@@ -109,6 +111,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (scope) scope.hidden = true;
     if (prompt) prompt.hidden = true;
     reset.hidden = true;
+    updateSteps(1);
+    finder.querySelector('.codex-finder__question')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  changeChoice?.addEventListener('click', () => {
+    selectedChoice = null;
+    selectedScope = null;
+    choices.forEach((item) => item.setAttribute('aria-pressed', 'false'));
+    scopeChoices.forEach((item) => item.setAttribute('aria-pressed', 'false'));
+    setSelection(null);
+    clearResults();
+    if (scope) scope.hidden = true;
+    if (prompt) prompt.hidden = true;
+    if (reset) reset.hidden = true;
     updateSteps(1);
     finder.querySelector('.codex-finder__question')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
