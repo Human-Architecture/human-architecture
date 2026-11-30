@@ -1130,6 +1130,30 @@ p {
   background: #dec390;
 }
 
+/* A precise, low-key reading progress line makes the homepage feel like a
+   considered guided journey rather than an endlessly long landing page. */
+.journey-progress {
+  position: fixed;
+  z-index: 160;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  pointer-events: none;
+  background: rgba(222,195,144,.16);
+}
+
+.journey-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #c6a66f, #f0d9aa 68%, #c6a66f);
+  box-shadow: 0 0 10px rgba(222,195,144,.58);
+  transition: transform 120ms linear;
+}
+
 
 /* =========================================================
    10 — HUMAN SYSTEM

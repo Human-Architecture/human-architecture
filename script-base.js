@@ -59,6 +59,33 @@ document.addEventListener("DOMContentLoaded", () => {
     { passive: true }
   );
 
+  /* A quiet progress signal makes a long editorial page feel navigable without
+     competing with the content or becoming another call-to-action. */
+  const journeyProgress = document.querySelector("[data-journey-progress]");
+
+  function updateJourneyProgress() {
+    if (!journeyProgress) return;
+
+    const documentHeight =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress = documentHeight > 0
+      ? Math.min(1, Math.max(0, window.scrollY / documentHeight))
+      : 0;
+
+    journeyProgress.style.transform = `scaleX(${progress})`;
+  }
+
+  updateJourneyProgress();
+
+  window.addEventListener(
+    "scroll",
+    updateJourneyProgress,
+    { passive: true }
+  );
+
+  window.addEventListener("resize", updateJourneyProgress, { passive: true });
+
 
 
   /* =======================================================
