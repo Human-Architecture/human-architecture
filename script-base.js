@@ -745,6 +745,12 @@ const content =
       }
     );
 
+    const systemDiagram = document.querySelector("[data-system-diagram]");
+
+    if (systemDiagram) {
+      systemDiagram.dataset.activeSystem = key;
+    }
+
 
     const eyebrow =
       systemResponse.querySelector(

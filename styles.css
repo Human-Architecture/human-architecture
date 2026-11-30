@@ -1202,6 +1202,21 @@ p {
   color: var(--mineral-grey);
 }
 
+.system-intro__hint {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 28px !important;
+  padding: 10px 14px;
+  border: 1px solid rgba(11,98,114,.18);
+  border-radius: 999px;
+  background: rgba(244,247,243,.68);
+  color: var(--living-ocean) !important;
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: .025em;
+}
+
 .system-figure {
   grid-column: 7 / -1;
 
@@ -1210,6 +1225,7 @@ p {
 
 .system-diagram {
   position: relative;
+  isolation: isolate;
 
   width: min(100%, 700px);
   aspect-ratio: 1;
@@ -1230,6 +1246,25 @@ p {
     conic-gradient(from 120deg, transparent 0 24%, rgba(222, 195, 144, .16) 34%, transparent 44% 70%, rgba(11, 98, 114, .09) 82%, transparent 92%);
   filter: blur(1px);
   animation: system-orbit-drift 22s linear infinite;
+}
+
+.system-diagram::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 20%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(222,195,144,.20), transparent 67%);
+  filter: blur(14px);
+  opacity: 0;
+  transform: scale(.8);
+  transition: opacity 420ms ease, transform 700ms var(--ease);
+}
+
+.system-diagram[data-active-system]::after {
+  opacity: 1;
+  transform: scale(1.16);
 }
 
 .system-connections {
@@ -1391,9 +1426,12 @@ p {
   grid-column: 3 / span 4;
 
   margin-top: 34px;
-  padding-top: 26px;
+  padding: 28px 30px 30px;
 
-  border-top: 1px solid var(--line-dark);
+  border: 1px solid rgba(11,98,114,.16);
+  border-left: 3px solid var(--human-sand);
+  background: rgba(255,255,255,.48);
+  box-shadow: 0 16px 34px rgba(6,52,66,.045);
 }
 
 .system-response__eyebrow {
