@@ -155,6 +155,28 @@ document.addEventListener('DOMContentLoaded',()=>{
  };
  const orientationLauncher=addOrientationLauncher();
  addAppShell();
+ const addRouteClarity=()=>{
+  const path=location.pathname.replace(/index\.html$/,'').replace(/\/$/,'')||'/';
+  const routes={
+   '/angebote':{de:['KURZ ORIENTIERT','Diese Übersicht passt, wenn du noch vergleichst.','Wähle erst deinen Kontext, dann sieh dir Umfang und nächsten Schritt an.','Angebote vergleichen','/angebote/#vertiefen'],en:['AT A GLANCE','This overview is for you if you are still comparing.','Choose your context first, then review scope and the next step.','Compare offers','/angebote/#vertiefen']},
+   '/codex':{de:['KURZ ORIENTIERT','Der Codex passt zu einer persönlichen Frage oder einem wiederkehrenden Thema.','Wähle zuerst, was du klarer sehen möchtest. Der Wegweiser zeigt dir anschließend die passende Form der Vertiefung.','Zum Codex-Wegweiser','/codex/#codex-finder'],en:['AT A GLANCE','The Codex suits a personal question or a recurring theme.','First choose what you would like to see more clearly. The guide then shows a fitting way to explore it.','Open the Codex guide','/codex/#codex-finder']},
+   '/sessions':{de:['KURZ ORIENTIERT','Sessions passen, wenn du Körperzeit, Berührung oder bewusste Regulation suchst.','Lies die Schwerpunkte in Ruhe und nutze den kurzen Wegweiser, wenn du den Rahmen noch eingrenzen möchtest.','Sessions ansehen','/sessions/#schwerpunkte'],en:['AT A GLANCE','Sessions suit a need for body time, touch or considered regulation.','Review the focus areas at your own pace and use the short guide if you still want to narrow the frame.','View sessions','/sessions/#schwerpunkte']},
+   '/sessions/koerperarbeit':{de:['KURZ ORIENTIERT','Körperarbeit passt, wenn Berührung und ein ruhiger, individueller Rahmen für dich stimmig sind.','Die Seite erklärt Ablauf und Möglichkeiten; die persönliche Eignung wird vor einer Buchung gemeinsam geklärt.','Körperarbeit entdecken','/sessions/koerperarbeit/#formate'],en:['AT A GLANCE','Bodywork may suit you when touch and a calm individual setting feel appropriate.','This page explains the process and options; personal suitability is clarified together before booking.','Explore bodywork','/sessions/koerperarbeit/#formate']},
+   '/mihira-ceremonia':{de:['KURZ ORIENTIERT','Mihira Ceremonia ist für Übergänge, Veränderung und bewusst gestaltete persönliche Räume.','Wähle die Situation, die deiner am nächsten kommt. Danach siehst du, ob ein Gespräch oder ein Format sinnvoll ist.','Einstieg finden','/mihira-ceremonia/#guide'],en:['AT A GLANCE','Mihira Ceremonia is for transitions, change and intentionally held personal spaces.','Choose the situation closest to yours. Then you can see whether a conversation or a format makes sense.','Find your entry','/mihira-ceremonia/#guide']},
+   '/familien':{de:['KURZ ORIENTIERT','Diese Seite ist für Eltern, Familien und Übergänge im Familienalltag.','Beginne mit dem Thema, das gerade im Vordergrund steht. Die jeweiligen Seiten erklären Rahmen und nächsten Schritt.','Familienangebote ansehen','/familien/#angebote'],en:['AT A GLANCE','This page is for parents, families and transitions in family life.','Begin with the topic that is most present right now. The relevant pages explain the frame and next step.','View family offers','/familien/#angebote']},
+   '/organizations':{de:['KURZ ORIENTIERT','Diese Seite ist für Teams, Führung und Organisationen mit einem konkreten gemeinsamen Anliegen.','Vergleiche die Formate nach Anlass und Gruppe. Ziel, Rahmen und Zugänglichkeit werden vorab gemeinsam abgestimmt.','Formate ansehen','/organizations/#erlebnisformate'],en:['AT A GLANCE','This page is for teams, leadership and organisations with a concrete shared concern.','Compare formats by occasion and group. Purpose, setting and accessibility are agreed together in advance.','View formats','/organizations/#erlebnisformate']},
+   '/kooperationen':{de:['KURZ ORIENTIERT','Diese Seite ist für Orte, Communities und Projekte mit einer konkreten Kooperationsidee.','Beschreibe zuerst Anlass, Menschen und Rahmen. Dann lässt sich gemeinsam prüfen, ob ein passendes Format entsteht.','Kooperationsidee einordnen','/kooperationen/#anfrage'],en:['AT A GLANCE','This page is for venues, communities and projects with a concrete partnership idea.','Start with the occasion, people and setting. Then we can consider together whether a fitting format can emerge.','Frame a partnership idea','/kooperationen/#anfrage']}
+  };
+  const copy=routes[path];
+  const hero=document.querySelector('main > .ha-hero');
+  if(!copy||!hero||document.querySelector('[data-route-clarity]'))return;
+  const rail=document.createElement('aside');
+  rail.className='ha-route-clarity';
+  rail.dataset.routeClarity='';
+  rail.innerHTML=`<p class="ha-route-clarity__eyebrow" data-de="${copy.de[0]}" data-en="${copy.en[0]}">${copy.de[0]}</p><div class="ha-route-clarity__copy"><p data-de="${copy.de[1]}" data-en="${copy.en[1]}">${copy.de[1]}</p><p data-de="${copy.de[2]}" data-en="${copy.en[2]}">${copy.de[2]}</p></div><a class="ha-route-clarity__link" href="${copy.de[4]}" data-de="${copy.de[3]} →" data-en="${copy.en[3]} →">${copy.de[3]} →</a>`;
+  hero.after(rail);
+ };
+ addRouteClarity();
  const orientationSource=()=>{
   const page=document.body?.dataset?.page;
   if(page&&/^[a-z0-9-]{1,48}$/i.test(page))return page;
@@ -202,6 +224,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     const u=new URL(a.getAttribute('href'),location.href);
     if(u.origin===location.origin && normalize(u.pathname)===normalize(location.pathname)&&!u.hash)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
    });
+  });
+  document.querySelectorAll('[data-route-clarity]').forEach(root=>{
+   root.querySelectorAll('[data-de][data-en]').forEach(el=>{el.textContent=el.dataset[lang];});
   });
    document.querySelectorAll('a[data-de-href][data-en-href]').forEach(link=>{link.setAttribute('href',link.dataset[lang==='en'?'enHref':'deHref']);});
    document.querySelectorAll('[data-site-events-link]').forEach(link=>{link.textContent=lang==='en'?'Upcoming events':'Nächste Termine';link.setAttribute('aria-label',lang==='en'?'View upcoming events':'Nächste Veranstaltungen ansehen');});
