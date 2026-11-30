@@ -5,7 +5,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   refinement.href='/orientierung/orientation-refinement.css';
   document.head.append(refinement);
  }
- const roots=document.querySelectorAll('.ha-wayfinding,.ha-site-directory,.ha-entry,.ha-footer');
+ // Keep the visible site navigation in the same state as the page itself.
+ // This matters most when someone is comparing adjacent offers: the current
+ // location must remain recognisable without relying on colour alone.
+ const roots=document.querySelectorAll('header,.ha-wayfinding,.ha-site-directory,.ha-entry,.ha-footer');
  const addCustomGptTermsLink=()=>{
   document.querySelectorAll('.ha-footer nav').forEach(nav=>{
    if(nav.querySelector('[data-custom-gpt-terms-link]'))return;

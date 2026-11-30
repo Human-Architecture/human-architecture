@@ -59,3 +59,7 @@
 #find-your-way .ha-entry-card:hover span,#find-your-way .ha-entry-card:focus-visible span{transform:translateX(4px)}
 #find-your-way .ha-entry-card:focus-visible{outline:3px solid #0b5361;outline-offset:5px}
 @media(prefers-reduced-motion:reduce){#find-your-way .ha-entry-card::after,#find-your-way .ha-entry-card span{transition:none}}
+
+/* A location is signalled by weight and a gold rule, rather than by a fragile
+   colour-only change. It remains visible in the compact menu as well. */
+.site-header nav a[aria-current=page],.ha-header nav a[aria-current=page]{position:relative;color:#fffdf8!important;font-weight:700}.site-header nav a[aria-current=page]::after,.ha-header nav a[aria-current=page]::after{content:"";position:absolute;right:0;bottom:-8px;left:0;height:2px;background:#c8af8b}@media(max-width:900px){.site-header nav a[aria-current=page],.ha-header nav a[aria-current=page]{padding-left:12px;border-left:2px solid #c8af8b}.site-header nav a[aria-current=page]::after,.ha-header nav a[aria-current=page]::after{display:none}}
