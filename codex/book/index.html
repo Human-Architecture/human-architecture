@@ -1,1 +1,47 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Secure Codex booking | Human Architecture</title><meta name="description" content="Secure booking for a Human Architecture Codex reading. Your private intake link is sent after payment."><meta name="robots" content="noindex"><link rel="stylesheet" href="../codex-readings.css"><link rel="stylesheet" href="/site-experience-system.css"><link rel="stylesheet" href="../secure-form.css"></head><body class="codex-reading"><header class="cr-top"><div class="cr-shell"><a class="cr-brand" href="/codex/">Mihira Ceremonia · The Codex</a></div></header><main class="cr-shell cr-offer"><a class="cr-back" href="/codex/">← Back to The Codex</a><p class="cr-kicker">SECURE BOOKING</p><h1>BEGIN WITH THE<br>RIGHT AMOUNT OF INFORMATION.</h1><div class="cr-offer-grid"><div><p class="cr-lead" id="offer-name">Choose your introductory reading.</p><p>You will be sent a private intake link after successful payment. Please do not email birth information.</p><p class="cr-draft">Not sure which reading fits? <a href="/orientierung/?lang=en">Use the short orientation questionnaire first.</a> It does not ask for birth information.</p><form id="booking-form" class="cr-form"><label>Full name<input name="name" autocomplete="name" required maxlength="120"></label><label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label><label class="cr-check"><input name="privacy" type="checkbox" required> I have read the <a href="/datenschutz/" target="_blank" rel="noopener">privacy information</a> and agree that my details may be used to process this booking.</label><button class="cr-button" type="submit">Continue to secure payment</button><p id="form-message" class="cr-draft" role="status"></p></form></div><aside><ul class="cr-facts"><li><b>Step 1</b>Secure payment</li><li><b>Step 2</b>Private intake link by email</li><li><b>Step 3</b>Written reading delivered by email</li></ul></aside></div></main><script src="booking.js"></script></body></html>
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Codex anfragen | Human Architecture</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Bitte kläre den passenden Codex-Rahmen zuerst persönlich und schriftlich.">
+  <link rel="stylesheet" href="../codex-readings.css">
+  <link rel="stylesheet" href="/site-experience-system.css">
+</head>
+<body class="codex-reading">
+  <header class="cr-top"><div class="cr-shell"><a class="cr-brand" href="/codex/">HUMAN ARCHITECTURE · DER CODEX</a></div></header>
+  <main class="cr-shell cr-offer">
+    <a class="cr-back" href="/codex/">← Zurück zum Codex</a>
+    <p class="cr-kicker">NÄCHSTER SCHRITT</p>
+    <h1>ZUERST DEN<br>PASSENDEN RAHMEN KLÄREN.</h1>
+    <div class="cr-offer-grid"><div>
+      <p class="cr-lead">Der direkte Checkout ist bewusst nicht geöffnet. Eine kurze Anfrage stellt sicher, dass Umfang, Lieferzeit, Preis und der geschützte Weg für persönliche Angaben vor einer verbindlichen Vereinbarung klar sind.</p>
+      <p>Bitte sende Geburtsdaten nicht per E-Mail und nicht über dieses Formular. Wenn sie für das gewählte Format benötigt werden, erhältst du nach der schriftlichen Klärung einen vereinbarten privaten Weg.</p>
+      <a id="enquiry-link" class="cr-button" href="/codex/anfrage/?format=open&amp;lang=de">Codex anfragen</a>
+    </div><aside><ul class="cr-facts"><li><b>1</b>Kurze Anfrage</li><li><b>2</b>Persönliche Klärung von Passung und Rahmen</li><li><b>3</b>Schriftliche Vereinbarung vor einer Bestellung</li></ul></aside></div>
+  </main>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const language = params.get('lang') === 'en' ? 'en' : 'de';
+      const offers = new Set(['current_sky', 'personal_pattern', 'astrological_foundations', 'introduction', 'personal', 'context']);
+      const format = offers.has(params.get('offer')) ? params.get('offer') : 'open';
+      const href = `/codex/anfrage/?format=${format}&lang=${language}`;
+      document.querySelector('#enquiry-link').href = href;
+      if (language === 'en') {
+        document.documentElement.lang = 'en'; document.title = 'Request a Codex | Human Architecture';
+        document.querySelector('.cr-back').textContent = '← Back to The Codex';
+        document.querySelector('.cr-kicker').textContent = 'NEXT STEP';
+        document.querySelector('h1').innerHTML = 'FIRST AGREE<br>THE RIGHT FRAME.';
+        document.querySelector('.cr-lead').textContent = 'The direct checkout is intentionally not open. A short enquiry makes sure that scope, delivery timing, price and the protected route for personal information are clear before any binding agreement.';
+        document.querySelectorAll('.cr-offer-grid p')[1].textContent = 'Please do not send birth information by email or through this form. If it is needed for the chosen format, you will receive an agreed private route after the written clarification.';
+        document.querySelector('#enquiry-link').textContent = 'Request a Codex';
+        document.querySelectorAll('.cr-facts li')[0].innerHTML = '<b>1</b>Short enquiry';
+        document.querySelectorAll('.cr-facts li')[1].innerHTML = '<b>2</b>Personal clarification of fit and scope';
+        document.querySelectorAll('.cr-facts li')[2].innerHTML = '<b>3</b>Written agreement before an order';
+      }
+    })();
+  </script>
+</body>
+</html>
