@@ -18,6 +18,7 @@ const solo = {bookingOption:'solo',firstName:'Test',lastName:'Person',email:'tes
   process.env.ASTROLOGY_PAYMENT_URL_SOLO = 'https://pay.example.org/solo';
   process.env.ASTROLOGY_PAYMENT_URL_PAIR = 'https://pay.example.org/pair';
   delete process.env.LEGAL_PAYMENT_RELEASED;
+  delete process.env.LEGAL_RELEASE_ASTROLOGY;
 
   let res = response();
   await handler({method:'POST',body:solo},res);
@@ -25,6 +26,7 @@ const solo = {bookingOption:'solo',firstName:'Test',lastName:'Person',email:'tes
   assert.equal(sent.length,0);
 
   process.env.LEGAL_PAYMENT_RELEASED = 'true';
+  process.env.LEGAL_RELEASE_ASTROLOGY = 'true';
   res = response();
   await handler({method:'POST',body:solo},res);
   assert.equal(res.code,200);
@@ -32,7 +34,7 @@ const solo = {bookingOption:'solo',firstName:'Test',lastName:'Person',email:'tes
   assert.equal(res.body.paymentUrl,'https://pay.example.org/solo');
   assert.equal(sent.length,2);
   assert.match(sent[0].text,/220,00 €/);
-  assert.match(sent[1].text,/Platz ist gesichert, sobald die Zahlung/);
+  assert.match(sent[1].text,/erst bestätigt, wenn Zahlung und Vertragsbestätigung/);
 
   res = response();
   await handler({method:'POST',body:{...solo,bookingOption:'pair',friendFirstName:'Second',friendLastName:'Person',friendEmail:'second@example.org',friendBirthDate:'1991-02-02',friendBirthTimeUnknown:true,friendBirthPlace:'Vienna, Austria',friendConsent:true}},res);
@@ -55,5 +57,6 @@ const solo = {bookingOption:'solo',firstName:'Test',lastName:'Person',email:'tes
   await handler({method:'POST',body:solo},res);
   assert.equal(res.code,503);
   delete process.env.LEGAL_PAYMENT_RELEASED;
+  delete process.env.LEGAL_RELEASE_ASTROLOGY;
   console.log('Astrology course registration, pair pricing, consent and payment-link tests passed.');
 })().catch((error) => { console.error(error); process.exitCode = 1; });

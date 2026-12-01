@@ -8,10 +8,10 @@ This is an operational safety record, not legal advice and not a legal approval.
 
 | Area | Public behaviour now | Technical safeguard | Required release evidence before reactivation |
 | --- | --- | --- | --- |
-| Codex written offers | enquiry first | `/codex/book/` redirects to `/codex/anfrage/`; payment code requires `LEGAL_PAYMENT_RELEASED=true` and the product flag | approved Codex terms, privacy/intake flow, checkout test and release decision |
+| Codex written offers | enquiry first | `/codex/book/` redirects to `/codex/anfrage/`; payment code requires the global hold plus `LEGAL_RELEASE_CODEX=true` and `CODEX_BOOKING_ENABLED=true` | approved Codex terms, privacy/intake flow, checkout test and release decision |
 | DEEP REST tickets | request by email | former PayPal buttons replaced by inquiry links; public page states that binding information is sent in writing first | approved event/ticket package, final event data, purchase and withdrawal test |
-| BODY LANGUAGE | enquiry first | booking URLs redirect to enquiry; payment API rejects requests unless the legal release flag is set | approved bodywork/workshop consent, consumer route and data handling test |
-| Astrology course | no public registration/payment processing | endpoint rejects submissions unless the legal release flag is set; hard-coded payment fallback removed | approved course/digital-content review, data-minimised intake and test purchase |
+| BODY LANGUAGE | enquiry first | booking URLs redirect to enquiry; payment API rejects requests unless the global hold and `LEGAL_RELEASE_BODYWORK=true` are set | approved bodywork/workshop consent, consumer route and data handling test |
+| Astrology course | no public registration/payment processing | endpoint rejects submissions unless the global hold and `LEGAL_RELEASE_ASTROLOGY=true` are set; hard-coded payment fallback removed | approved course/digital-content review, data-minimised intake and test purchase |
 | Vouchers | enquiry first | voucher payment map is empty; the interface falls back to the voucher enquiry | approved voucher terms, redemption rules and payment route |
 | Session deposits | enquiry first | public deposit buttons replaced by appointment-framework enquiries | approved bodywork/session route and test purchase |
 
@@ -20,7 +20,7 @@ This is an operational safety record, not legal advice and not a legal approval.
 1. The lawyer signs the relevant row in `LEGAL-RELEASE-DECISION.md`.
 2. The business owner verifies the offer facts, VAT treatment, dates and cancellation rules in `OWNER-VERIFICATION-LOG.md`.
 3. The technical owner runs and records the route-specific test purchase.
-4. Only then may the technical owner enable `LEGAL_PAYMENT_RELEASED=true` and the relevant product-level flag, deploy, and retain the evidence.
+4. Only then may the technical owner enable `LEGAL_PAYMENT_RELEASED=true` and the relevant product-level flag documented in `RELEASE-CONFIGURATION.md`, deploy, and retain the evidence.
 
 ## Do not treat these safeguards as a contract
 

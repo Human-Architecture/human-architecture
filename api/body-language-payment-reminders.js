@@ -3,7 +3,7 @@ const { BOOKING_CLOSES_AT, OPTIONS, ensureSchema, sql, sendEmail, formatAmount }
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return res.status(405).json({ message: 'Method not allowed' }); }
   if (!process.env.CRON_SECRET || req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}`) return res.status(401).json({ message: 'Unauthorized' });
-  if (process.env.LEGAL_PAYMENT_RELEASED !== 'true') return res.status(200).json({ sent: 0, paused: true });
+  if (process.env.LEGAL_PAYMENT_RELEASED !== 'true' || process.env.LEGAL_RELEASE_BODYWORK !== 'true') return res.status(200).json({ sent: 0, paused: true });
   if (new Date() > BOOKING_CLOSES_AT) return res.status(200).json({ sent: 0, closed: true });
   try {
     await ensureSchema();

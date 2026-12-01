@@ -18,9 +18,6 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ available: true });
   }
   if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({ message: 'Method not allowed' }); }
-  if (process.env.LEGAL_PAYMENT_RELEASED !== 'true') {
-    return res.status(503).json({ message: message(locale, 'Online-Buchungen werden derzeit rechtlich und technisch geprüft. Bitte sende zunächst eine Anfrage an hello@human-architecture.info.', 'Online booking is currently under legal and technical review. Please send an enquiry to hello@human-architecture.info first.') });
-  }
   if (req.body?.codex_booking === true) {
     if (!paymentEnabled()) return res.status(503).json({ message: 'Direct booking is not open yet. Please contact us at hello@human-architecture.info.' });
     const name = clean(req.body?.name, 120);
@@ -35,6 +32,9 @@ module.exports = async function handler(req, res) {
       console.error('CODEX booking failed', error);
       return res.status(400).json({ message: error.message || 'The booking could not be started.' });
     }
+  }
+  if (process.env.LEGAL_PAYMENT_RELEASED !== 'true' || process.env.LEGAL_RELEASE_BODYWORK !== 'true') {
+    return res.status(503).json({ message: message(locale, 'Online-Buchungen werden derzeit rechtlich und technisch geprüft. Bitte sende zunächst eine Anfrage an hello@human-architecture.info.', 'Online booking is currently under legal and technical review. Please send an enquiry to hello@human-architecture.info first.') });
   }
   try {
     await ensureSchema();
