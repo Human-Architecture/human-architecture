@@ -52,14 +52,14 @@ for (const {cardClass, poster, alt, homepageClass, info, voucher} of expectedEve
   assert.match(eventVisuals, new RegExp(`'${cardClass}'[\\s\\S]*?${regexEscape(poster)}`), `Wrong visual poster mapping for ${cardClass}`);
 }
 assert.match(deepRestHtml, /Friday · 11 December 2026[\s\S]*?18:00–19:30[\s\S]*?ZEN CENTER, Regensburg/, 'DEEP REST date, time and venue must remain aligned');
-assert.match(deepRestHtml, /mailto:hello@human-architecture\.info\?subject=DEEP%20REST%20%7C%20Einzelplatz%20anfragen[\s\S]*?Request one place/, 'DEEP REST single ticket must use the reviewed enquiry route');
-assert.match(deepRestHtml, /mailto:hello@human-architecture\.info\?subject=DEEP%20REST%20%7C%20Zwei%20Pl%C3%A4tze%20anfragen[\s\S]*?Request two places/, 'DEEP REST pair ticket must use the reviewed enquiry route');
+assert.match(deepRestHtml, /data-ticket="single" href="\/events\/deep-rest\/book\/\?ticket=single&amp;lang=de"[\s\S]*?Book one place/, 'DEEP REST single ticket must use the direct checkout route');
+assert.match(deepRestHtml, /data-ticket="pair" href="\/events\/deep-rest\/book\/\?ticket=pair&amp;lang=de"[\s\S]*?Book two places/, 'DEEP REST pair ticket must use the direct checkout route');
 assert.match(eventJourneys, /document\.readyState === 'loading'/, 'Event actions must initialize whether the page is newly loaded or restored');
 assert.match(eventJourneys, /enhanceEventsPage\(\)/, 'Event actions must be initialized by the page enhancer');
 assert.doesNotMatch(eventJourneys, /event-card--return|voucher=return/, 'RETURN must not appear in the current-event journey');
 assert.doesNotMatch(eventVisuals, /return-poster|event-card--return|querySelectorAll\('\.event-card'\)/, 'Event visuals must not retain RETURN or card-position assumptions');
 assert.doesNotMatch(eventLanguage, /RETURN|querySelectorAll\('\.event-card'\)\[\d+\]/, 'Event language controls must not use stale RETURN/card-position assumptions');
-assert.match(eventJourneys, /\['DEEP REST entdecken', 'Platz anfragen', 'DEEP REST als Gutschein anfragen'\]/, 'DEEP REST needs enquiry-first German action labels');
+assert.match(eventJourneys, /\['DEEP REST entdecken', 'Platz direkt buchen', 'DEEP REST als Gutschein anfragen'\]/, 'DEEP REST needs direct-booking German action labels');
 assert.doesNotMatch(voucherHtml, /value="return"/, 'RETURN must not be offered as a current-event voucher');
 assert.doesNotMatch(voucherScript, /return:'RETURN|voucherPayments[^;]*return:/, 'RETURN must not have a current-event payment route');
 assert.match(sitemap, /https:\/\/www\.human-architecture\.info\/events\/deep-rest\//, 'Current DEEP REST event page must be discoverable in the sitemap');

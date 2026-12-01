@@ -1,5 +1,6 @@
 const { ensureSchema, sql, paypalRequest, confirmBooking, sendConfirmationOnce } = require('../lib/body-language-booking');
 const { ensureSchema: ensureCodexSchema, confirmPayment: confirmCodexPayment, sendIntakeOnce, requestBase } = require('../lib/codex-booking');
+const { ensureSchema: ensureEventSchema, sql: eventSql, confirmBooking: confirmEventBooking, sendConfirmationOnce: sendEventConfirmation } = require('../lib/event-booking');
 
 async function readWebhookBody(req) {
   const chunks = [];
@@ -42,9 +43,17 @@ async function handler(req, res) {
     await ensureCodexSchema();
     const codexRows = await query`SELECT * FROM codex_bookings WHERE paypal_order_id = ${orderId}`;
     const codexBooking = codexRows[0];
-    if (!codexBooking) return res.status(200).end();
-    const confirmedCodex = await confirmCodexPayment({ bookingId: codexBooking.id, orderId, captureId });
-    if (confirmedCodex) { try { await sendIntakeOnce(confirmedCodex, requestBase(req)); } catch (error) { console.error('CODEX webhook intake email retry needed', error); } }
+    if (codexBooking) {
+      const confirmedCodex = await confirmCodexPayment({ bookingId: codexBooking.id, orderId, captureId });
+      if (confirmedCodex) { try { await sendIntakeOnce(confirmedCodex, requestBase(req)); } catch (error) { console.error('CODEX webhook intake email retry needed', error); } }
+      return res.status(200).end();
+    }
+    await ensureEventSchema();
+    const eventRows = await eventSql()`SELECT * FROM event_bookings WHERE paypal_order_id = ${orderId}`;
+    const eventBooking = eventRows[0];
+    if (!eventBooking) return res.status(200).end();
+    const confirmedEvent = await confirmEventBooking({ bookingId: eventBooking.id, paypalOrderId: orderId, paypalCaptureId: captureId });
+    if (confirmedEvent) { try { await sendEventConfirmation(confirmedEvent); } catch (error) { console.error('EVENT webhook email retry needed', error); } }
     return res.status(200).end();
   } catch (error) { console.error('BODY LANGUAGE PayPal webhook failed', error); return res.status(500).end(); }
 }

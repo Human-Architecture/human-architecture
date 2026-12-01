@@ -12,7 +12,7 @@ Eine allgemeine Umgebungsvariable darf **nie** genügen, um mehrere zahlungspfli
 | Codex / digitale schriftliche Arbeit | Anfrage | `LEGAL_PAYMENT_RELEASED=true`, `LEGAL_RELEASE_CODEX=true`, `CODEX_BOOKING_ENABLED=true` | Signierte Codex-Freigabe, getesteter Checkout, verschlüsselter Intake, E-Mail-Bestätigung, Widerruf/Leistungsbeginn geprüft |
 | Bodywork / BODY LANGUAGE | Anfrage | `LEGAL_PAYMENT_RELEASED=true`, `LEGAL_RELEASE_BODYWORK=true` | Signierte Bodywork-/Workshop-Freigabe, gesicherte Verarbeitung besonderer Daten, Einwilligung, Testkauf und Bestätigung |
 | Astrologie-Kurs | keine öffentliche Registrierung | `LEGAL_PAYMENT_RELEASED=true`, `LEGAL_RELEASE_ASTROLOGY=true` | Signierte Kurs-/Digitalfreigabe, Datenminimierung für Geburtsdaten, Testkauf, Widerruf/Streaming- und Inhaltszugang geprüft |
-| Events / Tickets | Anfrage | Kein aktiver öffentlicher Zahlungsschalter | Signierte Event-Freigabe und separater, getesteter Checkout vor jeder künftigen Aktivierung |
+| Events / Tickets | Technisch vorbereitet, standardmäßig gesperrt | `LEGAL_PAYMENT_RELEASED=true`, `LEGAL_RELEASE_EVENTS=true`, `DEEP_REST_BOOKING_ENABLED=true` | Signierte Event-Freigabe, geprüfte Veranstaltungsinformationen, PayPal-Webhook, Datenbank, E-Mail-Bestätigung und dokumentierter Testkauf |
 | Mentoring / Sessions | Anfrage | Kein aktiver öffentlicher Zahlungsschalter | Signierte Angebotsfreigabe und geprüfter Vertragsweg |
 | B2B / Kooperationen | Anfrage | Kein öffentlicher Zahlungsschalter | Unterzeichneter B2B-Vertrag und Datenverarbeitungsprüfung |
 | Gutscheine | Anfrage | Kein aktiver öffentlicher Zahlungsschalter | Signierte Gutscheinbedingungen, Laufzeit-/Einlösungslogik und geprüfter Bestellweg |
