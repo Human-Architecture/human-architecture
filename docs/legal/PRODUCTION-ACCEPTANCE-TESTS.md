@@ -27,4 +27,4 @@ The following must be signed off separately:
 - German legal adviser: consumer law, GDPR notices, health/wellness boundaries, course regulation and insurance.
 - Deployment: protected branch merged only after approvals; confirm live URLs, rollback and monitoring.
 
-Known limitation: the current withdrawal implementation has no durable independent event queue or retry mechanism for customer acknowledgment. This remains a blocking issue until resolved and verified.
+Current implementation note: the withdrawal endpoint records an encrypted receipt before it reports success, but it does not itself provide a background retry worker for a failed customer acknowledgement. This remains a release blocker unless the operational owner documents and tests a reliable manual or automated retry process.

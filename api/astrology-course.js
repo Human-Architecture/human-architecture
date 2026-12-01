@@ -4,20 +4,11 @@ const clean = (value, max = 600) => typeof value === 'string' ? value.trim().sli
 const validEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 const validDate = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value);
 const validTime = (value) => /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
-const safePaymentUrl = (value) => {
-  if (!value) return '';
-  try { const url = new URL(value); return url.protocol === 'https:' ? url.toString() : ''; } catch { return ''; }
-};
-
-// Public hosted checkout links. The pair link remains separately configurable
-// until its dedicated checkout is created.
-const PAYMENT_LINKS = Object.freeze({
-  solo: 'https://www.paypal.com/ncp/payment/9LG55FQ3NJX7C',
-  pair: 'https://www.paypal.com/ncp/payment/368JA4HXQE2QE'
-});
-
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ok:false,error:'Method not allowed'}); }
+  if (process.env.LEGAL_PAYMENT_RELEASED !== 'true') {
+    return res.status(503).json({ok:false,error:'Online registrations are temporarily under legal and technical review. Please send an enquiry to hello@human-architecture.info.'});
+  }
   const body = req.body || {};
   if (body.website) return res.status(200).json({ok:true});
 
@@ -63,11 +54,9 @@ module.exports = async function handler(req, res) {
     `Participant 1: ${firstName} ${lastName}`,
     `Email 1: ${email}`,
     `Phone: ${phone || '—'}`,
-    `Birth data 1: ${birthDate} · ${birthTime} · ${birthPlace}`,
     ...(pair ? [
       `Participant 2: ${friend.firstName} ${friend.lastName}`,
       `Email 2: ${friend.email}`,
-      `Birth data 2: ${friend.birthDate} · ${friend.birthTime} · ${friend.birthPlace}`,
       'Participant 2 consent confirmed by participant 1: yes'
     ] : []),
     `Language: ${language === 'en' ? 'English' : 'German'}`,
@@ -111,11 +100,9 @@ module.exports = async function handler(req, res) {
       if (friendError) console.error('Astrology course friend acknowledgement failed', friendError);
     }
 
-    const paymentUrl = safePaymentUrl(
-      pair
-        ? (process.env.ASTROLOGY_PAYMENT_URL_PAIR || PAYMENT_LINKS.pair)
-        : (process.env.ASTROLOGY_PAYMENT_URL_SOLO || PAYMENT_LINKS.solo)
-    );
+    // A payment route may only be added after the product-specific release is
+    // approved and recorded. Never fall back to an embedded public payment URL.
+    const paymentUrl = pair ? process.env.ASTROLOGY_PAYMENT_URL_PAIR : process.env.ASTROLOGY_PAYMENT_URL_SOLO;
     return res.status(200).json({ok:true,paymentUrl:paymentUrl || undefined,paymentConfigured:Boolean(paymentUrl)});
   } catch (error) {
     console.error('Astrology course registration failed', error);

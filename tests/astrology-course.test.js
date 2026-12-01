@@ -17,8 +17,15 @@ const solo = {bookingOption:'solo',firstName:'Test',lastName:'Person',email:'tes
   process.env.RESEND_API_KEY = 'test-key';
   process.env.ASTROLOGY_PAYMENT_URL_SOLO = 'https://pay.example.org/solo';
   process.env.ASTROLOGY_PAYMENT_URL_PAIR = 'https://pay.example.org/pair';
+  delete process.env.LEGAL_PAYMENT_RELEASED;
 
   let res = response();
+  await handler({method:'POST',body:solo},res);
+  assert.equal(res.code,503);
+  assert.equal(sent.length,0);
+
+  process.env.LEGAL_PAYMENT_RELEASED = 'true';
+  res = response();
   await handler({method:'POST',body:solo},res);
   assert.equal(res.code,200);
   assert.equal(res.body.paymentConfigured,true);
@@ -33,7 +40,7 @@ const solo = {bookingOption:'solo',firstName:'Test',lastName:'Person',email:'tes
   assert.equal(res.body.paymentUrl,'https://pay.example.org/pair');
   assert.equal(sent.length,5);
   assert.match(sent[2].text,/360,00 € gesamt · 180,00 € p. P./);
-  assert.match(sent[2].text,/Birth data 2: 1991-02-02 · unbekannt · Vienna, Austria/);
+  assert.doesNotMatch(sent[2].text,/Birth data 2:/, 'Birth data must not be forwarded in ordinary email notifications');
 
   res = response();
   await handler({method:'POST',body:{...solo,bookingOption:'pair'}},res);
@@ -47,5 +54,6 @@ const solo = {bookingOption:'solo',firstName:'Test',lastName:'Person',email:'tes
   res = response();
   await handler({method:'POST',body:solo},res);
   assert.equal(res.code,503);
+  delete process.env.LEGAL_PAYMENT_RELEASED;
   console.log('Astrology course registration, pair pricing, consent and payment-link tests passed.');
 })().catch((error) => { console.error(error); process.exitCode = 1; });

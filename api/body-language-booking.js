@@ -2,13 +2,7 @@ const { EVENT_KEY, CAPACITY, BOOKING_CLOSES_AT, OPTIONS, sql, ensureSchema, clea
 const { paymentEnabled, secureIntakeConfigured, ensureSchema: ensureCodexSchema, createBooking: createCodexBooking, offer: codexOffer } = require('../lib/codex-booking');
 
 const message = (locale, de, en) => locale === 'en' ? en : de;
-const MANUAL_PAYMENT_LINKS = Object.freeze({
-  member_single: 'https://www.paypal.com/ncp/payment/922D49UUV5ERJ',
-  member_pair: 'https://www.paypal.com/ncp/payment/TST9KXP2UAW92',
-  non_member_single: 'https://www.paypal.com/ncp/payment/HQBWX8D68LUSL',
-  member_plus_non_member: 'https://www.paypal.com/ncp/payment/X8Y68TRRR3W5A',
-  non_member_pair: 'https://www.paypal.com/ncp/payment/DV5E9YUFTCRLG'
-});
+const MANUAL_PAYMENT_LINKS = Object.freeze({});
 const validDate = value => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return false;
   const date = new Date(`${value}T00:00:00Z`);
@@ -24,6 +18,9 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ available: true });
   }
   if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({ message: 'Method not allowed' }); }
+  if (process.env.LEGAL_PAYMENT_RELEASED !== 'true') {
+    return res.status(503).json({ message: message(locale, 'Online-Buchungen werden derzeit rechtlich und technisch geprüft. Bitte sende zunächst eine Anfrage an hello@human-architecture.info.', 'Online booking is currently under legal and technical review. Please send an enquiry to hello@human-architecture.info first.') });
+  }
   if (req.body?.codex_booking === true) {
     if (!paymentEnabled()) return res.status(503).json({ message: 'Direct booking is not open yet. Please contact us at hello@human-architecture.info.' });
     const name = clean(req.body?.name, 120);

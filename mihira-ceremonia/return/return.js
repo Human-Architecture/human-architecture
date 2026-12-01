@@ -120,8 +120,9 @@
             ? `Registration received. Please bring ${result.cashAmount} in cash to RETURN on the evening.`
             : `Anmeldung erhalten. Bitte bringe ${result.cashAmount} zur RETURN Session am Abend passend in bar mit.`;
         } else if (result.paymentUrl) {
-          status.textContent = root.lang === 'en' ? 'Registration received. Opening secure payment…' : 'Anmeldung erhalten. Sichere Zahlung wird geöffnet…';
-          setTimeout(() => { window.location.assign(result.paymentUrl); }, 900);
+          status.textContent = root.lang === 'en'
+            ? 'Your enquiry is received. We confirm availability, the binding framework and the next step with you in writing.'
+            : 'Deine Anfrage ist eingegangen. Verfügbarkeit, verbindlichen Rahmen und nächsten Schritt bestätigen wir dir schriftlich.';
         }
       } catch (error) {
         status.className = 'form-status error';

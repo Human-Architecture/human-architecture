@@ -244,12 +244,6 @@
     else navigation.prepend(orientationLink);
   });
 
-  // All Codex purchases pass through the same secure booking and private-intake flow.
-  // This prevents the annual offer from bypassing the privacy-protected next step.
-  document.querySelectorAll('a[href="https://www.paypal.com/ncp/payment/UQ43GXAP6FQTU"]').forEach((anchor) => {
-    anchor.href = `/codex/book/?offer=codex_2027_entry&lang=${german ? 'de' : 'en'}`;
-  });
-
   const navigation = document.querySelector(".cr-nav");
   if (!navigation || navigation.querySelector("[data-codex-language-link]")) return;
   const link = document.createElement("a");

@@ -39,7 +39,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   const choices = {mama:'Mama Bodywork',baby:'Baby Codex — 189 €',familie:'Mama × Baby / Familien-Codex',codex:'Persönlicher Codex',persoenlich:'Persönliche Session',deep_rest:'DEEP REST · Sound Journey & Handpan',codex_2027:'Codex 2027 annual compass',offen:'Beratung zur Gutscheinwahl'};
-  const voucherPayments = {deep_rest:'https://www.paypal.com/ncp/payment/VUK9C4886BGCG',codex_2027:'https://www.paypal.com/ncp/payment/726WVHHFGVKRA',codex_2027_october:'https://www.paypal.com/ncp/payment/3JYEWHJDKD58G'};
+  // Voucher requests remain enquiries until the legal release checklist for
+  // vouchers and the selected underlying offer has been signed off.
+  const voucherPayments = {};
   const voucher = document.getElementById('voucher-choice');
   const voucherLink = document.querySelector('.ha-voucher-link');
 
@@ -229,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p class="ha-eyebrow" data-de="DEZEMBER · VOR ORT IN REGENSBURG" data-en="DECEMBER · IN PERSON IN REGENSBURG">DEZEMBER · VOR ORT IN REGENSBURG</p>
           <h3 data-de="Mittwochs Zeit für deinen Körper reservieren." data-en="Reserve dedicated time for your body on Wednesdays.">Mittwochs Zeit für deinen Körper reservieren.</h3>
           <p data-de="Im Dezember sind persönliche 60-Minuten-Sessions mittwochs von 14:00 bis 20:00 Uhr geöffnet. Sichere zuerst deine Terminreservierung mit der Anzahlung von 50 €. Danach wählst du deinen passenden Zeitpunkt; den konkreten Schwerpunkt und Gesamtpreis stimmen wir vorab transparent mit dir ab." data-en="In December, personal 60-minute sessions are open on Wednesdays from 14:00 to 20:00. First secure your appointment reservation with the €50 deposit. Then choose a suitable time; we agree the exact focus and total price transparently with you in advance.">Im Dezember sind persönliche 60-Minuten-Sessions mittwochs von 14:00 bis 20:00 Uhr geöffnet. Sichere zuerst deine Terminreservierung mit der Anzahlung von 50 €. Danach wählst du deinen passenden Zeitpunkt; den konkreten Schwerpunkt und Gesamtpreis stimmen wir vorab transparent mit dir ab.</p>
-          <a class="ha-button" href="https://www.paypal.com/ncp/payment/VUNMZJSTF7RKL" target="_blank" rel="noopener noreferrer" data-de="50-€-Anzahlung sicher bezahlen" data-en="Pay €50 reservation deposit securely">50-€-Anzahlung sicher bezahlen</a>
+          <a class="ha-button" href="mailto:hello@human-architecture.info?subject=Session%20%7C%20Terminanfrage" data-de="Terminrahmen anfragen" data-en="Request an appointment framework">Terminrahmen anfragen</a>
           <p class="ha-session-calendar__step" data-de="Nach der Zahlung: Wähle deinen Wunschtermin. Wir bestätigen Zeit, Schwerpunkt und Gesamtpreis vorab schriftlich." data-en="After payment: choose your preferred time. We confirm the time, focus and total price with you in writing beforehand.">Nach der Zahlung: Wähle deinen Wunschtermin. Wir bestätigen Zeit, Schwerpunkt und Gesamtpreis vorab schriftlich.</p>
           <a class="ha-button" href="https://calendar.app.google/gEQVX4PvnKgXKvE7A" target="_blank" rel="noopener noreferrer" data-de="Nach Anzahlung: 60-Minuten-Termin wählen" data-en="After deposit: choose a 60-minute appointment">Nach Anzahlung: 60-Minuten-Termin wählen</a>
         </aside>
@@ -405,7 +407,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <p class="ha-eyebrow" data-de="DEZEMBER · VOR ORT IN REGENSBURG" data-en="DECEMBER · IN PERSON IN REGENSBURG">DEZEMBER · VOR ORT IN REGENSBURG</p>
         <h3 data-de="Direkt einen 60-Minuten-Termin wählen." data-en="Choose a 60-minute appointment directly.">Direkt einen 60-Minuten-Termin wählen.</h3>
         <p data-de="Für Dezember sind persönliche 60-Minuten-Sessions mittwochs zwischen 14:00 und 20:00 Uhr geöffnet. Sichere zuerst deine Terminreservierung mit der Anzahlung von 50 €. Danach wählst du deinen Termin; Fokus und Gesamtpreis stimmen wir vorab transparent mit dir ab." data-en="For December, personal 60-minute sessions are open on Wednesdays from 14:00 to 20:00. First secure your appointment reservation with the €50 deposit. Then choose your time; we agree the focus and total price transparently with you in advance.">Für Dezember sind persönliche 60-Minuten-Sessions mittwochs zwischen 14:00 und 20:00 Uhr geöffnet. Sichere zuerst deine Terminreservierung mit der Anzahlung von 50 €. Danach wählst du deinen Termin; Fokus und Gesamtpreis stimmen wir vorab transparent mit dir ab.</p>
-        <a class="ha-button" href="https://www.paypal.com/ncp/payment/VUNMZJSTF7RKL" target="_blank" rel="noopener noreferrer" data-de="50-€-Anzahlung sicher bezahlen" data-en="Pay €50 reservation deposit securely">50-€-Anzahlung sicher bezahlen</a>
+          <a class="ha-button" href="mailto:hello@human-architecture.info?subject=Session%20%7C%20Terminanfrage" data-de="Terminrahmen anfragen" data-en="Request an appointment framework">Terminrahmen anfragen</a>
         <p class="ha-session-calendar__step" data-de="Nach der Zahlung: Wähle deinen Wunschtermin. Wir bestätigen Zeit, Schwerpunkt und Gesamtpreis vorab schriftlich." data-en="After payment: choose your preferred time. We confirm the time, focus and total price with you in writing beforehand.">Nach der Zahlung: Wähle deinen Wunschtermin. Wir bestätigen Zeit, Schwerpunkt und Gesamtpreis vorab schriftlich.</p>
         <a class="ha-button" href="https://calendar.app.google/gEQVX4PvnKgXKvE7A" target="_blank" rel="noopener noreferrer" data-de="Nach Anzahlung: 60-Minuten-Termin wählen" data-en="After deposit: choose a 60-minute appointment">Nach Anzahlung: 60-Minuten-Termin wählen</a>
       `;

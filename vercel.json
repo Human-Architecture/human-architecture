@@ -25,6 +25,11 @@
       "source": "/body-language/en/book/",
       "destination": "/body-language/en/#enquire",
       "permanent": true
+    },
+    {
+      "source": "/codex/book/",
+      "destination": "/codex/anfrage/",
+      "permanent": true
     }
   ],
   "crons": [
@@ -81,6 +86,15 @@
     },
     {
       "source": "/body-language/en/book/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/codex/book/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
