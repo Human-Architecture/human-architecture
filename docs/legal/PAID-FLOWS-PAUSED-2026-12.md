@@ -8,7 +8,7 @@ This is an operational safety record, not legal advice and not a legal approval.
 
 | Area | Public behaviour now | Technical safeguard | Required release evidence before reactivation |
 | --- | --- | --- | --- |
-| Codex written offers | enquiry first | `/codex/book/` redirects to `/codex/anfrage/`; payment code requires the global hold plus `LEGAL_RELEASE_CODEX=true` and `CODEX_BOOKING_ENABLED=true` | approved Codex terms, privacy/intake flow, checkout test and release decision |
+| Codex written offers | direct checkout technically prepared, default off | `/codex/book/` shows the direct checkout; payment code requires the global hold plus `LEGAL_RELEASE_CODEX=true` and `CODEX_BOOKING_ENABLED=true` | approved Codex terms, privacy/intake flow, checkout test and release decision |
 | DEEP REST tickets | direct checkout technically prepared, default off | event-specific release flags, 20-minute seat hold, verified PayPal capture, capacity lock and confirmation email | approved event/ticket package, final event data, purchase and withdrawal test |
 | BODY LANGUAGE | enquiry first | booking URLs redirect to enquiry; payment API rejects requests unless the global hold and `LEGAL_RELEASE_BODYWORK=true` are set | approved bodywork/workshop consent, consumer route and data handling test |
 | Astrology course | no public registration/payment processing | endpoint rejects submissions unless the global hold and `LEGAL_RELEASE_ASTROLOGY=true` are set; hard-coded payment fallback removed | approved course/digital-content review, data-minimised intake and test purchase |

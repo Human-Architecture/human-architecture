@@ -2,7 +2,8 @@
   const german = new URLSearchParams(location.search).get('lang') === 'de';
   const copy = german ? {
     offers: { current_sky: 'Current Sky · €29', personal_pattern: 'Personal Pattern · €49', astrological_foundations: 'Astrologische Grundlagen · €59', codex_2027_entry: 'Codex 2027 · €222' },
-    unavailable: 'Der sichere Checkout wird gerade vorbereitet. Für diese Ausarbeitung schreibe bitte an hello@human-architecture.info.',
+    summaries: { current_sky: 'Persönliche PDF-Ausarbeitung · Lieferung innerhalb von fünf Werktagen · Gesamtpreis 29 €', personal_pattern: 'Persönliche schriftliche Ausarbeitung · Lieferung innerhalb von sieben Werktagen · Gesamtpreis 49 €', astrological_foundations: 'Persönliche schriftliche Ausarbeitung · Lieferung innerhalb von sieben Werktagen · Gesamtpreis 59 €', codex_2027_entry: 'Schriftliche Jahresausarbeitung · Lieferung vor Beginn des Jahres 2027 · Gesamtpreis 222 €' },
+    unavailable: 'Die Online-Buchung ist gerade nicht verfügbar. Bitte versuche es später erneut oder schreibe an hello@human-architecture.info.',
     unavailableNow: 'Der sichere Checkout ist gerade nicht verfügbar. Bitte schreibe an hello@human-architecture.info.',
     cancelled: 'Die Zahlung wurde abgebrochen. Du kannst es erneut versuchen, wenn du bereit bist.',
     error: 'Die Zahlung konnte nicht bestätigt werden. Bitte versuche es erneut oder kontaktiere uns.',
@@ -10,7 +11,8 @@
     directNotOpen: 'Direkte Buchung ist noch nicht geöffnet. Bitte schreibe an hello@human-architecture.info.'
   } : {
     offers: { current_sky: 'The Current Sky · €29', personal_pattern: 'The Personal Pattern · €49', astrological_foundations: 'Astrological Foundations · €59', codex_2027_entry: 'Codex 2027 · €222' },
-    unavailable: 'Secure checkout is being prepared. To request this reading, please contact hello@human-architecture.info.',
+    summaries: { current_sky: 'Personal PDF reading · delivered within five working days · total price €29', personal_pattern: 'Personal written reading · delivered within seven working days · total price €49', astrological_foundations: 'Personal written reading · delivered within seven working days · total price €59', codex_2027_entry: 'Written annual reading · delivered before the start of 2027 · total price €222' },
+    unavailable: 'Online booking is not available right now. Please try again later or contact hello@human-architecture.info.',
     unavailableNow: 'Secure checkout is not available right now. Please contact hello@human-architecture.info.',
     cancelled: 'The payment was cancelled. You can try again when you are ready.',
     error: 'The payment could not be verified. Please try again or contact us.',
@@ -37,13 +39,13 @@
     document.querySelector('.cr-back').textContent = '← Zurück zum Codex';
     document.querySelector('.cr-kicker').textContent = 'SICHERE BUCHUNG';
     document.querySelector('h1').innerHTML = 'BEGINNE MIT DER<br>PASSENDEN INFORMATIONSTIEFE.';
-    document.querySelectorAll('.cr-offer-grid > div > p')[1].textContent = 'Nach erfolgreicher Zahlung erhältst du deinen privaten Intake-Link. Bitte sende Geburtsdaten nicht per E-Mail.';
-    document.querySelectorAll('.cr-offer-grid > div > p')[2].innerHTML = 'Noch unsicher, welches Format passt? <a href="/orientierung/?lang=de">Nutze zuerst den kurzen Orientierungfragebogen.</a> Er fragt nicht nach Geburtsdaten.';
+    document.querySelector('#intake-note').textContent = 'Nach erfolgreicher Zahlung erhältst du deinen privaten Intake-Link. Bitte sende Geburtsdaten nicht per E-Mail.';
+    document.querySelector('#orientation-note').innerHTML = 'Noch unsicher, welches Format passt? <a href="/orientierung/?lang=de">Nutze zuerst den kurzen Orientierungfragebogen.</a> Er fragt nicht nach Geburtsdaten.';
     const labels = form.querySelectorAll('label');
     labels[0].childNodes[0].nodeValue = 'Vollständiger Name';
     labels[1].childNodes[0].nodeValue = 'E-Mail-Adresse';
     labels[2].lastChild.nodeValue = ' Ich habe die Datenschutzinformationen gelesen und stimme zu, dass meine Angaben zur Bearbeitung dieser Buchung verwendet werden dürfen.';
-    form.querySelector('button').textContent = 'Weiter zur sicheren Zahlung';
+    form.querySelector('button').textContent = 'Zahlungspflichtig bestellen · PayPal';
     const steps = document.querySelectorAll('.cr-facts li');
     steps[0].innerHTML = '<b>Schritt 1</b>Sichere Zahlung';
     steps[1].innerHTML = '<b>Schritt 2</b>Privater Intake-Link per E-Mail';
@@ -62,6 +64,7 @@
   document.querySelector('#offer-name').textContent = key === 'codex_2027_entry' && promo === 'MELMIHIRA27'
     ? (german ? 'Codex 2027 · Oktober-Einstieg €111' : 'Codex 2027 · €111 October entry')
     : copy.offers[key];
+  document.querySelector('#order-summary').textContent = copy.summaries[key];
   if (params.get('payment') === 'cancelled') message.textContent = copy.cancelled;
   if (params.get('payment') === 'error') message.textContent = copy.error;
   const submit = form.querySelector('button');
@@ -75,7 +78,7 @@
     event.preventDefault(); message.textContent = copy.opening; submit.disabled = true;
     try {
       const data = new FormData(form);
-      const response = await fetch('/api/body-language-booking', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codex_booking: true, name: data.get('name'), email: data.get('email'), privacy: data.get('privacy') === 'on', promo_code: data.get('promo_code'), offer: key }) });
+      const response = await fetch('/api/body-language-booking', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codex_booking: true, name: data.get('name'), email: data.get('email'), privacy: data.get('privacy') === 'on', promo_code: data.get('promo_code'), offer: key, locale: german ? 'de' : 'en' }) });
       const result = await response.json();
       if (!response.ok || !result.approvalUrl) throw new Error(result.message || copy.error);
       location.assign(result.approvalUrl);

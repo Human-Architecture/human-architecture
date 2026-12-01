@@ -3,45 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Codex anfragen | Human Architecture</title>
-  <meta name="robots" content="noindex">
-  <meta name="description" content="Bitte kläre den passenden Codex-Rahmen zuerst persönlich und schriftlich.">
+  <meta name="robots" content="noindex,follow">
+  <title>Sichere Codex-Buchung | Human Architecture</title>
+  <meta name="description" content="Sichere PayPal-Buchung für eine klar definierte Codex-Ausarbeitung. Der private Intake-Link wird erst nach erfolgreicher Zahlung versendet.">
   <link rel="stylesheet" href="../codex-readings.css">
   <link rel="stylesheet" href="/site-experience-system.css">
+  <link rel="stylesheet" href="../secure-form.css">
 </head>
 <body class="codex-reading">
-  <header class="cr-top"><div class="cr-shell"><a class="cr-brand" href="/codex/">HUMAN ARCHITECTURE · DER CODEX</a></div></header>
+  <header class="cr-top"><div class="cr-shell"><a class="cr-brand" href="/codex/">MIHIRA CEREMONIA · DER CODEX</a></div></header>
   <main class="cr-shell cr-offer">
     <a class="cr-back" href="/codex/">← Zurück zum Codex</a>
-    <p class="cr-kicker">NÄCHSTER SCHRITT</p>
-    <h1>ZUERST DEN<br>PASSENDEN RAHMEN KLÄREN.</h1>
+    <p class="cr-kicker">SICHERE DIREKTBUCHUNG</p>
+    <h1>WÄHLE DEINEN<br>KLAREN EINSTIEG.</h1>
     <div class="cr-offer-grid"><div>
-      <p class="cr-lead">Der direkte Checkout ist bewusst nicht geöffnet. Eine kurze Anfrage stellt sicher, dass Umfang, Lieferzeit, Preis und der geschützte Weg für persönliche Angaben vor einer verbindlichen Vereinbarung klar sind.</p>
-      <p>Bitte sende Geburtsdaten nicht per E-Mail und nicht über dieses Formular. Wenn sie für das gewählte Format benötigt werden, erhältst du nach der schriftlichen Klärung einen vereinbarten privaten Weg.</p>
-      <a id="enquiry-link" class="cr-button" href="/codex/anfrage/?format=open&amp;lang=de">Codex anfragen</a>
-    </div><aside><ul class="cr-facts"><li><b>1</b>Kurze Anfrage</li><li><b>2</b>Persönliche Klärung von Passung und Rahmen</li><li><b>3</b>Schriftliche Vereinbarung vor einer Bestellung</li></ul></aside></div>
+      <p class="cr-lead" id="offer-name">Wähle eine der klar definierten Codex-Ausarbeitungen.</p>
+      <div class="cr-note" id="order-summary" aria-live="polite"></div>
+      <p id="intake-note">Nach erfolgreicher PayPal-Zahlung erhältst du deinen privaten Intake-Link per E-Mail. Bitte sende Geburtsdaten niemals per E-Mail.</p>
+      <p class="cr-draft" id="orientation-note">Noch unsicher, welches Format passt? <a href="/orientierung/?lang=de">Nutze zuerst den kurzen Orientierungsguide.</a> Er fragt nicht nach Geburtsdaten.</p>
+      <form id="booking-form" class="cr-form" novalidate>
+        <label>Vollständiger Name<input name="name" autocomplete="name" required maxlength="120"></label>
+        <label>E-Mail-Adresse für deinen privaten Intake-Link<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <label class="cr-check"><input name="privacy" type="checkbox" required><span>Ich habe die <a href="/datenschutz/" target="_blank" rel="noopener">Datenschutzhinweise</a>, das <a href="/impressum/" target="_blank" rel="noopener">Impressum</a> und die <a href="/widerruf/" target="_blank" rel="noopener">Information zum Widerruf</a> gelesen. Meine Angaben dürfen zur Durchführung dieser Buchung verarbeitet werden.</span></label>
+        <button class="cr-button" type="submit">Zahlungspflichtig bestellen · PayPal</button>
+        <p id="form-message" class="cr-draft" role="status" aria-live="polite"></p>
+      </form>
+    </div><aside><ul class="cr-facts"><li><b>Schritt 1</b>Sichere PayPal-Zahlung</li><li><b>Schritt 2</b>Privater Intake-Link per E-Mail</li><li><b>Schritt 3</b>Schriftliche Ausarbeitung per E-Mail</li></ul></aside></div>
   </main>
-  <script>
-    (() => {
-      const params = new URLSearchParams(location.search);
-      const language = params.get('lang') === 'en' ? 'en' : 'de';
-      const offers = new Set(['current_sky', 'personal_pattern', 'astrological_foundations', 'introduction', 'personal', 'context']);
-      const format = offers.has(params.get('offer')) ? params.get('offer') : 'open';
-      const href = `/codex/anfrage/?format=${format}&lang=${language}`;
-      document.querySelector('#enquiry-link').href = href;
-      if (language === 'en') {
-        document.documentElement.lang = 'en'; document.title = 'Request a Codex | Human Architecture';
-        document.querySelector('.cr-back').textContent = '← Back to The Codex';
-        document.querySelector('.cr-kicker').textContent = 'NEXT STEP';
-        document.querySelector('h1').innerHTML = 'FIRST AGREE<br>THE RIGHT FRAME.';
-        document.querySelector('.cr-lead').textContent = 'The direct checkout is intentionally not open. A short enquiry makes sure that scope, delivery timing, price and the protected route for personal information are clear before any binding agreement.';
-        document.querySelectorAll('.cr-offer-grid p')[1].textContent = 'Please do not send birth information by email or through this form. If it is needed for the chosen format, you will receive an agreed private route after the written clarification.';
-        document.querySelector('#enquiry-link').textContent = 'Request a Codex';
-        document.querySelectorAll('.cr-facts li')[0].innerHTML = '<b>1</b>Short enquiry';
-        document.querySelectorAll('.cr-facts li')[1].innerHTML = '<b>2</b>Personal clarification of fit and scope';
-        document.querySelectorAll('.cr-facts li')[2].innerHTML = '<b>3</b>Written agreement before an order';
-      }
-    })();
-  </script>
+  <script src="booking.js"></script>
 </body>
 </html>

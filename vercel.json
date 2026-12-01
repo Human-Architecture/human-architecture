@@ -25,11 +25,6 @@
       "source": "/body-language/en/book/",
       "destination": "/body-language/en/#enquire",
       "permanent": true
-    },
-    {
-      "source": "/codex/book/",
-      "destination": "/codex/anfrage/",
-      "permanent": true
     }
   ],
   "crons": [

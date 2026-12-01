@@ -9,7 +9,7 @@ Eine allgemeine Umgebungsvariable darf **nie** genügen, um mehrere zahlungspfli
 
 | Angebotsart | Öffentlicher Zustand | Erforderliche technische Schalter | Zusätzlich zwingend vor Aktivierung |
 | --- | --- | --- | --- |
-| Codex / digitale schriftliche Arbeit | Anfrage | `LEGAL_PAYMENT_RELEASED=true`, `LEGAL_RELEASE_CODEX=true`, `CODEX_BOOKING_ENABLED=true` | Signierte Codex-Freigabe, getesteter Checkout, verschlüsselter Intake, E-Mail-Bestätigung, Widerruf/Leistungsbeginn geprüft |
+| Codex / digitale schriftliche Arbeit | Direkter Checkout technisch vorbereitet, standardmäßig gesperrt | `LEGAL_PAYMENT_RELEASED=true`, `LEGAL_RELEASE_CODEX=true`, `CODEX_BOOKING_ENABLED=true` | Signierte Codex-Freigabe, getesteter PayPal-Checkout, verschlüsselter Intake nach Zahlung, E-Mail-Bestätigung, Widerruf/Leistungsbeginn geprüft |
 | Bodywork / BODY LANGUAGE | Anfrage | `LEGAL_PAYMENT_RELEASED=true`, `LEGAL_RELEASE_BODYWORK=true` | Signierte Bodywork-/Workshop-Freigabe, gesicherte Verarbeitung besonderer Daten, Einwilligung, Testkauf und Bestätigung |
 | Astrologie-Kurs | keine öffentliche Registrierung | `LEGAL_PAYMENT_RELEASED=true`, `LEGAL_RELEASE_ASTROLOGY=true` | Signierte Kurs-/Digitalfreigabe, Datenminimierung für Geburtsdaten, Testkauf, Widerruf/Streaming- und Inhaltszugang geprüft |
 | Events / Tickets | Technisch vorbereitet, standardmäßig gesperrt | `LEGAL_PAYMENT_RELEASED=true`, `LEGAL_RELEASE_EVENTS=true`, `DEEP_REST_BOOKING_ENABLED=true` | Signierte Event-Freigabe, geprüfte Veranstaltungsinformationen, PayPal-Webhook, Datenbank, E-Mail-Bestätigung und dokumentierter Testkauf |

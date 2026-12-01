@@ -73,7 +73,13 @@ for (const source of ['/body-language/book/(.*)', '/body-language/en/book/(.*)']
   const rule = vercelConfig.headers.find((header) => header.source === source);
   assert.ok(rule?.headers.some((header) => header.key === 'X-Robots-Tag' && header.value === 'noindex, follow'), `Booking route ${source} must not compete with public offer pages in search`);
 }
-assert.ok(vercelConfig.redirects.some((rule) => rule.source === '/codex/book/' && rule.destination === '/codex/anfrage/'), 'Codex checkout must remain redirected to the enquiry route until release');
+assert.ok(!vercelConfig.redirects.some((rule) => rule.source === '/codex/book/' && rule.destination === '/codex/anfrage/'), 'Codex checkout must remain directly accessible');
+const codexBookHtml = fs.readFileSync(path.join(root, 'codex', 'book', 'index.html'), 'utf8');
+assert.match(codexBookHtml, /Zahlungspflichtig bestellen · PayPal/, 'Codex checkout must communicate the binding PayPal purchase action');
+for (const [page, offer] of [['current-sky', 'current_sky'], ['personal-pattern', 'personal_pattern'], ['astrological-foundations', 'astrological_foundations']]) {
+  const html = fs.readFileSync(path.join(root, 'codex', page, 'index.html'), 'utf8');
+  assert.match(html, new RegExp(`/codex/book/\\?offer=${offer}&amp;lang=de`), `${page} must route to direct Codex checkout`);
+}
 
 const idsByFile = new Map();
 const presentationIssues = [];
