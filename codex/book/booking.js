@@ -1,5 +1,5 @@
 (() => {
-  const german = new URLSearchParams(location.search).get('lang') === 'de';
+  const german = new URLSearchParams(location.search).get('lang') !== 'en';
   const copy = german ? {
     offers: { current_sky: 'Current Sky · €29', personal_pattern: 'Personal Pattern · €49', astrological_foundations: 'Astrologische Grundlagen · €59', codex_2027_entry: 'Codex 2027 · €222' },
     summaries: { current_sky: 'Persönliche PDF-Ausarbeitung · Lieferung innerhalb von fünf Werktagen · Gesamtpreis 29 €', personal_pattern: 'Persönliche schriftliche Ausarbeitung · Lieferung innerhalb von sieben Werktagen · Gesamtpreis 49 €', astrological_foundations: 'Persönliche schriftliche Ausarbeitung · Lieferung innerhalb von sieben Werktagen · Gesamtpreis 59 €', codex_2027_entry: 'Schriftliche Jahresausarbeitung · Lieferung vor Beginn des Jahres 2027 · Gesamtpreis 222 €' },
@@ -50,6 +50,24 @@
     steps[0].innerHTML = '<b>Schritt 1</b>Sichere Zahlung';
     steps[1].innerHTML = '<b>Schritt 2</b>Privater Intake-Link per E-Mail';
     steps[2].innerHTML = '<b>Schritt 3</b>Schriftliche Ausarbeitung per E-Mail';
+  } else {
+    document.documentElement.lang = 'en';
+    document.title = 'Secure Codex booking | Human Architecture';
+    document.querySelector('.cr-brand').textContent = 'MIHIRA CEREMONIA · THE CODEX';
+    document.querySelector('.cr-back').textContent = '← Back to the Codex';
+    document.querySelector('.cr-kicker').textContent = 'SECURE DIRECT BOOKING';
+    document.querySelector('h1').innerHTML = 'CHOOSE YOUR<br>CLEAR ENTRY POINT.';
+    document.querySelector('#intake-note').textContent = 'After successful payment, you will receive your private intake link by email. Please do not send birth data by email.';
+    document.querySelector('#orientation-note').innerHTML = 'Not sure which format fits? <a href="/orientierung/?lang=en">Use the short orientation guide first.</a> It does not ask for birth data.';
+    const labels = form.querySelectorAll('label');
+    labels[0].childNodes[0].nodeValue = 'Full name';
+    labels[1].childNodes[0].nodeValue = 'Email address for your private intake link';
+    labels[2].lastChild.nodeValue = ' I have read the privacy information and agree that my details may be used to process this booking.';
+    form.querySelector('button').textContent = 'Place order with obligation to pay · PayPal';
+    const steps = document.querySelectorAll('.cr-facts li');
+    steps[0].innerHTML = '<b>Step 1</b>Secure PayPal payment';
+    steps[1].innerHTML = '<b>Step 2</b>Private intake link by email';
+    steps[2].innerHTML = '<b>Step 3</b>Written reading by email';
   }
 
   if (!copy.offers[key]) { form.hidden = true; message.textContent = copy.missing; return; }
