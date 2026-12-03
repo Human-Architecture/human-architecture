@@ -16,5 +16,6 @@
 .ticket .button{width:100%;justify-content:center;box-sizing:border-box;margin-top:7px}
 .participation-policy{margin-top:0}
 .voucher-button{margin-top:14px}
+
 @media(max-width:760px){.hero .deep-rest-hero-layout{grid-template-columns:1fr;gap:34px}.hero .deep-rest-hero-layout .handpan-visual{width:min(100%,370px);justify-self:center;padding:8px}.hero .deep-rest-hero-layout .handpan-visual:before{inset:-7px 7px 7px -7px}.handpan-visual figcaption{max-width:none;padding:13px 15px;font-size:9px;letter-spacing:.07em}}
 @media (prefers-reduced-motion:reduce){.ticket{transition:none}.ticket:hover{transform:none}}

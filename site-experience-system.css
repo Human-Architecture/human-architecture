@@ -98,3 +98,20 @@ body.ha-growth .ha-text-link:hover{color:#0b6272}
 html[lang="en"] :is(.entry-domain-selector,.entry-choice-grid,.codex-choice-grid) button[aria-pressed="true"]::before{content:"Selected"}
 :is(.entry-domain-selector,.entry-choice-grid,.codex-choice-grid) button{min-height:64px}
 @media(max-width:640px){:is(.entry-domain-selector,.entry-choice-grid,.codex-choice-grid) button[aria-pressed="true"]::before{top:10px;right:10px}}
+/* Arc is the shared journey pattern: use it where a visitor moves through a
+   real sequence. It gives the architecture a recognisable shape without
+   turning every card or decision surface into a decoration. */
+.ha-arc-experience{overflow:clip}
+.ha-arc-experience .experience-intro{max-width:760px;margin-bottom:18px}
+.ha-arc-intro{max-width:51ch;margin:14px 0 0;color:#47616a;font-size:16px;line-height:1.65}
+.ha-arc-journey{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,30px);padding:clamp(38px,5vw,66px) 0 2px;border:0}
+.ha-arc-curve{position:absolute;z-index:-1;top:clamp(31px,4vw,54px);right:8%;left:8%;height:clamp(110px,15vw,180px);border-top:1px solid rgba(167,141,110,.72);border-radius:50% 50% 0 0 / 100% 100% 0 0;pointer-events:none}
+.ha-arc-stage{position:relative;min-height:210px;box-sizing:border-box;margin:0;padding:27px 26px 29px;border:1px solid #b9c8c5;background:rgba(255,253,249,.76);box-shadow:0 12px 28px rgba(6,52,66,.05);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.ha-arc-stage:before{content:'';position:absolute;top:-8px;left:50%;width:14px;height:14px;box-sizing:border-box;border:3px solid #f5f0e7;border-radius:50%;background:#a78d6e;transform:translateX(-50%)}
+.ha-arc-stage--rest{background:#e7efed;transform:translateY(-clamp(16px,2.5vw,32px));box-shadow:0 18px 38px rgba(6,52,66,.1)}
+.ha-arc-stage:hover{z-index:1;border-color:#a78d6e;box-shadow:0 22px 42px rgba(6,52,66,.13);transform:translateY(-5px)}
+.ha-arc-stage--rest:hover{transform:translateY(calc(-1 * clamp(16px,2.5vw,32px) - 5px))}
+.ha-arc-stage .ha-arc-stage__phase{margin:0 0 20px;color:#9b7a4f;font:700 11px/1 Manrope,Arial,sans-serif;letter-spacing:.16em}
+.ha-arc-stage h3{margin:0 0 12px}.ha-arc-stage p:last-child{margin:0}
+@media(max-width:760px){.ha-arc-journey{grid-template-columns:1fr;gap:16px;padding:20px 0 0 28px}.ha-arc-curve{top:14px;bottom:14px;left:7px;right:auto;width:0;height:auto;border-top:0;border-right:0;border-bottom:0;border-left:1px solid rgba(167,141,110,.72);border-radius:0}.ha-arc-stage{min-height:0;padding:23px 22px}.ha-arc-stage:before{top:28px;left:-29px;transform:none}.ha-arc-stage--rest,.ha-arc-stage--rest:hover{transform:none}.ha-arc-stage:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.ha-arc-stage{transition:none}.ha-arc-stage:hover,.ha-arc-stage--rest:hover{transform:none}}

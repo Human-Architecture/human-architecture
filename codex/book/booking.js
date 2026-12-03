@@ -44,7 +44,7 @@
     const labels = form.querySelectorAll('label');
     labels[0].childNodes[0].nodeValue = 'Vollständiger Name';
     labels[1].childNodes[0].nodeValue = 'E-Mail-Adresse';
-    labels[2].lastChild.nodeValue = ' Ich habe die Datenschutzinformationen gelesen und stimme zu, dass meine Angaben zur Bearbeitung dieser Buchung verwendet werden dürfen.';
+    labels[2].querySelector('span').innerHTML = 'Ich habe die <a href="/datenschutz/" target="_blank" rel="noopener">Datenschutzhinweise</a>, das <a href="/impressum/" target="_blank" rel="noopener">Impressum</a> und die <a href="/widerruf/" target="_blank" rel="noopener">Information zum Widerruf</a> gelesen. Meine Angaben dürfen zur Durchführung dieser Buchung verarbeitet werden.';
     form.querySelector('button').textContent = 'Zahlungspflichtig bestellen · PayPal';
     const steps = document.querySelectorAll('.cr-facts li');
     steps[0].innerHTML = '<b>Schritt 1</b>Sichere Zahlung';
@@ -62,7 +62,7 @@
     const labels = form.querySelectorAll('label');
     labels[0].childNodes[0].nodeValue = 'Full name';
     labels[1].childNodes[0].nodeValue = 'Email address for your private intake link';
-    labels[2].lastChild.nodeValue = ' I have read the privacy information and agree that my details may be used to process this booking.';
+    labels[2].querySelector('span').innerHTML = 'I have read the <a href="/datenschutz/" target="_blank" rel="noopener">privacy information</a>, <a href="/impressum/" target="_blank" rel="noopener">provider details</a> and the <a href="/widerruf/" target="_blank" rel="noopener">withdrawal information</a>. My details may be processed to fulfil this booking.';
     form.querySelector('button').textContent = 'Place order with obligation to pay · PayPal';
     const steps = document.querySelectorAll('.cr-facts li');
     steps[0].innerHTML = '<b>Step 1</b>Secure PayPal payment';

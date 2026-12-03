@@ -151,7 +151,7 @@ body.ha-growth[data-page="codex"] .codex-finder__instruction {
 }
 
 body.ha-growth[data-page="codex"] .codex-finder__choices {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin-top: 18px;
 }
@@ -186,11 +186,25 @@ body.ha-growth[data-page="codex"] .codex-finder__choice {
 }
 
 body.ha-growth[data-page="codex"] .codex-finder__choice--orientation {
-  grid-column: 1 / -1;
   min-height: 84px;
   align-items: center;
   background: rgba(245, 240, 231, .78);
 }
+
+body.ha-growth[data-page="codex"] .codex-finder__help {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, .55fr);
+  align-items: center;
+  gap: 24px;
+  margin-top: 18px;
+  padding: 20px 22px;
+  border-top: 1px solid rgba(6, 52, 66, .14);
+  background: rgba(245, 240, 231, .72);
+}
+
+body.ha-growth[data-page="codex"] .codex-finder__help p { margin: 0; color: #365961; font-size: .88rem; line-height: 1.58; }
+body.ha-growth[data-page="codex"] .codex-finder__help .ha-card-kicker { margin-bottom: 7px; color: #9b7747; font-size: .65rem; letter-spacing: .14em; }
+body.ha-growth[data-page="codex"] .codex-finder__help .codex-finder__choice { min-height: 78px; padding: 17px 43px 17px 18px; }
 
 body.ha-growth[data-page="codex"] .codex-finder__choice:hover,
 body.ha-growth[data-page="codex"] .codex-finder__choice:focus-visible,
@@ -419,7 +433,7 @@ body.ha-growth[data-page="codex"] #next-step {
   body.ha-growth[data-page="codex"] .codex-finder__principles { grid-template-columns: 1fr; margin-top: 30px; }
   body.ha-growth[data-page="codex"] .codex-finder__principles div { padding: 17px 0; }
   body.ha-growth[data-page="codex"] .codex-finder__principles div + div { padding-left: 0; border-left: 0; border-top: 1px solid rgba(6, 52, 66, .12); }
-  body.ha-growth[data-page="codex"] .codex-finder__choice--orientation { grid-column: auto; }
+  body.ha-growth[data-page="codex"] .codex-finder__help { grid-template-columns: 1fr; align-items: stretch; gap: 14px; padding: 18px; }
   body.ha-growth[data-page="codex"] .codex-finder__scope { margin-top: 32px; }
   body.ha-growth[data-page="codex"] .codex-finder__selection-row { align-items: flex-start; flex-direction: column; gap: 9px; }
   body.ha-growth[data-page="codex"] .codex-finder__result { box-shadow: 10px 10px 0 rgba(6, 52, 66, .07); }
