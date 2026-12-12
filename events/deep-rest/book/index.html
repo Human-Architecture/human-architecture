@@ -14,8 +14,15 @@
 <body>
   <header class="top"><div class="shell"><a href="/events/deep-rest/?lang=de">← Zurück zu DEEP REST</a><span>Human Architecture</span></div></header>
   <main class="main"><div class="shell grid">
-    <section><p class="eyebrow">DEEP REST · TICKET</p><h1>Dein Platz für einen ruhigen Abend.</h1><p class="lead">Wähle deinen Tickettyp, prüfe die Angaben und schließe die Buchung über PayPal ab. Nach erfolgreicher Zahlung erhältst du deine Bestätigung per E-Mail.</p><div class="notice"><strong>Gut zu wissen</strong><br>Matten und Grundausstattung sind vorhanden. Wenn du dich mit deiner eigenen Matte, Decke, einem Schal oder einem anderen vertrauten Gegenstand wohler fühlst, bring ihn gerne mit.</div><a class="back" href="/events/deep-rest/?lang=de">Details zum Abend ansehen</a></section>
-    <form class="checkout-card" id="checkout" novalidate>
+    <section><p class="eyebrow">DEEP REST · NÄCHSTER TERMIN</p><h1>Dieser Abend ist abgeschlossen.</h1><p class="lead">Danke an alle, die beim DEEP REST am 11. Dezember dabei waren. Das Format geht weiter: Der nächste Raum ist für Samstag, den 31. Januar, am Vormittag vorgesehen.</p><div class="notice"><strong>Jetzt vormerken</strong><br>Für den nächsten Termin kannst du dich direkt auf der DEEP-REST-Seite vormerken lassen. Den verbindlichen Beginn, Ort, Preis und die direkte Zahlungsoption veröffentlichen wir erst, wenn alle Angaben final bestätigt sind.</div><a class="back" href="/events/deep-rest/?lang=de#vormerken">Zum nächsten DEEP-REST-Termin</a></section>
+    <section class="checkout-card" aria-labelledby="finished-title">
+      <p class="eyebrow">AKTUELLER STATUS</p>
+      <h2 id="finished-title" style="font:400 34px/1.1 Georgia,serif;margin:8px 0 14px">Buchung geschlossen</h2>
+      <p class="lead">Für den vergangenen Termin können keine weiteren Tickets gekauft werden.</p>
+      <a class="button" href="/events/deep-rest/?lang=de#vormerken">Für den nächsten Termin vormerken</a>
+    </section>
+    <!-- Historical checkout retained only as a safe closed route. -->
+    <form class="checkout-card" id="checkout" novalidate hidden>
       <p class="eyebrow">DEINE AUSWAHL</p>
       <fieldset class="choice">
         <legend>Ticket auswählen</legend>

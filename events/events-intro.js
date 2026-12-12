@@ -37,11 +37,11 @@ function enhanceEventsPage() {
     {
       selector: '.event-card--deep-rest',
       info: '/events/deep-rest/',
-      book: '/events/deep-rest/book/?ticket=single&lang=de',
+      book: '/events/deep-rest/#vormerken',
       voucher: '/gutscheine/?voucher=deep_rest#anfrage',
       labels: german
-        ? ['DEEP REST entdecken', 'Platz direkt buchen', 'DEEP REST als Gutschein anfragen']
-        : ['Explore DEEP REST', 'Book a place', 'Request a DEEP REST voucher']
+        ? ['DEEP REST entdecken', 'Unverbindlich vormerken', 'DEEP REST als Gutschein anfragen']
+        : ['Explore DEEP REST', 'Register interest', 'Request a DEEP REST voucher']
     }
   ];
 

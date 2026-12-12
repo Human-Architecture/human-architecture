@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   set('.site-search button', 'Suchen');
   set('.events-eyebrow', 'HUMAN ARCHITECTURE / KOMMENDE EVENTS');
   set('.events-wrap h1', 'Eine klare Einladung.');
-  set('.events-lead', 'Hier erscheinen nur bestätigte, datierte öffentliche Formate. Weitere Human-Architecture-Angebote bleiben über ihre eigenen, klaren Anfragewege ganzjährig erreichbar.');
+  set('.events-lead', 'Hier findest du den nächsten öffentlichen Einstieg und fortlaufende Formate. Für eine verbindliche Buchung werden Datum, Uhrzeit, Ort und Preis immer vorab klar bestätigt.');
   document.querySelectorAll('.events-orientation div').forEach((item, index) => {
     const copy = [
       ['01 / ENTDECKEN', 'Öffne das Event für Atmosphäre, praktische Details und Hinweise zur Teilnahme.'],
@@ -40,9 +40,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const journeys = {
     'event-card--deep-rest': {
       detail: 'DEEP REST · BREATHWORK · YOGA NIDRA · HANDPAN',
-      title: 'Drei Elemente. Ein unbeschwerter Abend.',
-      description: 'Geführtes Breathwork, Yoga Nidra und Live-Handpan-Sound in einer kleinen, gehaltenen Gruppe.',
-      actions: ['DEEP REST entdecken', 'Als Gutschein schenken']
+      title: 'Drei Elemente. Ein weiter Vormittag.',
+      description: 'Atemübungen, Yoga Nidra und Live-Handpan-Klang in einer kleinen, gehaltenen Gruppe. Der nächste Termin ist am 31. Januar vormittags vorgesehen.',
+      actions: ['DEEP REST entdecken', 'Unverbindlich vormerken', 'DEEP REST als Gutschein anfragen']
     }
   };
 

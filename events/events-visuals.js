@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const posters = {
     'event-card--body-language': ['/assets/events/posters/body-language-poster.jpg', 'BODY LANGUAGE workshop poster', 'BODY LANGUAGE · Workshop'],
     'event-card--astrology': ['/assets/events/posters/astrology-poster.jpg', 'Advent of Astrology course poster', 'Advent of Astrology · Live online'],
-    'event-card--deep-rest': ['/assets/events/deep-rest-poster-client-facing.jpg', 'DEEP REST event poster', german ? 'DEEP REST · Atem, Ruhe & Klang' : 'DEEP REST · Breath, rest & sound']
+    'event-card--deep-rest': ['/assets/events/deep-rest-handpan.png', 'Handpan as part of the DEEP REST experience', german ? 'DEEP REST · Atem, Ruhe & Klang' : 'DEEP REST · Breath, rest & sound']
   };
 
   Object.entries(posters).forEach(([cardClass, poster]) => {
