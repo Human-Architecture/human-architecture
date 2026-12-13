@@ -25,6 +25,29 @@ document.addEventListener('DOMContentLoaded', () => {
     portrait.height = 1402;
   });
 
+  // Editorial routes use different footer systems. Keep the essential legal
+  // path present on every public reading page without interrupting the page's
+  // individual visual language.
+  if (!document.querySelector('a[href="/impressum/"], a[href="/impressum"]')) {
+    const legal = document.createElement('nav');
+    legal.className = 'site-legal-rail';
+    legal.setAttribute('aria-label', 'Legal information');
+    const syncLegalLanguage = () => {
+      const german = document.documentElement.lang.toLowerCase().startsWith('de') || new URLSearchParams(location.search).get('lang') === 'de';
+      legal.setAttribute('aria-label', german ? 'Rechtliche Informationen' : 'Legal information');
+      legal.innerHTML = german
+        ? '<a href="/impressum/">Impressum</a><span aria-hidden="true">·</span><a href="/datenschutz/">Datenschutz</a><span aria-hidden="true">·</span><a href="/widerruf/">Widerruf</a>'
+        : '<a href="/impressum/">Legal notice</a><span aria-hidden="true">·</span><a href="/datenschutz/">Privacy</a><span aria-hidden="true">·</span><a href="/widerruf/">Withdrawal</a>';
+    };
+    syncLegalLanguage();
+    new MutationObserver(syncLegalLanguage).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    document.body.append(legal);
+
+    const legalStyle = document.createElement('style');
+    legalStyle.textContent = '.site-legal-rail{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:72rem;margin:0 auto;padding:20px 24px 28px;border-top:1px solid rgba(116,140,140,.28);color:inherit;font:600 .68rem/1.4 Manrope,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.site-legal-rail a{color:inherit;text-decoration:none;opacity:.78}.site-legal-rail a:hover,.site-legal-rail a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}.site-legal-rail a:focus-visible{outline:2px solid currentColor;outline-offset:4px}';
+    document.head.append(legalStyle);
+  }
+
   const header = document.querySelector('header');
   if (!header) return;
 
