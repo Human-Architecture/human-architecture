@@ -110,9 +110,9 @@
           <figure class="gallery-photo"><img src="/assets/events/deep-rest-zen-center-detail.jpg" width="1200" height="1600" loading="lazy" alt="Handpan and the prepared centre of the DEEP REST room at ZEN CENTER, Regensburg" data-alt-en="Handpan and the prepared centre of the DEEP REST room at ZEN CENTER, Regensburg" data-alt-de="Handpan und die vorbereitete Mitte des DEEP-REST-Raums im ZEN CENTER, Regensburg"><figcaption><span>02</span><span data-en="The centre of the room · before arrival" data-de="Die Mitte des Raums · vor dem Ankommen">The centre of the room · before arrival</span></figcaption></figure>
           <figure class="gallery-photo"><img src="/assets/events/deep-rest-handpan-live.jpg" width="1200" height="1600" loading="lazy" alt="A musician playing handpan during DEEP REST" data-alt-en="A musician playing handpan during DEEP REST" data-alt-de="Eine Musikerin beim Handpan-Spiel während DEEP REST"><figcaption><span>03</span><span data-en="Live handpan · a spacious closing sound" data-de="Live-Handpan · ein weiter Klang zum Abschluss">Live handpan · a spacious closing sound</span></figcaption></figure>
           <figure class="gallery-photo"><img src="/assets/events/deep-rest-zen-center-ritual-space.jpg" width="1200" height="1600" loading="lazy" alt="The DEEP REST room after a session at ZEN CENTER, Regensburg" data-alt-en="The DEEP REST room after a session at ZEN CENTER, Regensburg" data-alt-de="Der DEEP-REST-Raum im ZEN CENTER, Regensburg, nach einer Session"><figcaption><span>04</span><span data-en="After one session · looking forward to the next" data-de="Nach einer Session · wir freuen uns auf euch">After one session · looking forward to the next</span></figcaption></figure>
-          <figure class="gallery-photo gallery-video"><video controls muted loop playsinline preload="metadata" poster="/assets/events/deep-rest-zen-center-space.jpg" aria-label="A short walk through the prepared DEEP REST room at ZEN CENTER, Regensburg"><source src="/assets/events/deep-rest-arrival-walkthrough.mp4" type="video/mp4"></video><figcaption><span>05</span><span data-en="A quiet walk through the prepared room" data-de="Ein ruhiger Weg durch den vorbereiteten Raum">A quiet walk through the prepared room</span></figcaption></figure>
+          <figure class="gallery-photo gallery-video"><video muted loop playsinline preload="metadata" poster="/assets/events/deep-rest-zen-center-space.jpg" aria-label="A short walk through the prepared DEEP REST room at ZEN CENTER, Regensburg"><source src="/assets/events/deep-rest-arrival-walkthrough.mp4" type="video/mp4"></video><button class="gallery-video-toggle" type="button" data-video-toggle data-video-play-en="Play the room moment" data-video-pause-en="Pause the room moment" data-video-play-de="Raummoment abspielen" data-video-pause-de="Raummoment pausieren" aria-pressed="false"><span class="gallery-video-toggle__icon" aria-hidden="true">▶</span><span class="gallery-video-toggle__label">Play the room moment</span></button><figcaption><span>05</span><span data-en="A quiet walk through the prepared room" data-de="Ein ruhiger Weg durch den vorbereiteten Raum">A quiet walk through the prepared room</span></figcaption></figure>
           <figure class="gallery-photo"><img src="/assets/events/deep-rest-arrival-comfort.jpg" width="1200" height="1600" loading="lazy" alt="A blanket, cushion and Human Architecture gift card prepared on a mat for DEEP REST" data-alt-en="A blanket, cushion and Human Architecture gift card prepared on a mat for DEEP REST" data-alt-de="Decke, Kissen und eine Human-Architecture-Geschenkkarte auf einer vorbereiteten Matte für DEEP REST"><figcaption><span>06</span><span data-en="Comfort in the details · ready for you" data-de="Geborgenheit im Detail · für dich vorbereitet">Comfort in the details · ready for you</span></figcaption></figure>
-          <figure class="gallery-photo gallery-video"><video controls muted loop playsinline preload="metadata" poster="/assets/events/deep-rest-handpan-live.jpg" aria-label="Live handpan being played in the DEEP REST room"><source src="/assets/events/deep-rest-live-handpan.mp4" type="video/mp4"></video><figcaption><span>07</span><span data-en="Live handpan · a moment from the room" data-de="Live-Handpan · ein Moment aus dem Raum">Live handpan · a moment from the room</span></figcaption></figure>
+          <figure class="gallery-photo gallery-video"><video muted loop playsinline preload="metadata" poster="/assets/events/deep-rest-handpan-live.jpg" aria-label="Live handpan being played in the DEEP REST room"><source src="/assets/events/deep-rest-live-handpan.mp4" type="video/mp4"></video><button class="gallery-video-toggle" type="button" data-video-toggle data-video-play-en="Play live handpan" data-video-pause-en="Pause live handpan" data-video-play-de="Live-Handpan abspielen" data-video-pause-de="Live-Handpan pausieren" aria-pressed="false"><span class="gallery-video-toggle__icon" aria-hidden="true">▶</span><span class="gallery-video-toggle__label">Play live handpan</span></button><figcaption><span>07</span><span data-en="Live handpan · a moment from the room" data-de="Live-Handpan · ein Moment aus dem Raum">Live handpan · a moment from the room</span></figcaption></figure>
           <a class="gallery-cta gallery-cta--interest" href="#vormerken"><span>08</span><strong data-en="The next session" data-de="Die nächste Session">The next session</strong><small data-en="Register your interest →" data-de="Unverbindlich vormerken →">Register your interest →</small></a>
           <a class="gallery-cta gallery-cta--voucher" href="/gutscheine/?voucher=deep_rest#anfrage"><span>09</span><strong data-en="Give time to rest" data-de="Zeit zum Ruhen schenken">Give time to rest</strong><small data-en="Request a personal voucher →" data-de="Persönlichen Gutschein anfragen →">Request a personal voucher →</small></a>
         </div>
@@ -153,6 +153,14 @@
     (() => {
       const buttons = document.querySelectorAll('[data-language]');
       const soundButton = document.querySelector('[data-event-sound]');
+      const videoToggles = document.querySelectorAll('[data-video-toggle]');
+      const updateVideoToggle = (button, playing) => {
+        const suffix = document.documentElement.lang === 'de' ? 'De' : 'En';
+        button.setAttribute('aria-pressed', String(playing));
+        button.closest('.gallery-video')?.classList.toggle('is-playing', playing);
+        button.querySelector('.gallery-video-toggle__icon').textContent = playing ? 'Ⅱ' : '▶';
+        button.querySelector('.gallery-video-toggle__label').textContent = button.dataset[`video${playing ? 'Pause' : 'Play'}${suffix}`];
+      };
       const setLanguage = language => {
         document.documentElement.lang = language;
         document.querySelectorAll('[data-en][data-de]').forEach(element => {
@@ -162,6 +170,7 @@
           element.alt = element.dataset[`alt${language[0].toUpperCase()}${language.slice(1)}`];
         });
         buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
+        videoToggles.forEach(button => updateVideoToggle(button, button.getAttribute('aria-pressed') === 'true'));
         if (soundButton) {
           const suffix = language === 'de' ? 'De' : 'En';
           soundButton.dataset.soundOn = soundButton.dataset[`soundOn${suffix}`];
@@ -178,6 +187,22 @@
       const initial = new URLSearchParams(window.location.search).get('lang') === 'de' ? 'de' : 'en';
       buttons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.language)));
       setLanguage(initial);
+      videoToggles.forEach(button => button.addEventListener('click', async () => {
+        const video = button.closest('.gallery-video')?.querySelector('video');
+        if (!video) return;
+        if (video.paused) {
+          video.muted = false;
+          try {
+            await video.play();
+            updateVideoToggle(button, true);
+          } catch (_) {
+            updateVideoToggle(button, false);
+          }
+        } else {
+          video.pause();
+          updateVideoToggle(button, false);
+        }
+      }));
       const interest = document.getElementById('deep-rest-interest');
       if (interest) interest.addEventListener('submit', async event => {
         event.preventDefault();
