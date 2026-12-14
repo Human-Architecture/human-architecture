@@ -75,6 +75,11 @@ body.ha-growth .ha-card:focus-within{border-color:rgba(183,143,92,.78);box-shado
 body.ha-growth :is(input,textarea,select){min-height:48px;border-radius:0;box-shadow:none;transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
 body.ha-growth textarea{min-height:132px;padding-top:.85rem}
 body.ha-growth :is(input,textarea,select):focus{border-color:#9b7747;box-shadow:0 0 0 3px rgba(200,175,139,.24);outline:0}
+/* A quiet tactile response makes genuine actions and comparisons feel
+   considered, without turning a reading experience into a busy interface. */
+@media(prefers-reduced-motion:no-preference){body.ha-growth .ha-button,body.ha-interior .ha-button{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease,color .2s ease}body.ha-growth .ha-button:hover,body.ha-interior .ha-button:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(5,42,51,.16)}body.org-page .org-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}body.org-page .org-card:hover,body.org-page .org-card:focus-within{transform:translateY(-2px);box-shadow:0 18px 34px rgba(5,42,51,.10)}}
+/* Multi-step forms deserve the same calm reading rhythm as editorial pages. */
+body.ha-growth form :is(label,legend){line-height:1.45}body.ha-growth form :is(input,textarea,select){margin-top:.35rem}
 body.ha-growth details:not(.ha-menu){border-top:1px solid var(--ha-fine-line)}
 body.ha-growth details:not(.ha-menu):last-child{border-bottom:1px solid var(--ha-fine-line)}
 body.ha-growth details:not(.ha-menu)>summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:58px;padding:.9rem 0;font-weight:600;list-style:none}
