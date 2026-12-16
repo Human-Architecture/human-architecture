@@ -1,5 +1,12 @@
 (() => {
   const locale = document.documentElement.lang === 'en' ? 'en' : 'de';
+  const legalRail = document.createElement('nav');
+  legalRail.className = 'site-legal-rail';
+  legalRail.setAttribute('aria-label', locale === 'de' ? 'Rechtliche Informationen' : 'Legal information');
+  legalRail.innerHTML = locale === 'de'
+    ? '<a href="/impressum/">Impressum</a><span aria-hidden="true">·</span><a href="/datenschutz/">Datenschutz</a><span aria-hidden="true">·</span><a href="/widerruf/">Widerruf</a>'
+    : '<a href="/impressum/">Legal notice</a><span aria-hidden="true">·</span><a href="/datenschutz/">Privacy</a><span aria-hidden="true">·</span><a href="/widerruf/">Withdrawal</a>';
+  document.body.append(legalRail);
   const c = window.BodyLanguageBooking;
   const copy = locale === 'de' ? {
     tbc: 'Wird noch bestätigt', date: 'Termin', venue: 'Ort', duration: 'Dauer', price: 'Preis',

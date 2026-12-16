@@ -7,6 +7,16 @@ document.addEventListener('DOMContentLoaded',()=>{
  const fallback=document.getElementById('email-fallback');
  const button=form.querySelector('button[type="submit"]');
  let sending=false;
+ const legalRail=document.createElement('nav');
+ legalRail.className='site-legal-rail';
+ legalRail.setAttribute('aria-label',isGerman?'Rechtliche Informationen':'Legal information');
+ legalRail.innerHTML=isGerman
+  ? '<a href="/impressum/">Impressum</a><span aria-hidden="true">·</span><a href="/datenschutz/">Datenschutz</a><span aria-hidden="true">·</span><a href="/widerruf/">Widerruf</a>'
+  : '<a href="/impressum/">Legal notice</a><span aria-hidden="true">·</span><a href="/datenschutz/">Privacy</a><span aria-hidden="true">·</span><a href="/widerruf/">Withdrawal</a>';
+ document.body.append(legalRail);
+ const legalRailStyle=document.createElement('style');
+ legalRailStyle.textContent='.site-legal-rail{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:72rem;margin:0 auto;padding:20px 24px 28px;border-top:1px solid rgba(116,140,140,.28);font:600 .68rem/1.4 Manrope,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.site-legal-rail a{color:inherit;text-decoration:none;opacity:.78}.site-legal-rail a:hover,.site-legal-rail a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}';
+ document.head.append(legalRailStyle);
 
  if(isGerman){
   const privacy=form.querySelector('.privacy');
