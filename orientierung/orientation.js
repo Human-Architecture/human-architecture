@@ -64,6 +64,28 @@
     intro.prepend(hint);
   }
 
+  function renderProcess() {
+    const intro = document.querySelector('.orientation-panel__intro');
+    if (!intro || intro.querySelector('[data-orientation-process]')) return;
+
+    if (!document.querySelector('[data-orientation-process-style]')) {
+      const style = document.createElement('style');
+      style.dataset.orientationProcessStyle = '';
+      style.textContent = '.orientation-process{list-style:none;display:grid;gap:0;max-width:440px;margin:32px 0 0;padding:0;border-top:1px solid rgba(6,52,66,.18)}.orientation-process li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid rgba(6,52,66,.14)}.orientation-process span{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.14em;line-height:1.55}.orientation-process strong{display:block;color:var(--ink);font:400 clamp(1.05rem,1.4vw,1.2rem)/1.15 var(--serif)}.orientation-process small{display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.55}@media(max-width:800px){.orientation-process{max-width:none;margin-top:28px}}';
+      document.head.append(style);
+    }
+
+    const process = document.createElement('ol');
+    process.className = 'orientation-process';
+    process.dataset.orientationProcess = '';
+    process.setAttribute('aria-label', language === 'de' ? 'So funktioniert der Guide' : 'How the guide works');
+    process.innerHTML = `
+      <li><span>01</span><div><strong data-en="Name the context" data-de="Benenne den Kontext">Name the context</strong><small data-en="One or two sentences are enough." data-de="Ein oder zwei Sätze reichen.">One or two sentences are enough.</small></div></li>
+      <li><span>02</span><div><strong data-en="Choose what is closest" data-de="Wähle, was am nächsten liegt">Choose what is closest</strong><small data-en="Use the optional choices if they are clearer than writing." data-de="Nutze die optionalen Auswahlfelder, wenn sie klarer sind als ein Text.">Use the optional choices if they are clearer than writing.</small></div></li>
+      <li><span>03</span><div><strong data-en="Review one route" data-de="Prüfe einen Weg">Review one route</strong><small data-en="See the relevant format and its practical scope before you enquire or book." data-de="Sieh dir das passende Format und seinen praktischen Rahmen an, bevor du anfragst oder buchst.">See the relevant format and its practical scope before you enquire or book.</small></div></li>`;
+    intro.append(process);
+  }
+
   function translate() {
     document.documentElement.lang = language;
     document.querySelectorAll('[data-en][data-de]').forEach((element) => {
@@ -81,6 +103,8 @@
       privacyLink.textContent = language === 'de' ? 'Datenschutzerklärung lesen' : 'Read the Privacy Notice';
       privacy.append(privacyLink, '.');
     }
+    const process = document.querySelector('[data-orientation-process]');
+    if (process) process.setAttribute('aria-label', language === 'de' ? 'So funktioniert der Guide' : 'How the guide works');
     document.querySelectorAll('[data-en-placeholder][data-de-placeholder]').forEach((element) => {
       element.placeholder = element.dataset[`${language === 'de' ? 'de' : 'en'}Placeholder`];
     });
@@ -285,6 +309,7 @@
 
   applyClarityCopy();
   addSourceContext();
+  renderProcess();
   renderQuestionnaire();
   renderTypeLens();
   document.querySelectorAll('[data-suggestion-en]').forEach((button) => {
