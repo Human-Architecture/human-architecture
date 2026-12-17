@@ -47,8 +47,11 @@
           <p class="event-atmosphere-note" data-en="Optional · 432 Hz atmosphere" data-de="Optional · 432-Hz-Atmosphäre">Optional · 432 Hz atmosphere</p>
         </div>
         </div>
-        <figure class="handpan-visual">
-          <img src="/assets/events/deep-rest-handpan.png" alt="A handpan as part of the DEEP REST experience" data-alt-en="A handpan as part of the DEEP REST experience" data-alt-de="Eine Handpan als Teil des DEEP-REST-Erlebnisses" width="1131" height="1600" fetchpriority="high">
+        <figure class="handpan-visual handpan-visual--video">
+          <video data-hero-handpan autoplay muted loop playsinline preload="metadata" poster="/assets/events/deep-rest-handpan-live.jpg" aria-label="Tanja playing live handpan in the DEEP REST room"><source src="/assets/events/deep-rest-live-handpan.mp4" type="video/mp4"></video>
+          <img class="handpan-visual-fallback" src="/assets/events/deep-rest-handpan-live.jpg" alt="Tanja playing handpan during DEEP REST" data-alt-en="Tanja playing handpan during DEEP REST" data-alt-de="Tanja beim Handpan-Spiel während DEEP REST" width="1200" height="1600" fetchpriority="high">
+          <button class="hero-video-toggle" type="button" data-hero-video-toggle data-video-sound-on-en="Listen to the handpan" data-video-sound-off-en="Mute handpan" data-video-sound-on-de="Handpan anhören" data-video-sound-off-de="Handpan stummschalten" aria-pressed="false"><span aria-hidden="true">◌</span><span data-hero-video-label>Listen to the handpan</span></button>
+          <figcaption><span data-en="Live handpan · a moment from the room" data-de="Live-Handpan · ein Moment aus dem Raum">Live handpan · a moment from the room</span></figcaption>
         </figure>
       </div>
     </section>
@@ -155,6 +158,8 @@
       const buttons = document.querySelectorAll('[data-language]');
       const soundButton = document.querySelector('[data-event-sound]');
       const videoToggles = document.querySelectorAll('[data-video-toggle]');
+      const heroVideoToggle = document.querySelector('[data-hero-video-toggle]');
+      const heroHandpan = document.querySelector('[data-hero-handpan]');
       const updateVideoToggle = (button, playing) => {
         const suffix = document.documentElement.lang === 'de' ? 'De' : 'En';
         button.setAttribute('aria-pressed', String(playing));
@@ -172,6 +177,11 @@
         });
         buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
         videoToggles.forEach(button => updateVideoToggle(button, button.getAttribute('aria-pressed') === 'true'));
+        if (heroVideoToggle) {
+          const suffix = language === 'de' ? 'De' : 'En';
+          const listening = heroVideoToggle.getAttribute('aria-pressed') === 'true';
+          heroVideoToggle.querySelector('[data-hero-video-label]').textContent = heroVideoToggle.dataset[`videoSound${listening ? 'Off' : 'On'}${suffix}`];
+        }
         if (soundButton) {
           const suffix = language === 'de' ? 'De' : 'En';
           soundButton.dataset.soundOn = soundButton.dataset[`soundOn${suffix}`];
@@ -204,6 +214,18 @@
           updateVideoToggle(button, false);
         }
       }));
+      heroVideoToggle?.addEventListener('click', async () => {
+        if (!heroHandpan) return;
+        const language = document.documentElement.lang === 'de' ? 'de' : 'en';
+        const suffix = language === 'de' ? 'De' : 'En';
+        const listening = heroVideoToggle.getAttribute('aria-pressed') === 'true';
+        heroHandpan.muted = listening;
+        if (!listening) {
+          try { await heroHandpan.play(); } catch (_) { /* Browser keeps the quiet visual if playback is unavailable. */ }
+        }
+        heroVideoToggle.setAttribute('aria-pressed', String(!listening));
+        heroVideoToggle.querySelector('[data-hero-video-label]').textContent = heroVideoToggle.dataset[`videoSound${listening ? 'On' : 'Off'}${suffix}`];
+      });
       const interest = document.getElementById('deep-rest-interest');
       if (interest) interest.addEventListener('submit', async event => {
         event.preventDefault();
