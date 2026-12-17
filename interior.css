@@ -11,7 +11,9 @@ body.ha-interior {
   --ha-foam: #f4f7f3;
   --ha-mist: #d9e7e5;
   --ha-ink: #263235;
-  background: var(--ha-ivory);
+  background:
+    linear-gradient(rgba(245,240,231,.96), rgba(245,240,231,.98)),
+    url('/assets/ocean/ocean-hero.png') center / cover fixed no-repeat;
   color: var(--ha-ink);
   font-family: Manrope, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -37,7 +39,14 @@ body.ha-interior textarea:focus-visible {
 
 /* Deep-water entry, generous breathing room, and the same visual language as home. */
 body.ha-interior.ha-growth .ha-header,
-body.ha-interior.ha-growth .ha-footer { background: var(--ha-abyss); }
+body.ha-interior.ha-growth .ha-footer {
+  background-color: var(--ha-abyss);
+  background-image:
+    linear-gradient(90deg, rgba(3,35,46,.96), rgba(6,52,66,.88)),
+    url('/assets/ocean/OCEAN%20BG.png');
+  background-position: center;
+  background-size: cover;
+}
 body.ha-interior.ha-growth .ha-hero {
   background:
     linear-gradient(105deg, rgba(3, 35, 46, .9), rgba(6, 52, 66, .7)),
@@ -155,7 +164,9 @@ body.ha-interior.ha-growth .ha-card .ha-button { margin-top: auto; }
 .ha-session-note .ha-text-link { margin-left: 20px; }
 
 body.ha-interior .ha-wayfinding {
-  background: var(--ha-foam);
+  background:
+    linear-gradient(90deg, rgba(247,250,247,.96), rgba(228,240,238,.94)),
+    url('/assets/ocean/ocean-hero.png') center 58% / cover no-repeat;
   border-bottom-color: rgba(6, 52, 66, .16);
 }
 body.ha-interior .ha-site-directory {
@@ -198,7 +209,14 @@ body.ha-interior.body-language-page .session-crosslink a { font-weight: 700; }
 
 /* Bespoke pages share the same type, depth and restrained material palette. */
 body.ha-interior .site-header,
-body.ha-interior header:not(.ha-header) { background-color: var(--ha-abyss); }
+body.ha-interior header:not(.ha-header) {
+  background-color: var(--ha-abyss);
+  background-image:
+    linear-gradient(90deg, rgba(3,35,46,.96), rgba(6,52,66,.88)),
+    url('/assets/ocean/OCEAN%20BG.png');
+  background-position: center;
+  background-size: cover;
+}
 body.ha-interior .site-footer { background-color: var(--ha-abyss); }
 body.ha-interior .hero:not(.ha-hero) {
   background-image: linear-gradient(100deg, rgba(2, 32, 41, .88), rgba(6, 52, 66, .62)), url('/assets/ocean/OCEAN%20BG.png');
@@ -207,7 +225,11 @@ body.ha-interior .hero:not(.ha-hero) {
 }
 body.ha-interior .hero h1,
 body.ha-interior .hero h2 { font-family: 'Cormorant Garamond', Georgia, serif; }
-body.ha-interior .ha-entry { background: var(--ha-foam); }
+body.ha-interior .ha-entry {
+  background:
+    linear-gradient(105deg, rgba(244,247,243,.97), rgba(226,239,237,.93)),
+    url('/assets/ocean/ocean-hero.png') center / cover no-repeat;
+}
 body.ha-interior .ha-entry-card { border-top-color: var(--ha-sand); }
 
 @media (max-width: 760px) {
