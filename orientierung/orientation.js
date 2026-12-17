@@ -84,6 +84,11 @@
     document.querySelectorAll('[data-en-placeholder][data-de-placeholder]').forEach((element) => {
       element.placeholder = element.dataset[`${language === 'de' ? 'de' : 'en'}Placeholder`];
     });
+    const selectedType = document.querySelector('input[name="guide-type"]:checked')?.value;
+    const typeCopy = document.querySelector('[data-type-lens-copy]');
+    if (selectedType && typeCopy && typeLenses[selectedType]) {
+      typeCopy.textContent = typeLenses[selectedType][language].prompt;
+    }
     toggle.textContent = language === 'en' ? 'DE' : 'EN';
     toggle.setAttribute('aria-label', language === 'en' ? 'Auf Deutsch wechseln' : 'Switch to English');
   }
@@ -194,6 +199,67 @@
     labelNode.before(questionnaire);
   }
 
+  // Human Design type is an optional reflection language, never a diagnosis
+  // or a shortcut to a fixed offer.  Visitors first select the real context
+  // in which the question lives; type then helps them phrase the inquiry.
+  const typeLenses = Object.freeze({
+    generator: {
+      en: { name: 'Generator', prompt: 'Look at what you are committing your energy to, what genuinely sustains you, and where daily rhythm or repeated obligations have become unclear.' },
+      de: { name: 'Generator', prompt: 'Betrachte, wofür du deine Energie zusagst, was dich wirklich trägt und wo Tagesrhythmus oder wiederkehrende Verpflichtungen unklar geworden sind.' }
+    },
+    manifesting_generator: {
+      en: { name: 'Manifesting Generator', prompt: 'Look at pace, several simultaneous interests, sequencing and the point at which a quick change of direction needs a clearer agreement with yourself or others.' },
+      de: { name: 'Manifestierender Generator', prompt: 'Betrachte Tempo, mehrere gleichzeitige Interessen, Reihenfolge und den Punkt, an dem ein schneller Richtungswechsel eine klarere Vereinbarung mit dir oder anderen braucht.' }
+    },
+    projector: {
+      en: { name: 'Projector', prompt: 'Look at role, recognition, boundaries and the conditions under which your perspective can be brought into a conversation or working context clearly.' },
+      de: { name: 'Projektor:in', prompt: 'Betrachte Rolle, Anerkennung, Grenzen und die Bedingungen, unter denen du deine Perspektive klar in ein Gespräch oder einen Arbeitskontext einbringen kannst.' }
+    },
+    manifestor: {
+      en: { name: 'Manifestor', prompt: 'Look at initiative, autonomy, impact and how a new direction can be communicated without turning every step into a justification.' },
+      de: { name: 'Manifestor:in', prompt: 'Betrachte Initiative, Autonomie, Wirkung und wie eine neue Richtung kommuniziert werden kann, ohne jeden Schritt rechtfertigen zu müssen.' }
+    },
+    reflector: {
+      en: { name: 'Reflector', prompt: 'Look at environment, rhythm, decision space and which people or places make it easier to notice what is actually workable for you.' },
+      de: { name: 'Reflektor:in', prompt: 'Betrachte Umfeld, Rhythmus, Entscheidungsraum und welche Menschen oder Orte dir helfen, wahrzunehmen, was für dich tatsächlich tragfähig ist.' }
+    }
+  });
+
+  function renderTypeLens() {
+    const questionnaire = form?.querySelector('[data-orientation-questionnaire]');
+    if (!questionnaire || questionnaire.querySelector('[data-type-lens]')) return;
+    if (!document.getElementById('orientation-type-lens-style')) {
+      const style = document.createElement('style');
+      style.id = 'orientation-type-lens-style';
+      style.textContent = '.orientation-type-lens{min-width:0;margin:0;padding:0 0 23px;border:0;border-bottom:1px solid rgba(6,52,66,.2)}.orientation-type-lens legend{margin:0 0 10px;color:var(--ink);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}.orientation-type-lens__intro{max-width:60ch;margin:0 0 14px;color:var(--ink-soft);font-size:12px;line-height:1.58}.orientation-choice-grid--types{grid-template-columns:repeat(3,minmax(0,1fr))}.orientation-choice-grid--types label{min-height:50px}.orientation-type-lens__result{margin-top:14px;padding:14px 16px;border-left:2px solid var(--gold);background:rgba(255,253,248,.7)}.orientation-type-lens__result p{margin:0;color:var(--ink-soft);font-size:13px;line-height:1.62}.orientation-type-lens__result[hidden]{display:none}@media(max-width:620px){.orientation-choice-grid--types{grid-template-columns:1fr}}';
+      document.head.appendChild(style);
+    }
+    const typeLens = document.createElement('fieldset');
+    typeLens.className = 'orientation-type-lens';
+    typeLens.dataset.typeLens = '';
+    typeLens.innerHTML = `
+      <legend><span data-en="Optional · I already know my Human Design type" data-de="Optional · Ich kenne meinen Human-Design-Typ">Optional · I already know my Human Design type</span></legend>
+      <p class="orientation-type-lens__intro" data-en="Choose it only if it is already useful to you. Your type does not decide the offer; your real situation does." data-de="Wähle ihn nur, wenn er für dich bereits eine hilfreiche Sprache ist. Dein Typ entscheidet nicht über das Angebot; deine reale Situation tut es.">Choose it only if it is already useful to you. Your type does not decide the offer; your real situation does.</p>
+      <div class="orientation-choice-grid orientation-choice-grid--types">
+        <label><input type="radio" name="guide-type" value="generator"><span>Generator</span></label>
+        <label><input type="radio" name="guide-type" value="manifesting_generator"><span data-en="Manifesting Generator" data-de="Manifestierender Generator">Manifesting Generator</span></label>
+        <label><input type="radio" name="guide-type" value="projector"><span data-en="Projector" data-de="Projektor:in">Projector</span></label>
+        <label><input type="radio" name="guide-type" value="manifestor"><span data-en="Manifestor" data-de="Manifestor:in">Manifestor</span></label>
+        <label><input type="radio" name="guide-type" value="reflector"><span data-en="Reflector" data-de="Reflektor:in">Reflector</span></label>
+      </div>
+      <div class="orientation-type-lens__result" data-type-lens-result hidden aria-live="polite"><p data-type-lens-copy></p></div>`;
+    questionnaire.prepend(typeLens);
+    typeLens.addEventListener('change', () => {
+      const key = typeLens.querySelector('input[name="guide-type"]:checked')?.value;
+      const lens = typeLenses[key]?.[language];
+      const result = typeLens.querySelector('[data-type-lens-result]');
+      const copy = typeLens.querySelector('[data-type-lens-copy]');
+      if (!lens || !result || !copy) return;
+      copy.textContent = lens.prompt;
+      result.hidden = false;
+    });
+  }
+
   function questionnaireDirection() {
     const focus = form.querySelector('input[name="guide-focus"]:checked')?.value;
     const setting = form.querySelector('input[name="guide-setting"]:checked')?.value;
@@ -220,6 +286,7 @@
   applyClarityCopy();
   addSourceContext();
   renderQuestionnaire();
+  renderTypeLens();
   document.querySelectorAll('[data-suggestion-en]').forEach((button) => {
     button.addEventListener('click', () => {
       textarea.value = button.dataset[`suggestion${language === 'de' ? 'De' : 'En'}`];
