@@ -509,6 +509,49 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // The Body of Business is deliberately placed between the flagship workshop
+  // and the individual-in-team safeguards. It expands the workshop's logic
+  // without turning personal reflection into an HR assessment.
+  if (isNewPage && document.body.dataset.page === 'organizations' && !document.querySelector('#body-of-business')) {
+    const bodyOfBusinessAnchor = document.getElementById('beispiel');
+    if (bodyOfBusinessAnchor) {
+      const section = document.createElement('section');
+      section.className = 'org-section org-body-of-business';
+      section.id = 'body-of-business';
+      section.setAttribute('aria-labelledby', 'body-of-business-title');
+      section.innerHTML = `
+        <div class="org-wrap">
+          <div class="org-body-of-business__intro">
+            <p class="org-kicker" data-de="DER BODY OF BUSINESS" data-en="THE BODY OF BUSINESS">DER BODY OF BUSINESS</p>
+            <h2 id="body-of-business-title" data-de="Arbeit wirkt auf mehreren Ebenen zugleich." data-en="Work operates across several levels at once.">Arbeit wirkt auf mehreren Ebenen zugleich.</h2>
+            <p class="org-intro" data-de="Eine wiederkehrende Teamfrage ist selten nur eine Frage von Kommunikation. Sie zeigt sich im Menschen, in Regulation, Beziehungen, Teamdynamik und den Bedingungen der Organisation. Der Body of Business macht diese Ebenen sichtbar, damit aus Deutung konkrete Arbeitsvereinbarungen werden können." data-en="A recurring team issue is rarely only a communication issue. It appears in the person, regulation, relationships, team dynamics and the organization’s conditions. The Body of Business makes these levels visible so that interpretation can become practical working agreements.">Eine wiederkehrende Teamfrage ist selten nur eine Frage von Kommunikation. Sie zeigt sich im Menschen, in Regulation, Beziehungen, Teamdynamik und den Bedingungen der Organisation. Der Body of Business macht diese Ebenen sichtbar, damit aus Deutung konkrete Arbeitsvereinbarungen werden können.</p>
+          </div>
+          <div class="org-body-levels" role="list" aria-label="Five interconnected levels">
+            <article role="listitem"><span>01</span><h3 data-de="Individuum" data-en="Individual">Individuum</h3><p data-de="Arbeitsbedingungen, Aufmerksamkeit, Entscheidungswege und persönliche Grenzen." data-en="Working conditions, attention, decision-making and personal boundaries.">Arbeitsbedingungen, Aufmerksamkeit, Entscheidungswege und persönliche Grenzen.</p></article>
+            <article role="listitem"><span>02</span><h3 data-de="Körper &amp; Regulation" data-en="Body &amp; regulation">Körper &amp; Regulation</h3><p data-de="Belastung, Fokus, Tempo und Erholung als nicht-klinischer Arbeitskontext." data-en="Load, focus, pace and recovery as a non-clinical work context.">Belastung, Fokus, Tempo und Erholung als nicht-klinischer Arbeitskontext.</p></article>
+            <article role="listitem"><span>03</span><h3 data-de="Beziehungen" data-en="Relationships">Beziehungen</h3><p data-de="Vertrauen, Erwartungen, Rückmeldung und der Umgang mit Reibung." data-en="Trust, expectations, feedback and how friction is handled.">Vertrauen, Erwartungen, Rückmeldung und der Umgang mit Reibung.</p></article>
+            <article role="listitem"><span>04</span><h3 data-de="Team" data-en="Team">Team</h3><p data-de="Rollen, Übergaben, Entscheidungsrechte und gemeinsame Arbeitsrhythmen." data-en="Roles, handovers, decision rights and shared working rhythms.">Rollen, Übergaben, Entscheidungsrechte und gemeinsame Arbeitsrhythmen.</p></article>
+            <article role="listitem"><span>05</span><h3 data-de="Organisation" data-en="Organization">Organisation</h3><p data-de="Strukturen, Prioritäten und Rahmenbedingungen, die Zusammenarbeit ermöglichen oder erschweren." data-en="Structures, priorities and conditions that enable or constrain collaboration.">Strukturen, Prioritäten und Rahmenbedingungen, die Zusammenarbeit ermöglichen oder erschweren.</p></article>
+          </div>
+          <p class="org-body-of-business__caption" data-de="Die Ebenen sind verbunden: Ein Arbeitsproblem wird nicht vorschnell einer einzelnen Person zugeschrieben." data-en="The levels are connected: a work issue is not prematurely assigned to one person.">Die Ebenen sind verbunden: Ein Arbeitsproblem wird nicht vorschnell einer einzelnen Person zugeschrieben.</p>
+          <div class="org-body-of-business__method">
+            <div><p class="org-kicker" data-de="UNSER ARBEITSWEG" data-en="HOW WE WORK">UNSER ARBEITSWEG</p><h3 data-de="Von einer konkreten Frage zu überprüfbaren nächsten Schritten." data-en="From a specific question to testable next steps.">Von einer konkreten Frage zu überprüfbaren nächsten Schritten.</h3></div>
+            <ol>
+              <li><strong data-de="Klärung" data-en="Clarify">Klärung</strong><span data-de="Arbeitsfrage, Beteiligte, Grenzen und Erfolgskriterien gemeinsam festlegen." data-en="Agree the question, relevant people, boundaries and criteria for review.">Arbeitsfrage, Beteiligte, Grenzen und Erfolgskriterien gemeinsam festlegen.</span></li>
+              <li><strong data-de="Wahrnehmen" data-en="Notice">Wahrnehmen</strong><span data-de="Beobachtbare Situationen, Muster und Perspektiven entlang der fünf Ebenen sammeln." data-en="Collect observable situations, patterns and perspectives across the five levels.">Beobachtbare Situationen, Muster und Perspektiven entlang der fünf Ebenen sammeln.</span></li>
+              <li><strong data-de="Übersetzen" data-en="Translate">Übersetzen</strong><span data-de="Unterschiede in Rollen, Informationen, Übergaben oder Entscheidungswege übersetzen." data-en="Translate differences into roles, information, handovers or decision paths.">Unterschiede in Rollen, Informationen, Übergaben oder Entscheidungswege übersetzen.</span></li>
+              <li><strong data-de="Erproben" data-en="Test">Erproben</strong><span data-de="Wenige, konkrete Vereinbarungen im echten Arbeitsalltag testen." data-en="Test a small number of concrete agreements in real work.">Wenige, konkrete Vereinbarungen im echten Arbeitsalltag testen.</span></li>
+              <li><strong data-de="Auswerten" data-en="Evaluate">Auswerten</strong><span data-de="Am vereinbarten Reviewpunkt prüfen, was tragfähig ist, was angepasst wird und was offen bleibt." data-en="At the agreed review point, examine what holds, what is adjusted and what remains open.">Am vereinbarten Reviewpunkt prüfen, was tragfähig ist, was angepasst wird und was offen bleibt.</span></li>
+            </ol>
+          </div>
+          <div class="org-body-solutions"><p class="org-kicker" data-de="CORPORATE SOLUTIONS" data-en="CORPORATE SOLUTIONS">CORPORATE SOLUTIONS</p><div><article><h3 data-de="Leadership &amp; Rollen" data-en="Leadership &amp; roles">Leadership &amp; Rollen</h3><p data-de="Entscheidungsräume, Delegation und Verantwortung klären." data-en="Clarify decision space, delegation and responsibility.">Entscheidungsräume, Delegation und Verantwortung klären.</p></article><article><h3 data-de="Team &amp; Schnittstellen" data-en="Teams &amp; interfaces">Team &amp; Schnittstellen</h3><p data-de="Zusammenarbeit, Übergaben und Reibung arbeitsnah bearbeiten." data-en="Work on collaboration, handovers and friction close to everyday practice.">Zusammenarbeit, Übergaben und Reibung arbeitsnah bearbeiten.</p></article><article><h3 data-de="Veränderung &amp; Integration" data-en="Change &amp; integration">Veränderung &amp; Integration</h3><p data-de="Neue Vereinbarungen über einen definierten Zeitraum erproben und überprüfen." data-en="Test and review new agreements over a defined period.">Neue Vereinbarungen über einen definierten Zeitraum erproben und überprüfen.</p></article></div></div>
+          <aside class="org-body-of-business__note"><h3 data-de="Systemische Organisationsaufstellung – wenn sie zur Frage passt" data-en="Systemic organizational constellation work – when it fits the question">Systemische Organisationsaufstellung – wenn sie zur Frage passt</h3><p data-de="Sie kann als ergänzende, moderierte Reflexionsmethode genutzt werden, um Beziehungen, Rollen oder Spannungen aus unterschiedlichen Perspektiven zu betrachten. Sie ersetzt keine Organisationsdiagnostik, Mediation, Therapie oder personalbezogene Entscheidung. Ob sie passend ist, wird vorab mit dem Auftrag geklärt." data-en="It can be used as a complementary facilitated reflection method to look at relationships, roles or tensions from different perspectives. It does not replace organizational diagnosis, mediation, therapy or people-related decision-making. Whether it fits is agreed with the client beforehand.">Sie kann als ergänzende, moderierte Reflexionsmethode genutzt werden, um Beziehungen, Rollen oder Spannungen aus unterschiedlichen Perspektiven zu betrachten. Sie ersetzt keine Organisationsdiagnostik, Mediation, Therapie oder personalbezogene Entscheidung. Ob sie passend ist, wird vorab mit dem Auftrag geklärt.</p></aside>
+        </div>
+      `;
+      bodyOfBusinessAnchor.before(section);
+    }
+  }
+
   if (isNewPage && document.body.dataset.page === 'organizations' && !document.querySelector('#individual-in-team')) {
     const teamAnchor = document.getElementById('beispiel');
     if (teamAnchor) {
