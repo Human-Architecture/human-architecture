@@ -60,6 +60,29 @@
 #find-your-way .ha-entry-card:focus-visible{outline:3px solid #0b5361;outline-offset:5px}
 @media(prefers-reduced-motion:reduce){#find-your-way .ha-entry-card::after,#find-your-way .ha-entry-card span{transition:none}}
 
+/* Domain thresholds: each entry has a distinct architectural proportion.
+   They act as spatial cues rather than illustrations, so every route feels
+   individual while remaining part of the same restrained HA system. */
+#find-your-way .ha-entry-card::after{
+  inset:auto 18px 18px auto;
+  width:var(--entry-threshold-width,88px);
+  height:var(--entry-threshold-height,56px);
+  border:1px solid var(--entry-threshold-colour,rgba(6,52,66,.30));
+  border-bottom:0;
+  border-radius:var(--entry-threshold-radius,50% 50% 0 0 / 100% 100% 0 0);
+  opacity:.72;
+  transform:var(--entry-threshold-transform,translateX(0));
+  transition:border-color .28s ease,opacity .28s ease,transform .28s ease;
+}
+#find-your-way .ha-entry-card:nth-child(1){--entry-threshold-width:96px;--entry-threshold-height:96px;--entry-threshold-colour:rgba(18,88,102,.48);--entry-threshold-radius:50% 50% 0 0 / 43% 43% 0 0}
+#find-your-way .ha-entry-card:nth-child(2){--entry-threshold-width:124px;--entry-threshold-height:52px;--entry-threshold-colour:rgba(166,127,72,.48);--entry-threshold-radius:50% 50% 0 0 / 100% 100% 0 0}
+#find-your-way .ha-entry-card:nth-child(3){--entry-threshold-width:80px;--entry-threshold-height:94px;--entry-threshold-colour:rgba(153,107,91,.48);--entry-threshold-radius:48% 48% 0 0 / 64% 64% 0 0}
+#find-your-way .ha-entry-card:nth-child(4){--entry-threshold-width:112px;--entry-threshold-height:72px;--entry-threshold-colour:rgba(44,104,111,.52);--entry-threshold-radius:50% 50% 0 0 / 76% 76% 0 0;--entry-threshold-transform:skewX(-8deg)}
+#find-your-way .ha-entry-card:nth-child(5){--entry-threshold-width:72px;--entry-threshold-height:72px;--entry-threshold-colour:rgba(102,105,77,.52);--entry-threshold-radius:50% 50% 0 0 / 50% 50% 0 0}
+#find-your-way .ha-entry-card:nth-child(6){--entry-threshold-width:132px;--entry-threshold-height:62px;--entry-threshold-colour:rgba(127,93,63,.48);--entry-threshold-radius:46% 54% 0 0 / 100% 100% 0 0;--entry-threshold-transform:skewX(8deg)}
+#find-your-way .ha-entry-card:hover::after,#find-your-way .ha-entry-card:focus-visible::after{border-color:var(--entry-threshold-colour,rgba(177,148,105,.72));opacity:1;transform:translateY(-3px) var(--entry-threshold-transform,translateX(0))}
+@media(max-width:540px){#find-your-way .ha-entry-card::after{right:14px;bottom:14px;transform:scale(.86) var(--entry-threshold-transform,translateX(0));transform-origin:bottom right}#find-your-way .ha-entry-card:hover::after,#find-your-way .ha-entry-card:focus-visible::after{transform:translateY(-2px) scale(.86) var(--entry-threshold-transform,translateX(0))}}
+
 /* A location is signalled by weight and a gold rule, rather than by a fragile
    colour-only change. It remains visible in the compact menu as well. */
 .site-header nav a[aria-current=page],.ha-header nav a[aria-current=page]{position:relative;color:#fffdf8!important;font-weight:700}.site-header nav a[aria-current=page]::after,.ha-header nav a[aria-current=page]::after{content:"";position:absolute;right:0;bottom:-8px;left:0;height:2px;background:#c8af8b}@media(max-width:900px){.site-header nav a[aria-current=page],.ha-header nav a[aria-current=page]{padding-left:12px;border-left:2px solid #c8af8b}.site-header nav a[aria-current=page]::after,.ha-header nav a[aria-current=page]::after{display:none}}
