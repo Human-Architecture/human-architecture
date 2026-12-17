@@ -314,3 +314,23 @@ body.ha-interior .method-section { padding-bottom: clamp(52px, 6vw, 88px); margi
   body.ha-interior .founder-section { padding-block: clamp(48px, 12vw, 76px); }
   body.ha-interior .method-section { padding-bottom: 46px; margin-bottom: 46px; }
 }
+
+/* Shared wayfinding should feel as considered as the editorial surface:
+   generous tap targets, a single focus treatment, and no visual gymnastics. */
+body.ha-interior .ha-wayfinding a,
+body.ha-interior .ha-domain-menu > summary {
+  min-height: 44px;
+}
+body.ha-interior .ha-wayfinding a:focus-visible,
+body.ha-interior .ha-domain-menu > summary:focus-visible {
+  outline: 3px solid rgba(211, 180, 125, .9);
+  outline-offset: 3px;
+}
+
+/* Fixed photographic backdrops can feel heavy or jolt on mobile. Keep the
+   ocean present there, but let the page move as one calm reading surface. */
+@media (max-width: 760px), (prefers-reduced-motion: reduce) {
+  body.ha-interior {
+    background-attachment: scroll;
+  }
+}
