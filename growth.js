@@ -26,6 +26,14 @@ document.addEventListener('DOMContentLoaded', () => {
       nav.append(guide);
     }
   });
+  // The method page is the site's shared explanatory anchor. Its label must
+  // describe that role consistently, rather than suggesting that it belongs
+  // only to one language or one visitor path.
+  document.querySelectorAll('a[href*="what-is-human-architecture"]').forEach(link => {
+    link.dataset.de = 'Human Architecture verstehen';
+    link.dataset.en = 'Understand Human Architecture';
+    link.textContent = language === 'en' ? link.dataset.en : link.dataset.de;
+  });
   if (document.body.dataset.page === 'kooperationen') {
     const heroLinks = document.querySelector('.partnership-hero .ha-hero-links');
     if (heroLinks && !heroLinks.querySelector('[href="/kooperationen/coaches/"]')) {
