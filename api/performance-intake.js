@@ -15,6 +15,13 @@ module.exports = async (req,res) => {
     const html=`<div style="font-family:Arial,sans-serif;color:#263235;max-width:760px"><h1 style="color:#063442">Human Architecture® Performance Intake</h1><p>Neue Intake-Antwort von <strong>${esc(b.name)}</strong>.</p><table style="width:100%;border-collapse:collapse">${fields.map(f=>row(...f)).join('')}</table><p style="margin-top:24px;font-size:12px;color:#747a78">Datenschutz-Einwilligung und Bestätigung relevanter Angaben wurden im Formular aktiv bestätigt.</p></div>`;
     const {error}=await resend.emails.send({from:process.env.INTAKE_FROM_EMAIL||'Human Architecture <intake@human-architecture.info>',to:['hello@human-architecture.info'],replyTo:b.email,subject:`Performance Intake · ${b.name} · ${b.contest}`,html});
     if(error) throw new Error(error.message||'Email failed');
+    const confirmation=await resend.emails.send({
+      from:process.env.INTAKE_FROM_EMAIL||'Human Architecture <intake@human-architecture.info>',
+      to:[b.email],replyTo:'hello@human-architecture.info',
+      subject:'Dein Performance Intake ist eingegangen',
+      text:`Hallo ${b.name},\n\nvielen Dank. Dein Performance Intake ist bei uns eingegangen. Wir prüfen deine Angaben persönlich und melden uns mit dem passenden nächsten Schritt.\n\nAus Datenschutzgründen enthält diese E-Mail keine Angaben aus deinem Formular.\n\nDiese Eingangsbestätigung ist noch keine Termin- oder Buchungsbestätigung. Termin, Umfang und Zahlungsweg werden separat mit dir abgestimmt.\n\nHuman Architecture\nhello@human-architecture.info`
+    });
+    if(confirmation.error) console.error('Performance intake acknowledgement failed',confirmation.error);
     return res.status(200).json({ok:true});
   }catch(e){console.error(e);return res.status(500).json({error:'Submission failed'})}
 };
