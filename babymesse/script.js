@@ -44,6 +44,7 @@ const translations = {
     navTogether: "Für euch",
     navContact: "Kontakt",
 
+    heroEventContext: "HUMAN ARCHITECTURE · BABYMESSE REGENSBURG · RÜCKBLICK 2026",
     heroTitle: "DEN MENSCHEN VERSTEHEN.<br>VON ANFANG AN.",
     heroPrinciples: "KÖRPER · INDIVIDUALITÄT · VERBINDUNG",
     heroQuestion: "Was braucht dein Baby – und was brauchst du?",
@@ -104,6 +105,7 @@ const translations = {
     navTogether: "For You",
     navContact: "Contact",
 
+    heroEventContext: "HUMAN ARCHITECTURE · REGENSBURG BABY FAIR · 2026 REVIEW",
     heroTitle: "UNDERSTAND THE HUMAN BEING.<br>FROM THE VERY BEGINNING.",
     heroPrinciples: "BODY · INDIVIDUALITY · CONNECTION",
     heroQuestion: "What does your baby need – and what do you need?",
@@ -183,6 +185,7 @@ function setLanguage(lang) {
   setText('.main-nav a[href="#euch"]', t.navTogether);
   setText('.main-nav a[href="#kontakt"]', t.navContact);
 
+  setText(".hero-event-context", t.heroEventContext);
   setText("#hero-title", t.heroTitle, true);
   setText(".hero-principles", t.heroPrinciples);
   setText(".hero-question", t.heroQuestion);
