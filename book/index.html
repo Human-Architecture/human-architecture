@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ein klarer, sicherer Einstieg zu Human Architecture: direkt buchen, wenn ein Format dafür geöffnet ist, oder den passenden Rahmen anfragen.">
+  <meta name="robots" content="noindex,follow">
+  <title>Buchen oder anfragen | Human Architecture</title>
+  <link rel="canonical" href="https://www.human-architecture.info/book/">
+  <link rel="stylesheet" href="/book/booking.css">
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt</a>
+  <header class="topbar">
+    <a class="brand" href="/">HUMAN ARCHITECTURE</a>
+    <a class="back" href="/" data-de="← Zur Website" data-en="← Back to website">← Zur Website</a>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="eyebrow" data-de="KLARER EINSTIEG" data-en="A CLEAR START">KLARER EINSTIEG</p>
+      <h1 data-de="Buchen, wenn alles feststeht.<br>Anfragen, wenn der Rahmen persönlich sein soll." data-en="Book when everything is defined.<br>Enquire when the scope needs to be personal.">Buchen, wenn alles feststeht.<br>Anfragen, wenn der Rahmen persönlich sein soll.</h1>
+      <p class="lead" data-de="Wähle dein Anliegen. Für ausgewählte Codex-Lesungen öffnet sich die sichere Zahlung nur dann, wenn sie live verfügbar ist. Für alle anderen Formate erhältst du nach deiner Anfrage direkt eine Eingangsbestätigung per E-Mail." data-en="Choose your interest. For selected Codex readings, secure payment opens only when it is live. For every other format, your enquiry receives an immediate email acknowledgement.">Wähle dein Anliegen. Für ausgewählte Codex-Lesungen öffnet sich die sichere Zahlung nur dann, wenn sie live verfügbar ist. Für alle anderen Formate erhältst du nach deiner Anfrage direkt eine Eingangsbestätigung per E-Mail.</p>
+    </section>
+
+    <section class="booking-shell" aria-labelledby="choice-heading">
+      <div class="intro">
+        <p class="eyebrow" id="choice-heading" data-de="DEIN NÄCHSTER SCHRITT" data-en="YOUR NEXT STEP">DEIN NÄCHSTER SCHRITT</p>
+        <h2 data-de="Was möchtest du klären?" data-en="What would you like to explore?">Was möchtest du klären?</h2>
+        <p data-de="Wir fragen nur nach dem, was wir für eine erste, passende Antwort brauchen. Bitte sende hier keine Geburtsdaten, Diagnosen oder vertraulichen Angaben über andere Personen." data-en="We ask only for what is needed for an appropriate first reply. Please do not send birth data, diagnoses or confidential information about other people here.">Wir fragen nur nach dem, was wir für eine erste, passende Antwort brauchen. Bitte sende hier keine Geburtsdaten, Diagnosen oder vertraulichen Angaben über andere Personen.</p>
+      </div>
+
+      <form id="booking-enquiry" novalidate>
+        <label for="offer" data-de="Format oder Anliegen" data-en="Format or interest">Format oder Anliegen</label>
+        <select id="offer" name="offer" required>
+          <option value="" data-de="Bitte auswählen" data-en="Choose one">Bitte auswählen</option>
+          <optgroup label="Direkt buchbare Codex-Lesungen" data-de-label="Direkt buchbare Codex-Lesungen" data-en-label="Direct-booking Codex readings">
+            <option value="current_sky" data-de="Current Sky · 29 €" data-en="Current Sky · €29">Current Sky · 29 €</option>
+            <option value="personal_pattern" data-de="Personal Pattern · 49 €" data-en="Personal Pattern · €49">Personal Pattern · 49 €</option>
+            <option value="astrological_foundations" data-de="Astrologische Grundlagen · 59 €" data-en="Astrological Foundations · €59">Astrologische Grundlagen · 59 €</option>
+            <option value="codex_2027_entry" data-de="Codex 2027 · 222 €" data-en="Codex 2027 · €222">Codex 2027 · 222 €</option>
+          </optgroup>
+          <optgroup label="Persönliche Anfrage" data-de-label="Persönliche Anfrage" data-en-label="Personal enquiry">
+            <option value="codex-deeper" data-de="Vertiefender oder geteilter Codex" data-en="Deeper or shared Codex">Vertiefender oder geteilter Codex</option>
+            <option value="bodywork" data-de="Körperarbeit oder Regeneration" data-en="Bodywork or recovery">Körperarbeit oder Regeneration</option>
+            <option value="family-youth" data-de="Familie, Kinder oder Jugendliche" data-en="Family, children or young people">Familie, Kinder oder Jugendliche</option>
+            <option value="mentoring" data-de="Mihira Ceremonia oder Mentoring" data-en="Mihira Ceremonia or mentoring">Mihira Ceremonia oder Mentoring</option>
+            <option value="event" data-de="DEEP REST oder ein Event" data-en="DEEP REST or an event">DEEP REST oder ein Event</option>
+            <option value="organisation" data-de="Team, Organisation oder Corporate Format" data-en="Team, organisation or corporate format">Team, Organisation oder Corporate Format</option>
+            <option value="other" data-de="Etwas anderes" data-en="Something else">Etwas anderes</option>
+          </optgroup>
+        </select>
+
+        <section class="direct-payment" id="direct-payment" hidden aria-live="polite">
+          <p class="eyebrow" data-de="DIREKTE BUCHUNG" data-en="DIRECT BOOKING">DIREKTE BUCHUNG</p>
+          <h3 data-de="Dieses Format kann sicher online gebucht werden." data-en="This format can be booked securely online.">Dieses Format kann sicher online gebucht werden.</h3>
+          <p data-de="Du gibst auf der nächsten Seite nur Name und E-Mail an, prüfst die rechtlichen Hinweise und schließt die Zahlung über PayPal ab. Den privaten Intake-Link erhältst du erst nach bestätigter Zahlung per E-Mail." data-en="On the next page, you provide only your name and email, review the legal information and complete payment through PayPal. Your private intake link is sent by email only after confirmed payment.">Du gibst auf der nächsten Seite nur Name und E-Mail an, prüfst die rechtlichen Hinweise und schließt die Zahlung über PayPal ab. Den privaten Intake-Link erhältst du erst nach bestätigter Zahlung per E-Mail.</p>
+          <a class="button" id="payment-link" href="/codex/book/" data-de="Sicher zur Zahlung weiter" data-en="Continue to secure payment">Sicher zur Zahlung weiter</a>
+        </section>
+
+        <section class="enquiry" id="enquiry-panel" aria-live="polite">
+          <p class="eyebrow" data-de="PERSÖNLICHE ANFRAGE" data-en="PERSONAL ENQUIRY">PERSÖNLICHE ANFRAGE</p>
+          <h3 data-de="Wir klären den passenden Rahmen mit dir." data-en="We will clarify the right scope with you.">Wir klären den passenden Rahmen mit dir.</h3>
+          <p data-de="Deine Anfrage ist noch keine verbindliche Buchung. Wir melden uns persönlich mit einem passenden nächsten Schritt, Umfang und – falls relevant – einer Zahlungsoption." data-en="Your enquiry is not yet a binding booking. We will respond personally with an appropriate next step, scope and, where relevant, a payment option.">Deine Anfrage ist noch keine verbindliche Buchung. Wir melden uns persönlich mit einem passenden nächsten Schritt, Umfang und – falls relevant – einer Zahlungsoption.</p>
+
+          <div class="two-column">
+            <p><label for="name" data-de="Name" data-en="Name">Name</label><input id="name" name="name" autocomplete="name" maxlength="100"></p>
+            <p><label for="email" data-de="E-Mail-Adresse" data-en="Email address">E-Mail-Adresse</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254"></p>
+          </div>
+          <p><label for="organisation" data-de="Organisation (falls relevant)" data-en="Organisation (if relevant)">Organisation (falls relevant)</label><input id="organisation" name="organisation" autocomplete="organization" maxlength="200"></p>
+          <p><label for="message" data-de="Worum geht es dir?" data-en="What would you like to explore?">Worum geht es dir?</label><textarea id="message" name="message" rows="5" maxlength="5000" placeholder="Kurz und ohne sensible Details." data-de-placeholder="Kurz und ohne sensible Details." data-en-placeholder="Briefly, without sensitive details."></textarea></p>
+          <input type="hidden" name="sensitiveDataChoice" value="no-special-category">
+          <button class="button" type="submit" data-de="Anfrage senden" data-en="Send enquiry">Anfrage senden</button>
+          <p class="legal" data-de="Mit dem Senden bestätigst du, dass du die <a href="/datenschutz/" target="_blank" rel="noopener">Datenschutzhinweise</a> gelesen hast. Diese Eingangsbestätigung ist keine Buchungs- oder Terminbestätigung." data-en="By sending, you confirm that you have read the <a href="/datenschutz/" target="_blank" rel="noopener">privacy information</a>. The acknowledgement is not a booking or appointment confirmation.">Mit dem Senden bestätigst du, dass du die <a href="/datenschutz/" target="_blank" rel="noopener">Datenschutzhinweise</a> gelesen hast. Diese Eingangsbestätigung ist keine Buchungs- oder Terminbestätigung.</p>
+        </section>
+        <p class="status" id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <footer><a href="/impressum/" data-de="Impressum" data-en="Legal notice">Impressum</a><span>·</span><a href="/datenschutz/" data-de="Datenschutz" data-en="Privacy">Datenschutz</a><span>·</span><a href="/widerruf/" data-de="Widerruf" data-en="Withdrawal">Widerruf</a></footer>
+  <script src="/book/booking.js"></script>
+</body>
+</html>

@@ -58,6 +58,7 @@ module.exports = async function handler(req, res) {
   }
 
   try {
+    const english = req.body?.locale === "en";
     const {
       name,
       email,
@@ -83,7 +84,7 @@ module.exports = async function handler(req, res) {
     ) {
       return res.status(400).json({
         success: false,
-        message: "Please complete all required fields."
+        message: english ? "Please complete all required fields." : "Bitte fülle alle Pflichtfelder aus."
       });
     }
 
@@ -97,7 +98,7 @@ module.exports = async function handler(req, res) {
     if (fieldsExceedLimit) {
       return res.status(400).json({
         success: false,
-        message: "One or more fields are too long."
+        message: english ? "One or more fields are too long." : "Eine oder mehrere Angaben sind zu lang."
       });
     }
 
@@ -109,7 +110,7 @@ module.exports = async function handler(req, res) {
     if (!allowedSensitiveDataChoices.has(sensitiveDataChoice)) {
       return res.status(400).json({
         success: false,
-        message: "Please choose how you would like us to handle sensitive information."
+        message: english ? "Please choose how you would like us to handle sensitive information." : "Bitte wähle, wie wir mit sensiblen Angaben umgehen sollen."
       });
     }
 
@@ -118,7 +119,7 @@ module.exports = async function handler(req, res) {
     if (!emailPattern.test(email.trim())) {
       return res.status(400).json({
         success: false,
-        message: "Please enter a valid email address."
+        message: english ? "Please enter a valid email address." : "Bitte gib eine gültige E-Mail-Adresse ein."
       });
     }
 
@@ -170,8 +171,9 @@ ${cleanMessage}
 
       return res.status(500).json({
         success: false,
-        message:
-          "Your message could not be delivered. Please contact us by email or WhatsApp."
+        message: english
+          ? "Your message could not be delivered. Please contact us by email or WhatsApp."
+          : "Deine Nachricht konnte gerade nicht versendet werden. Bitte schreibe uns per E-Mail oder WhatsApp."
       });
     }
 
@@ -183,9 +185,8 @@ ${cleanMessage}
       from: "Human Architecture <hello@human-architecture.info>",
       to: [cleanEmail],
       replyTo: "hello@human-architecture.info",
-      subject: "We received your Human Architecture enquiry",
-
-      text: `
+      subject: english ? "We received your Human Architecture enquiry" : "Deine Anfrage bei Human Architecture ist eingegangen",
+      text: english ? `
 Hello ${cleanName},
 
 Thank you for contacting Human Architecture.
@@ -195,6 +196,17 @@ Your message has been received.
 We will review the context you shared and respond personally with the most appropriate next step.
 
 There is nothing further you need to complete at this stage.
+
+Human Architecture
+hello@human-architecture.info
+      `.trim() : `
+Hallo ${cleanName},
+
+vielen Dank für deine Anfrage bei Human Architecture.
+
+Deine Nachricht ist bei uns eingegangen. Wir prüfen den Kontext persönlich und melden uns mit einem klaren nächsten Schritt.
+
+Diese E-Mail bestätigt den Eingang deiner Anfrage. Eine verbindliche Buchung oder Terminbestätigung entsteht erst, wenn wir sie dir ausdrücklich bestätigen.
 
 Human Architecture
 hello@human-architecture.info
@@ -213,8 +225,9 @@ hello@human-architecture.info
 
     return res.status(200).json({
       success: true,
-      message:
-        "Thank you. Your message has been received. We will review your context and respond personally."
+      message: english
+        ? "Thank you. Your message has been received. We will review your context and respond personally."
+        : "Danke. Deine Anfrage ist eingegangen. Wir prüfen sie persönlich und melden uns mit dem passenden nächsten Schritt."
     });
 
   } catch (error) {
@@ -225,8 +238,9 @@ hello@human-architecture.info
 
     return res.status(500).json({
       success: false,
-      message:
-        "Your message could not be delivered. Please contact us by email or WhatsApp."
+      message: req.body?.locale === "en"
+        ? "Your message could not be delivered. Please contact us by email or WhatsApp."
+        : "Deine Nachricht konnte gerade nicht versendet werden. Bitte schreibe uns per E-Mail oder WhatsApp."
     });
   }
 };
