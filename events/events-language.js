@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'event-card--deep-rest': {
       detail: 'DEEP REST · BREATHWORK · YOGA NIDRA · HANDPAN',
       title: 'Drei Elemente. Ein weiter Vormittag.',
-      description: 'Atemübungen, Yoga Nidra und Live-Handpan-Klang in einer kleinen, gehaltenen Gruppe. Der nächste Termin ist am 31. Januar vormittags vorgesehen.',
+      description: 'Atemübungen, Yoga Nidra und Live-Handpan-Klang in einer kleinen, gehaltenen Gruppe im ZEN CENTER, Regensburg.',
       actions: ['DEEP REST entdecken', 'Unverbindlich vormerken', 'DEEP REST als Gutschein anfragen']
     }
   };
