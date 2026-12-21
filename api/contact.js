@@ -35,6 +35,50 @@ async function coachCollaboration(req, res) {
   return res.status(200).json({ ok: true, message: english ? "Thank you. Your enquiry has arrived. We will review the fit personally and come back with a clear next step." : "Danke. Deine Anfrage ist eingegangen. Wir prüfen die Passung persönlich und melden uns mit einem klaren nächsten Schritt." });
 }
 
+async function deepRestInterest(req, res) {
+  const body = req.body || {};
+  const english = body.locale === "en";
+  const name = clean(body.name);
+  const email = clean(body.email);
+  const message = clean(body.message);
+
+  if (clean(body.website)) return res.status(200).json({ success: true });
+  if (!name || !email || !message || name.length > 100 || email.length > 254 || message.length > 1000 || !validEmail(email)) {
+    return res.status(400).json({
+      success: false,
+      message: english ? "Please enter a valid name and email address." : "Bitte gib einen gültigen Namen und eine gültige E-Mail-Adresse ein."
+    });
+  }
+
+  const notification = await resend.emails.send({
+    from: "Human Architecture Website <website@human-architecture.info>",
+    to: ["hello@human-architecture.info", "mihira.ceremonia@googlemail.com"],
+    replyTo: email,
+    subject: `DEEP REST interest · ${name}`,
+    text: `NEW DEEP REST INTEREST\n\nName: ${name}\nEmail: ${email}\n\n${message}\n\nThis is an unbinding expression of interest. No payment or place confirmation has been made.`
+  });
+
+  if (notification.error) throw new Error(notification.error.message || "Email delivery failed");
+
+  const confirmation = await resend.emails.send({
+    from: "Human Architecture <hello@human-architecture.info>",
+    to: [email],
+    replyTo: "hello@human-architecture.info",
+    subject: english ? "Your DEEP REST interest registration" : "Deine DEEP-REST-Vormerkung",
+    text: english
+      ? `Hello ${name},\n\nthank you for registering your interest in DEEP REST.\n\nThe next session is on Sunday, 31 January 2027, beginning at 10:00 at ZEN CENTER, Regensburg. We will send the price and the remaining booking details before any binding booking opens.\n\nThis email confirms only that we received your interest registration. It is not a payment confirmation, ticket or reserved place.\n\nHuman Architecture\nhello@human-architecture.info`
+      : `Hallo ${name},\n\nvielen Dank für deine unverbindliche Vormerkung für DEEP REST.\n\nDie nächste Session findet am Sonntag, 31. Januar 2027, um 10:00 Uhr im ZEN CENTER, Regensburg statt. Preis und die weiteren Buchungsdetails senden wir dir, bevor eine verbindliche Buchung geöffnet wird.\n\nDiese E-Mail bestätigt nur den Eingang deiner Vormerkung. Sie ist keine Zahlungsbestätigung, kein Ticket und keine Platzreservierung.\n\nHuman Architecture\nhello@human-architecture.info`
+  });
+
+  if (confirmation.error) console.error("DEEP REST interest acknowledgement failed:", confirmation.error);
+  return res.status(200).json({
+    success: true,
+    message: english
+      ? "Thank you. Your interest registration has arrived; we will send the remaining booking details before booking opens."
+      : "Danke. Deine Vormerkung ist eingegangen; die weiteren Buchungsdetails senden wir dir, bevor die Buchung öffnet."
+  });
+}
+
 module.exports = async function handler(req, res) {
   // Only allow form submissions.
   if (req.method !== "POST") {
@@ -54,6 +98,19 @@ module.exports = async function handler(req, res) {
     catch (error) {
       console.error("Coach collaboration enquiry failed:", error);
       return res.status(500).json({ ok: false, error: req.body?.locale === "en" ? "Your enquiry could not be sent right now. Please try again later or email hello@human-architecture.info." : "Die Anfrage konnte gerade nicht versendet werden. Bitte versuche es später erneut oder schreibe an hello@human-architecture.info." });
+    }
+  }
+
+  if (req.body?.formType === "deep-rest-interest") {
+    try { return await deepRestInterest(req, res); }
+    catch (error) {
+      console.error("DEEP REST interest submission failed:", error);
+      return res.status(500).json({
+        success: false,
+        message: req.body?.locale === "en"
+          ? "Your interest registration could not be sent right now. Please email hello@human-architecture.info."
+          : "Deine Vormerkung konnte gerade nicht gesendet werden. Bitte schreibe an hello@human-architecture.info."
+      });
     }
   }
 
