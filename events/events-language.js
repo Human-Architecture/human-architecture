@@ -43,6 +43,12 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Drei Elemente. Ein weiter Vormittag.',
       description: 'Atemübungen, Yoga Nidra und Live-Handpan-Klang in einer kleinen, gehaltenen Gruppe im ZEN CENTER, Regensburg.',
       actions: ['DEEP REST entdecken', 'Unverbindlich vormerken', 'DEEP REST als Gutschein anfragen']
+    },
+    'event-card--ha-workshop': {
+      detail: 'HUMAN ARCHITECTURE WORKSHOP',
+      title: 'Die Verbindung von Körper, Geist und Alltag lesen.',
+      description: 'Ein zweistündiger öffentlicher Workshop, um wahrzunehmen, wie innere Orientierung, Körpersignale und tägliche Entscheidungen zusammenwirken — mit Raum für Beobachtung, Reflexion und einen klaren nächsten Schritt.',
+      actions: ['Workshop-Details erhalten', 'Human Architecture entdecken']
     }
   };
 
