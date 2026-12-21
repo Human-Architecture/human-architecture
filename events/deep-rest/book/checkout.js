@@ -1,7 +1,7 @@
 (() => {
   const form = document.querySelector('#checkout');
   const status = document.querySelector('#status');
-  const labels = { single: ['Einzelplatz', '1 Platz', '28 € gesamt'], pair: ['Bring a Friend', '2 Plätze', '50 € gesamt'] };
+  const labels = { single: ['Einzelplatz', '1 Platz', '29 € gesamt'], pair: ['Bring a Friend', '2 Plätze', '50 € gesamt'] };
   const params = new URLSearchParams(location.search);
   const selected = params.get('ticket');
   if (labels[selected]) form.elements.ticket.value = selected;
