@@ -66,16 +66,16 @@ async function deepRestInterest(req, res) {
     replyTo: "hello@human-architecture.info",
     subject: english ? "Your DEEP REST interest registration" : "Deine DEEP-REST-Vormerkung",
     text: english
-      ? `Hello ${name},\n\nthank you for registering your interest in DEEP REST.\n\nThe next session is on Sunday, 31 January 2027, beginning at 10:00 at ZEN CENTER, Regensburg. We will send the price and the remaining booking details before any binding booking opens.\n\nThis email confirms only that we received your interest registration. It is not a payment confirmation, ticket or reserved place.\n\nHuman Architecture\nhello@human-architecture.info`
-      : `Hallo ${name},\n\nvielen Dank für deine unverbindliche Vormerkung für DEEP REST.\n\nDie nächste Session findet am Sonntag, 31. Januar 2027, um 10:00 Uhr im ZEN CENTER, Regensburg statt. Preis und die weiteren Buchungsdetails senden wir dir, bevor eine verbindliche Buchung geöffnet wird.\n\nDiese E-Mail bestätigt nur den Eingang deiner Vormerkung. Sie ist keine Zahlungsbestätigung, kein Ticket und keine Platzreservierung.\n\nHuman Architecture\nhello@human-architecture.info`
+      ? `Hello ${name},\n\nthank you for registering your interest in DEEP REST.\n\nThe next session is on Sunday, 31 January 2027, 10:00–11:30 at ZEN CENTER, Regensburg. Direct booking is available at:\nhttps://www.human-architecture.info/events/deep-rest/book/?lang=en\n\nThis email confirms only that we received your interest registration. It is not a payment confirmation, ticket or reserved place.\n\nHuman Architecture\nhello@human-architecture.info`
+      : `Hallo ${name},\n\nvielen Dank für deine unverbindliche Vormerkung für DEEP REST.\n\nDie nächste Session findet am Sonntag, 31. Januar 2027, von 10:00–11:30 Uhr im ZEN CENTER, Regensburg statt. Die Direktbuchung findest du hier:\nhttps://www.human-architecture.info/events/deep-rest/book/?lang=de\n\nDiese E-Mail bestätigt nur den Eingang deiner Vormerkung. Sie ist keine Zahlungsbestätigung, kein Ticket und keine Platzreservierung.\n\nHuman Architecture\nhello@human-architecture.info`
   });
 
   if (confirmation.error) console.error("DEEP REST interest acknowledgement failed:", confirmation.error);
   return res.status(200).json({
     success: true,
     message: english
-      ? "Thank you. Your interest registration has arrived; we will send the remaining booking details before booking opens."
-      : "Danke. Deine Vormerkung ist eingegangen; die weiteren Buchungsdetails senden wir dir, bevor die Buchung öffnet."
+      ? "Thank you. Your interest registration has arrived. Direct booking details are in your email."
+      : "Danke. Deine Vormerkung ist eingegangen. Die Details zur Direktbuchung findest du in deiner E-Mail."
   });
 }
 
