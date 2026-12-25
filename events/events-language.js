@@ -42,13 +42,25 @@ document.addEventListener('DOMContentLoaded', () => {
       detail: 'DEEP REST · BREATHWORK · YOGA NIDRA · HANDPAN',
       title: 'Drei Elemente. Ein weiter Vormittag.',
       description: 'Atemübungen, Yoga Nidra und Live-Handpan-Klang in einer kleinen, gehaltenen Gruppe im ZEN CENTER, Regensburg.',
-      actions: ['DEEP REST entdecken', 'Unverbindlich vormerken', 'DEEP REST als Gutschein anfragen']
+      actions: ['DEEP REST direkt buchen', 'DEEP REST entdecken', 'DEEP REST als Gutschein anfragen'],
+      date: ['NÄCHSTE FLEX-SESSION', '31', 'Jan', 'Sonntag · 2027'],
+      meta: ['Sonntag, 31. Januar 2027 · 10:00–11:30 Uhr', 'ZEN CENTER, Regensburg', '29 € für einen Platz · 50 € für zwei Plätze', 'Kleine Gruppe · Direktbuchung mit PayPal']
     },
     'event-card--ha-workshop': {
-      detail: 'HUMAN ARCHITECTURE WORKSHOP',
-      title: 'Die Verbindung von Körper, Geist und Alltag lesen.',
-      description: 'Ein zweistündiger öffentlicher Workshop, um wahrzunehmen, wie innere Orientierung, Körpersignale und tägliche Entscheidungen zusammenwirken — mit Raum für Beobachtung, Reflexion und einen klaren nächsten Schritt.',
-      actions: ['Workshop-Details erhalten', 'Human Architecture entdecken']
+      detail: 'HUMAN ARCHITECTURE · KÖRPER, MUSTER & KONTEXT',
+      title: 'Ein sorgfältiger Einstieg in die Arbeit.',
+      description: 'Ein zweistündiges öffentliches Zusammenkommen, um zu erkunden, wie Körper, persönliche Muster, Beziehungen und Alltag zusammengehören — ohne jemanden auf ein Label, eine Diagnose oder einen festen Typ zu reduzieren.',
+      actions: ['Event-Details erhalten', 'Human Architecture entdecken'],
+      date: ['EINSTIEGS-EVENT', '13', 'Feb', 'Samstag · 2027'],
+      meta: ['Samstag, 13. Februar 2027 · 14:00–16:00 Uhr', 'ZEN CENTER, Regensburg', 'Offen für alle · keine Vorkenntnisse nötig', 'Angeleitete Reflexion und sanfte Körperwahrnehmung · keine Berührung zwischen Teilnehmenden']
+    },
+    'event-card--art-of-touch': {
+      detail: 'THE ART OF TOUCH · PRÄSENZ, CONSENT & PROFESSIONELLE BERÜHRUNG',
+      title: 'Professionelle Berührung beginnt mit Klarheit.',
+      description: 'Ein eintägiger Lernraum für Praktiker:innen und Begleiter:innen, die über körperbasierte Praxis, Bewegung, Begleitung oder angeleitete Berührung mit Menschen arbeiten.',
+      actions: ['Interesse vormerken', 'BODY LANGUAGE entdecken'],
+      date: ['TAGESWORKSHOP FÜR PROFESSIONELLE', 'Spät', 'Sommer', '2027'],
+      meta: ['Spätsommer 2027 · Datum folgt', 'Für Praktiker:innen und Begleiter:innen', 'Consent, Kommunikation, Aufmerksamkeit, Grenzen und angemessener professioneller Rahmen', 'Keine therapeutische oder medizinische Qualifikation']
     }
   };
 
@@ -63,6 +75,21 @@ document.addEventListener('DOMContentLoaded', () => {
     if (description) description.textContent = copy.description;
     card.querySelectorAll('.event-action').forEach((action, index) => {
       if (copy.actions[index]) action.textContent = copy.actions[index];
+    });
+    if (copy.date) {
+      const date = card.querySelector('.event-date');
+      if (date) {
+        const [label, day, month, year] = copy.date;
+        const labelElement = date.querySelector('span');
+        const dayElement = date.querySelector('strong');
+        const yearElement = date.querySelector('p');
+        if (labelElement) labelElement.textContent = label;
+        if (dayElement) dayElement.innerHTML = `${day}<br>${month}`;
+        if (yearElement) yearElement.textContent = year;
+      }
+    }
+    if (copy.meta) card.querySelectorAll('.event-meta li').forEach((item, index) => {
+      if (copy.meta[index]) item.textContent = copy.meta[index];
     });
   });
 
