@@ -583,6 +583,60 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Bespoke cooperation needs a clearer decision path than a generic contact
+  // button. Each field states what establishes fit, preserves professional
+  // boundaries and ends in a scoped enquiry rather than a misleading checkout.
+  if (isNewPage && document.body.dataset.page === 'kooperationen' && !document.querySelector('#partnership-next-steps')) {
+    const partnershipFields = [
+      ['bildung', 'Bildung und Jugend', 'Education and Youth',
+        'Woran wir die Passung erkennen', 'Ein Bildungsformat ist sinnvoll, wenn die Einrichtung einen klaren Lernanlass benennt und die Verantwortung für Teilnahme, Aufsicht und Schutz trägt.', ['Altersgruppe und konkreter Rahmen', 'was die Gruppe am Ende besser einordnen oder besprechen können soll', 'wer Einwilligung, Aufsicht und einen sicheren Ansprechweg verantwortet'], 'Bildungskooperation konkret anfragen',
+        'How we establish fit', 'An education format is useful when the institution can name a clear learning purpose and holds responsibility for participation, supervision and safeguarding.', ['the age group and setting', 'what the group should be better able to understand or discuss afterwards', 'who is responsible for consent, supervision and a safe point of contact'], 'Enquire about an education partnership'],
+      ['familien', 'Frauen und Familien', 'Women and Families',
+        'Was eine gute Verbindung ausmacht', 'Eine Familienkooperation bleibt klar, wenn Empfehlungen freiwillig sind, Fachrollen sichtbar bleiben und persönliche Informationen bei den Familien bleiben.', ['welche Übergangsphase oder welches Angebot ergänzt werden soll', 'ob es um Empfehlung, einen Impuls, einen Gutschein oder ein gemeinsames Format geht', 'wie Familien frei entscheiden und direkt mit Human Architecture Kontakt aufnehmen können'], 'Familienkooperation besprechen',
+        'What makes a sound connection', 'A family partnership stays clear when referrals are voluntary, professional roles remain visible and personal information stays with the families.', ['which transition or existing offer should be complemented', 'whether the idea is a referral, an impulse, a voucher or a shared format', 'how families can choose freely and contact Human Architecture directly'], 'Discuss a family partnership'],
+      ['bewegung', 'Bewegung und Praxis', 'Movement and Practice',
+        'So bleibt die Praxis im Mittelpunkt', 'Wir verbinden uns mit vorhandener Bewegungsexpertise. Training, technische Anleitung und gesundheitsbezogene Entscheidungen bleiben bei den jeweils zuständigen Fachpersonen.', ['welche Situation im Training oder Alltag der Gruppe genauer betrachtet werden soll', 'welche Fachrollen bereits im Raum sind', 'wie Beobachtung, Teilnahme und Rückmeldung klar und freiwillig gestaltet werden'], 'Praxis-Kooperation konkret anfragen',
+        'Keeping practice at the centre', 'We connect with existing movement expertise. Training, technical guidance and health-related decisions remain with the responsible professionals.', ['which situation in training or group life needs closer attention', 'which professional roles are already present', 'how observation, participation and feedback are made clear and voluntary'], 'Enquire about a practice partnership'],
+      ['gesundheit', 'Gesundheit und Wohlbefinden', 'Health and Wellbeing',
+        'Der passende, nicht-klinische Rahmen', 'Wir klären vorab, ob ein ergänzendes Reflexions- oder Bildungsformat sinnvoll ist. Medizinische, therapeutische und diagnostische Fragen bleiben außerhalb dieses Angebots.', ['welche nicht-klinische Fragestellung im Vordergrund steht', 'welche Fachgrenzen und Verweiswege bereits definiert sind', 'wie Interessierte freiwillig und datensparsam Kontakt aufnehmen'], 'Ergänzendes Format anfragen',
+        'The appropriate non-clinical frame', 'We clarify in advance whether a complementary reflection or education format is useful. Medical, therapeutic and diagnostic questions remain outside this offer.', ['which non-clinical question is central', 'which professional boundaries and referral routes are already defined', 'how interested people can make contact voluntarily and with minimal data'], 'Enquire about a complementary format'],
+      ['arbeit', 'Arbeit und Führung', 'Work and Leadership',
+        'Zusammenarbeit ohne Personenbewertung', 'Bei Organisationen beginnen wir mit einer konkreten Arbeitsfrage. Persönliche Reflexion wird nicht zu HR-Daten, Leistungsbeurteilung oder Auswahlentscheidung.', ['welche Arbeitsfrage, Entscheidung oder Schnittstelle im Fokus steht', 'wer Auftrag, Teilnahme und vertrauliche Grenzen verantwortet', 'woran die Zusammenarbeit nach einem vereinbarten Zeitraum überprüft wird'], 'Arbeits- oder Führungsformat anfragen',
+        'Collaboration without judging people', 'With organisations, we begin with a concrete work question. Personal reflection does not become HR data, performance assessment or a selection decision.', ['which work question, decision or interface is in focus', 'who is responsible for the brief, participation and confidentiality boundaries', 'how the work will be reviewed after an agreed period'], 'Enquire about a work or leadership format'],
+      ['institutionen', 'Institutionen und Kultur', 'Institutions and Culture',
+        'Vom Thema zu einem verantwortbaren Format', 'Für Institutionen, Kultur und Community entwickeln wir keine fertige Schablone. Wir beginnen mit der öffentlichen oder internen Frage, dem Publikum und einem realistischen Rahmen.', ['welche Frage, Perspektive oder Begegnung das Format eröffnen soll', 'ob der Rahmen öffentlich, intern oder kuratiert ist und wer ihn verantwortet', 'welche Zeit, Zugänglichkeit, Kommunikation und Mittel dafür tatsächlich zur Verfügung stehen'], 'Institutionelles Format anfragen',
+        'From a theme to a responsible format', 'For institutions, culture and community, we do not apply a ready-made template. We begin with the public or internal question, the audience and a realistic frame.', ['which question, perspective or encounter the format should open', 'whether the setting is public, internal or curated and who is responsible for it', 'which time, accessibility, communication and resources are genuinely available'], 'Enquire about an institutional format']
+    ];
+    partnershipFields.forEach(([id, deOffer, enOffer, deTitle, deCopy, dePoints, deAction, enTitle, enCopy, enPoints, enAction]) => {
+      const section = document.getElementById(id);
+      if (!section || section.querySelector('.partnership-deepening')) return;
+      const english = language === 'en';
+      const title = english ? enTitle : deTitle;
+      const copy = english ? enCopy : deCopy;
+      const action = english ? enAction : deAction;
+      const pointMarkup = dePoints.map((point, index) => `<li data-de="${point}" data-en="${enPoints[index]}">${english ? enPoints[index] : point}</li>`).join('');
+      const deEnquiry = new URL(enquiryUrl('partnership', deOffer));
+      const enEnquiry = new URL(enquiryUrl('partnership', enOffer));
+      deEnquiry.searchParams.set('lang', 'de');
+      enEnquiry.searchParams.set('lang', 'en');
+      const panel = document.createElement('div');
+      panel.className = 'partnership-deepening';
+      panel.innerHTML = `<details><summary><span data-de="Vertiefen" data-en="Go deeper">${english ? 'Go deeper' : 'Vertiefen'}</span><strong data-de="${deTitle}" data-en="${enTitle}">${title}</strong></summary><div class="partnership-deepening__body"><p data-de="${deCopy}" data-en="${enCopy}">${copy}</p><ul>${pointMarkup}</ul></div></details><a class="ha-text-link" href="${english ? enEnquiry.href : deEnquiry.href}" data-href-de="${deEnquiry.href}" data-href-en="${enEnquiry.href}" data-de="${deAction} →" data-en="${enAction} →">${action} →</a>`;
+      const actionButton = section.querySelector('.ha-button:last-of-type');
+      if (actionButton) actionButton.after(panel); else section.append(panel);
+    });
+    const enquiry = document.getElementById('anfrage');
+    if (enquiry) {
+      const note = document.createElement('p');
+      note.id = 'partnership-next-steps';
+      note.className = 'partnership-enquiry__note';
+      note.dataset.de = 'Kooperationen werden individuell abgestimmt. Deshalb beginnt jede Zusammenarbeit mit einer Anfrage und einer schriftlichen Klärung von Umfang, Verantwortlichkeiten, Termin und Kosten – nicht mit einem automatischen Online-Kauf.';
+      note.dataset.en = 'Partnerships are individually scoped. Every collaboration therefore begins with an enquiry and written clarification of scope, responsibilities, timing and fees—not with an automatic online purchase.';
+      note.textContent = language === 'en' ? note.dataset.en : note.dataset.de;
+      enquiry.querySelector('.partnership-message')?.prepend(note);
+    }
+  }
+
   function updateVoucher(){
     if(!voucher || !voucherLink) return;
     const paymentUrl = voucherPayments[voucher.value];
