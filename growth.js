@@ -422,6 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.querySelectorAll('footer').forEach(footer => {
+    if (footer.closest('blockquote')) return;
     if (footer.querySelector('a[href*="impressum"]')) return;
     const legal = document.createElement('nav');
     legal.className = 'ha-legal-links';
