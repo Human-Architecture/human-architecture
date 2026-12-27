@@ -385,7 +385,7 @@ document.addEventListener('DOMContentLoaded', () => {
           : (isEnglish ? 'The deeper page explains the approach and available formats so you can decide at your own pace which next step feels right.' : 'Die vertiefende Seite erklärt Ansatz und mögliche Formate, damit du in deinem Tempo entscheiden kannst, welcher nächste Schritt stimmig ist.');
         const action = selectedReadiness === 'clarify'
           ? `<a class="ha-button" href="#anfragen">${isEnglish ? 'Clarify my situation' : 'Mein Anliegen klären'}</a>`
-          : `<a class="ha-button" href="${deeperPage}">${isEnglish ? 'Explore the practice' : 'Die Praxis vertiefen'}</a>`;
+          : `<a class="ha-button" href="${deeperPage}?lang=${isEnglish ? 'en' : 'de'}">${isEnglish ? 'Explore the practice' : 'Die Praxis vertiefen'}</a>`;
         result.innerHTML = `<p class="ha-card-kicker">${isEnglish ? 'YOUR NEXT CLEAR STEP' : 'DEIN NÄCHSTER KLARER SCHRITT'}</p><h3>${title}</h3><p>${copy}</p>${action}`;
         result.hidden = false;
       };
