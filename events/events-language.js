@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
       description: 'Atemübungen, Yoga Nidra und Live-Handpan-Klang in einer kleinen, gehaltenen Gruppe im ZEN CENTER, Regensburg.',
       actions: ['DEEP REST direkt buchen', 'DEEP REST entdecken', 'DEEP REST als Gutschein anfragen'],
       date: ['NÄCHSTE FLEX-SESSION', '31', 'Jan', 'Sonntag · 2027'],
-      meta: ['Sonntag, 31. Januar 2027 · 10:00–11:30 Uhr', 'ZEN CENTER, Regensburg', '29 € für einen Platz · 50 € für zwei Plätze', 'Kleine Gruppe · Direktbuchung mit PayPal']
+      meta: ['Sonntag, 31. Januar 2027 · 10:00–12:00 Uhr', 'ZEN CENTER, Regensburg', '29 € für einen Platz · 50 € für zwei Plätze', 'Kleine Gruppe · Direktbuchung mit PayPal']
     },
     'event-card--ha-workshop': {
       detail: 'HUMAN ARCHITECTURE · KÖRPER, MUSTER & KONTEXT',
