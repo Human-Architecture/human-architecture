@@ -60,6 +60,8 @@ async function deepRestInterest(req, res) {
 
   if (notification.error) throw new Error(notification.error.message || "Email delivery failed");
 
+  let confirmationSent = false;
+  try {
   const confirmation = await resend.emails.send({
     from: "Human Architecture <hello@human-architecture.info>",
     to: [email],
@@ -71,11 +73,15 @@ async function deepRestInterest(req, res) {
   });
 
   if (confirmation.error) console.error("DEEP REST interest acknowledgement failed:", confirmation.error);
+  else confirmationSent = true;
+  } catch (error) {
+    console.error("DEEP REST interest acknowledgement failed:", error);
+  }
   return res.status(200).json({
     success: true,
-    message: english
-      ? "Thank you. Your interest registration has arrived. Direct booking details are in your email."
-      : "Danke. Deine Vormerkung ist eingegangen. Die Details zur Direktbuchung findest du in deiner E-Mail."
+    message: confirmationSent
+      ? (english ? "Thank you. Your interest registration has arrived. Please check your email for the acknowledgement." : "Danke. Deine Vormerkung ist eingegangen. Bitte prüfe deine E-Mails auf die Eingangsbestätigung.")
+      : (english ? "Your interest registration has arrived, but we could not send an acknowledgement email. For questions, contact hello@human-architecture.info." : "Deine Vormerkung ist eingegangen, aber die Eingangsbestätigung konnte nicht versendet werden. Bei Fragen schreibe an hello@human-architecture.info.")
   });
 }
 
