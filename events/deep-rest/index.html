@@ -118,6 +118,7 @@
             <p data-en="Sunday, 31 January 2027 · 10:00–12:00 · ZEN CENTER, Regensburg. Book one place for €29 or two places together for €50." data-de="Sonntag, 31. Januar 2027 · 10:00–12:00 Uhr · ZEN CENTER, Regensburg. Buche einen Platz für 29 € oder zwei Plätze zusammen für 50 €.">Sunday, 31 January 2027 · 10:00–12:00 · ZEN CENTER, Regensburg. Book one place for €29 or two places together for €50.</p>
             <p class="ticket-availability" data-en="Secure checkout via PayPal. Your booking is confirmed after successful payment." data-de="Sicherer Checkout über PayPal. Deine Buchung ist nach erfolgreicher Zahlung bestätigt.">Secure checkout via PayPal. Your booking is confirmed after successful payment.</p>
             <a class="button" href="/events/deep-rest/book/?lang=en" data-en="Book direct with PayPal" data-de="Direkt mit PayPal buchen">Book direct with PayPal</a>
+            <p data-en="The checkout form is currently in German. For help with your booking, email hello@human-architecture.info." data-de="Bei Fragen zur Buchung schreibe an hello@human-architecture.info.">The checkout form is currently in German. For help with your booking, email hello@human-architecture.info.</p>
           </div>
           <form class="ticket interest-form" id="deep-rest-interest" novalidate>
             <p class="eyebrow" data-en="UNBINDING INTEREST" data-de="UNVERBINDLICHE VORMERKUNG">UNBINDING INTEREST</p>
@@ -283,7 +284,7 @@
           const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ formType: 'deep-rest-interest', name, email, message, website: form.get('website'), locale: language }) });
           const result = await response.json();
           if (!response.ok) throw new Error(result.message || result.error);
-          interest.reset(); status.textContent = language === 'de' ? 'Danke — deine Vormerkung ist eingegangen. Wir melden uns mit den finalen Details.' : 'Thank you — your interest has been registered. We will be in touch with the final details.';
+          interest.reset(); status.textContent = result.message || (language === 'de' ? 'Danke — deine Vormerkung ist eingegangen.' : 'Thank you — your interest has been received.');
         } catch (error) { status.textContent = language === 'de' ? 'Das hat gerade nicht geklappt. Bitte schreibe an hello@human-architecture.info.' : 'This did not work just now. Please email hello@human-architecture.info.'; }
         finally { button.disabled = false; }
       });
