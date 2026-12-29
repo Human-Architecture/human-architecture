@@ -14,7 +14,7 @@ process.env.LEGAL_PAYMENT_RELEASED = 'true';
 process.env.LEGAL_RELEASE_EVENTS = 'true';
 process.env.DEEP_REST_BOOKING_ENABLED = 'true';
 assert.equal(booking.directBookingEnabled(), true, 'Event checkout needs all three explicit releases');
-assert.deepEqual(booking.option('single'), { cents: 2800, seats: 1, de: 'Einzelplatz', en: 'Single ticket' });
+assert.deepEqual(booking.option('single'), { cents: 2900, seats: 1, de: 'Einzelplatz', en: 'Single ticket' });
 assert.deepEqual(booking.option('pair'), { cents: 5000, seats: 2, de: 'Bring a Friend · zwei Plätze', en: 'Bring a Friend · two places' });
 assert.equal(booking.option('anything-else'), null, 'Unknown ticket choices must not be accepted');
 assert.equal(booking.checkoutPath('de', 'ticket=single'), '/events/deep-rest/book/?ticket=single&lang=de');
