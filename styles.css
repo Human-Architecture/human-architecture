@@ -5139,3 +5139,12 @@ p:not(.eyebrow) {
     letter-spacing: .05em;
   }
 }
+
+/* Context is a set of connected perspectives, not a hierarchy. */
+.human-context { margin: clamp(2.5rem, 5vw, 4rem) 0; padding: clamp(1.5rem, 3vw, 2.5rem); background: #e6efed; border-left: 2px solid #b69a70; }
+.human-context h3 { margin: .55rem 0 1rem; color: #063442; font: 400 clamp(1.8rem, 3vw, 2.5rem)/1.12 Georgia, serif; }
+.human-context__list { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
+.human-context__list li { border-top: 1px solid rgba(6,52,66,.22); padding-top: .85rem; }
+.human-context__list strong, .human-context__list span { display: block; }
+.human-context__list span { margin-top: .3rem; line-height: 1.5; }
+@media (max-width: 600px) { .human-context__list { grid-template-columns: 1fr; } }
