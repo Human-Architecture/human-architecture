@@ -16,8 +16,8 @@
   update();
   const state = params.get('payment');
   if (state === 'cancelled') status.textContent = 'Die Zahlung wurde noch nicht abgeschlossen. Dein Platz wurde nicht bestätigt.';
-  if (state === 'full') { status.className = 'status error'; status.textContent = 'Während der Zahlungsabwicklung wurden die letzten Plätze vergeben. Bitte melde dich bei uns, falls du auf die Warteliste möchtest.'; }
-  if (state === 'error') { status.className = 'status error'; status.textContent = 'Die Zahlung konnte nicht bestätigt werden. Bitte versuche es erneut oder schreibe uns.'; }
+  if (state === 'full') { status.className = 'status error'; status.textContent = 'Deine Buchung konnte nicht automatisch bestätigt werden. Falls du die Zahlung bei PayPal abgeschlossen hast, zahle bitte nicht erneut. Schreibe an hello@human-architecture.info, damit wir Zahlung und Platz persönlich prüfen können.'; }
+  if (state === 'error') { status.className = 'status error'; status.textContent = 'Die Buchung konnte nicht automatisch geprüft werden. Falls du die Zahlung bei PayPal abgeschlossen hast, zahle bitte nicht erneut. Schreibe an hello@human-architecture.info, damit wir den Vorgang prüfen können.'; }
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!form.reportValidity()) return;

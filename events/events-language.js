@@ -48,11 +48,11 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     'event-card--ha-workshop': {
       detail: 'HUMAN ARCHITECTURE · KÖRPER, MUSTER & KONTEXT',
-      title: 'Ein sorgfältiger Einstieg in die Arbeit.',
-      description: 'Ein zweistündiges öffentliches Zusammenkommen, um zu erkunden, wie Körper, persönliche Muster, Beziehungen und Alltag zusammengehören — ohne jemanden auf ein Label, eine Diagnose oder einen festen Typ zu reduzieren.',
+      title: 'HUMAN CONNECTION · Die Kunst, wirklich zuzuhören und einander bewusst zu begegnen.',
+      description: 'Ein zweistündiger Erfahrungsraum für achtsames Zuhören, persönliche Grenzen und bewusste Begegnung. Mit angeleiteter Reflexion und Übungen erkunden wir, was Verbindung im Alltag unterstützen kann.',
       actions: ['Event-Details erhalten', 'Human Architecture entdecken'],
-      date: ['EINSTIEGS-EVENT', '13', 'Feb', 'Samstag · 2027'],
-      meta: ['Samstag, 13. Februar 2027 · 14:00–16:00 Uhr', 'ZEN CENTER, Regensburg', 'Offen für alle · keine Vorkenntnisse nötig', 'Angeleitete Reflexion und sanfte Körperwahrnehmung · keine Berührung zwischen Teilnehmenden']
+      date: ['SIGNATURE EXPERIENCE', '13', 'Feb', 'Samstag · 2027'],
+      meta: ['Samstag, 13. Februar 2027 · 14:00–16:00 Uhr', 'ZEN CENTER, Regensburg', 'Allein oder gemeinsam teilnehmen · keine Vorkenntnisse nötig', 'Teilen ist freiwillig · keine Berührung zwischen Teilnehmenden']
     },
     'event-card--art-of-touch': {
       detail: 'THE ART OF TOUCH · PRÄSENZ, CONSENT & PROFESSIONELLE BERÜHRUNG',
