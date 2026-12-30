@@ -51,9 +51,8 @@ for (const {cardClass, poster, alt, homepageClass, info, voucher} of expectedEve
   assert.match(voucherScript, new RegExp(`${voucher}:'`), `Missing ${voucher} voucher choice`);
   assert.match(eventVisuals, new RegExp(`'${cardClass}'[\\s\\S]*?${regexEscape(poster)}`), `Wrong visual poster mapping for ${cardClass}`);
 }
-assert.match(deepRestHtml, /Sunday, 31 January 2027[\s\S]*?Morning[\s\S]*?Regensburg/, 'DEEP REST next-session information must remain aligned');
-assert.match(deepRestHtml, /id="deep-rest-interest"[\s\S]*?Register interest/, 'DEEP REST must offer a non-binding registration form until its exact booking details are confirmed');
-assert.doesNotMatch(deepRestHtml, /data-ticket="single"|data-ticket="pair"/, 'DEEP REST must not expose direct payments for the completed event');
+assert.match(deepRestHtml, /Sunday, 31 January 2027[\s\S]*?10:00[\s\S]*?Regensburg/, 'DEEP REST next-session information must remain aligned');
+assert.match(deepRestHtml, /id="deep-rest-interest"[\s\S]*?Register interest/, 'DEEP REST must retain its non-binding interest form');
 assert.match(eventJourneys, /document\.readyState === 'loading'/, 'Event actions must initialize whether the page is newly loaded or restored');
 assert.match(eventJourneys, /enhanceEventsPage\(\)/, 'Event actions must be initialized by the page enhancer');
 assert.doesNotMatch(eventJourneys, /event-card--return|voucher=return/, 'RETURN must not appear in the current-event journey');
