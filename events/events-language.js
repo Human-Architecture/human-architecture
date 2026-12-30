@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
       description: 'Ein zweistündiger Erfahrungsraum für achtsames Zuhören, persönliche Grenzen und bewusste Begegnung. Mit angeleiteter Reflexion und Übungen erkunden wir, was Verbindung im Alltag unterstützen kann.',
       actions: ['Human Connection entdecken', 'Teilnahme anfragen'],
       date: ['SIGNATURE EXPERIENCE', '13', 'Feb', 'Samstag · 2027'],
-      meta: ['Samstag, 13. Februar 2027 · 14:00–16:00 Uhr', 'ZEN CENTER, Regensburg', '45 € für einen Platz · 80 € für zwei Plätze', 'Allein oder gemeinsam · Teilnahme und Teilen sind freiwillig']
+      meta: ['Samstag, 13. Februar 2027 · 14:00–16:00 Uhr', 'ZEN CENTER, Regensburg', '35 € für einen Platz · 60 € für zwei Plätze', 'Allein oder gemeinsam · Teilnahme und Teilen sind freiwillig']
     },
     'event-card--art-of-touch': {
       detail: 'THE ART OF TOUCH · PRÄSENZ, CONSENT & PROFESSIONELLE BERÜHRUNG',
