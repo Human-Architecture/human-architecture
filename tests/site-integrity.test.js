@@ -32,7 +32,7 @@ const legacyEventsScript = fs.readFileSync(path.join(root, 'events', 'events.js'
 const vercelConfig = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
 const expectedEventPosters = [
   {
-    cardClass: 'event-card--deep-rest', poster: '/assets/events/deep-rest-handpan.png', alt: 'Handpan as part of the DEEP REST experience',
+    cardClass: 'event-card--deep-rest', poster: '/assets/events/deep-rest-january-2027-poster.jpg', alt: 'DEEP REST poster for 31 January 2027, Zen Center Regensburg',
     homepageClass: 'homepage-event__visual--deep-rest', info: '/events/deep-rest/', voucher: 'deep_rest',
   },
 ];
