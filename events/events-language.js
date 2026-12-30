@@ -50,9 +50,9 @@ document.addEventListener('DOMContentLoaded', () => {
       detail: 'HUMAN ARCHITECTURE · KÖRPER, MUSTER & KONTEXT',
       title: 'HUMAN CONNECTION · Die Kunst, wirklich zuzuhören und einander bewusst zu begegnen.',
       description: 'Ein zweistündiger Erfahrungsraum für achtsames Zuhören, persönliche Grenzen und bewusste Begegnung. Mit angeleiteter Reflexion und Übungen erkunden wir, was Verbindung im Alltag unterstützen kann.',
-      actions: ['Event-Details erhalten', 'Human Architecture entdecken'],
+      actions: ['Human Connection entdecken', 'Teilnahme anfragen'],
       date: ['SIGNATURE EXPERIENCE', '13', 'Feb', 'Samstag · 2027'],
-      meta: ['Samstag, 13. Februar 2027 · 14:00–16:00 Uhr', 'ZEN CENTER, Regensburg', 'Allein oder gemeinsam teilnehmen · keine Vorkenntnisse nötig', 'Teilen ist freiwillig · keine Berührung zwischen Teilnehmenden']
+      meta: ['Samstag, 13. Februar 2027 · 14:00–16:00 Uhr', 'ZEN CENTER, Regensburg', '45 € für einen Platz · 80 € für zwei Plätze', 'Allein oder gemeinsam · Teilnahme und Teilen sind freiwillig']
     },
     'event-card--art-of-touch': {
       detail: 'THE ART OF TOUCH · PRÄSENZ, CONSENT & PROFESSIONELLE BERÜHRUNG',
@@ -75,6 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (description) description.textContent = copy.description;
     card.querySelectorAll('.event-action').forEach((action, index) => {
       if (copy.actions[index]) action.textContent = copy.actions[index];
+      if (className === 'event-card--ha-workshop') action.href = index === 0 ? '/events/human-connection/?lang=de' : '/book/?offer=human-architecture-workshop&lang=de';
     });
     if (copy.date) {
       const date = card.querySelector('.event-date');
