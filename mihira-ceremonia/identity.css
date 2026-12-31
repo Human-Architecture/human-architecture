@@ -1,0 +1,19 @@
+/* Mihira Ceremonia: grounded earth, forest and bordeaux within the shared navigation system. */
+body.ha-growth[data-page="mihira-ceremonia"]{background:#f6f0e8;color:#2e2524}
+body.ha-growth[data-page="mihira-ceremonia"] .ha-header,
+body.ha-growth[data-page="mihira-ceremonia"] .ha-footer,
+body.ha-growth[data-page="mihira-ceremonia"] .ha-menu nav{background:#213b31;color:#f8f2e9}
+body.ha-growth[data-page="mihira-ceremonia"] .ha-hero{background:radial-gradient(ellipse at 82% 18%,rgba(173,112,81,.32),transparent 42%),linear-gradient(115deg,#3b1924 0%,#542330 54%,#263d32 100%);color:#fff8ee}
+body.ha-growth[data-page="mihira-ceremonia"] .ha-hero .ha-eyebrow{color:#e8c99e}
+body.ha-growth[data-page="mihira-ceremonia"] .ha-hero :is(h1,p,a){color:#fff8ee}
+body.ha-growth[data-page="mihira-ceremonia"] .ha-button{background:#4b202c;border-color:#4b202c;color:#fff8ee!important}
+body.ha-growth[data-page="mihira-ceremonia"] .ha-button:hover{background:#63303d}
+body.ha-growth[data-page="mihira-ceremonia"] .ha-card{border-color:#a17b5b}
+body.ha-growth[data-page="mihira-ceremonia"] .ha-mihira-guide{background:#ebe1d6}
+body.ha-growth[data-page="mihira-ceremonia"] .ha-mihira-guide>p:not(.ha-eyebrow){color:#504442}
+body.ha-growth[data-page="mihira-ceremonia"] .ha-section:not(.ha-hero) > .ha-eyebrow{color:#78562f}
+body.ha-growth[data-page="mihira-ceremonia"] .ha-section:target{scroll-margin-top:6rem}
+body.ha-interior.ha-growth[data-page="mihira-ceremonia"] #return-format{background:linear-gradient(130deg,#283f32,#4b202c)}
+body.ha-growth[data-page="mihira-ceremonia"] :focus-visible{outline-color:#a66d36}
+body.ha-interior.ha-growth[data-page="mihira-ceremonia"] .ha-hero{background:radial-gradient(ellipse at 82% 18%,rgba(173,112,81,.32),transparent 42%),linear-gradient(115deg,#3b1924 0%,#542330 54%,#263d32 100%);color:#fff8ee}
+body.ha-interior.ha-growth[data-page="mihira-ceremonia"] .ha-route-clarity{background:linear-gradient(110deg,#243d31,#4b202c);color:#fff8ee}

@@ -1,6 +1,6 @@
 
 
-:root { --font-sans: Arial, sans-serif; --ink:#171713; --paper:#f4f0e7; --ivory:#fbf8f1; --gold:#9d7a3c; --sage:#707567; --plum:#3b2731; --mist:#ddd6c9; }
+:root { --font-sans: Arial, sans-serif; --ink:#171713; --paper:#f4f0e7; --ivory:#fbf8f1; --gold:#805d29; --sage:#405b4a; --plum:#4b202c; --mist:#ddd6c9; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--font-sans),Arial,sans-serif; }
